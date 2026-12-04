@@ -47,6 +47,7 @@ def build_summary(events, date_filter=None):
                 "hits": 0,
                 "misses": 0,
                 "lastTimestamp": "",
+                "history": [],
             }
         entry = by_question[cid]
         if ev.get("result") == "correct":
@@ -56,6 +57,11 @@ def build_summary(events, date_filter=None):
             entry["misses"] += 1
             total_misses += 1
         ts = ev.get("timestamp", "")
+        entry["history"].append({
+            "timestamp": ts,
+            "result": ev.get("result", "wrong"),
+            "chosenOption": ev.get("chosenOption", ""),
+        })
         if ts > entry["lastTimestamp"]:
             entry["lastTimestamp"] = ts
 
@@ -68,7 +74,7 @@ def build_summary(events, date_filter=None):
         "totalHits": total_hits,
         "totalMisses": total_misses,
         "questions": list(by_question.values()),
-        "recentEvents": list(reversed(filtered[-30:])),
+        "recentEvents": list(reversed(filtered)),
     }
 
 

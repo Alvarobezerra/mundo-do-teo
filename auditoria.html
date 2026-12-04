@@ -136,7 +136,7 @@
             <th>Acertos</th>
             <th>Erros</th>
             <th>Taxa de Acerto</th>
-            <th>Última Tentativa</th>
+            <th>Horários Respondidos</th>
           </tr>
         </thead>
         <tbody id="questions-body"></tbody>
@@ -168,7 +168,15 @@
     function fmtTime(iso) {
       if (!iso) return '—';
       const parts = iso.split('T');
-      return parts.length === 2 ? `${parts[0]} ${parts[1]}` : iso;
+      if (parts.length !== 2) return iso;
+      const [y, m, d] = parts[0].split('-');
+      return `${d}/${m} às ${parts[1]}`;
+    }
+
+    function fmtClock(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('T');
+      return parts.length === 2 ? parts[1] : iso;
     }
 
     function render() {
@@ -194,6 +202,13 @@
         summary.questions.forEach((q) => {
           const total = q.hits + q.misses;
           const rate = total ? Math.round((q.hits / total) * 100) : 0;
+          const timesHtml = (q.history || [])
+            .map((h) => {
+              const isOk = h.result === 'correct';
+              const label = mode === 'today' ? fmtClock(h.timestamp) : fmtTime(h.timestamp);
+              return `<span class="pill ${isOk ? 'pill-ok' : 'pill-err'}" style="margin:2px 4px 2px 0">${label} ${isOk ? '✓' : '✗'}</span>`;
+            })
+            .join('') || fmtTime(q.lastTimestamp);
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td><strong>${q.challengeId.toUpperCase()}</strong> — ${q.title}</td>
@@ -201,7 +216,7 @@
             <td class="ok"><strong>${q.hits}</strong></td>
             <td class="err"><strong>${q.misses}</strong></td>
             <td>${rate}%</td>
-            <td>${fmtTime(q.lastTimestamp)}</td>
+            <td>${timesHtml}</td>
           `;
           qBody.appendChild(tr);
         });
