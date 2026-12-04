@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-do-teo-v5';
+const CACHE_NAME = 'mundo-do-teo-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -33,6 +33,7 @@ self.addEventListener('activate', (event) => {
 // Network-first: sempre busca a versão mais nova quando online, e usa cache se estiver offline
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.url.includes('/api/')) return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {

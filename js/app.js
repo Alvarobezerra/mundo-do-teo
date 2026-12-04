@@ -81,6 +81,23 @@ function updateHud() {
   btnUnlockAll.textContent = state.freeMode ? '🔓 Modo Livre: Ligado' : '🔓 Modo Livre';
 }
 
+function sendAuditEvent(ch, result, chosenOption = '', starsEarned = 0) {
+  if (!ch) return;
+  fetch('./api/audit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      challengeId: ch.id,
+      title: ch.title,
+      worldId: ch.worldId,
+      tag: ch.tag,
+      result,
+      chosenOption,
+      starsEarned
+    })
+  }).catch(() => {});
+}
+
 function clearPendingSkip() {
   if (pendingSkipTimer) {
     clearTimeout(pendingSkipTimer);
@@ -276,7 +293,7 @@ function renderChoiceInteraction(ch) {
       if (choice.id === ch.answer) {
         locked = true;
         btn.classList.add('correct');
-        completeCurrentChallenge();
+        completeCurrentChallenge(choice.label);
       } else {
         locked = true;
         sound.nudge();
@@ -287,6 +304,7 @@ function renderChoiceInteraction(ch) {
 
         state.missed[ch.id] = (state.missed[ch.id] || 0) + 1;
         saveState();
+        sendAuditEvent(ch, 'wrong', choice.label, 0);
 
         showHint(`Ops! Esse ficou para depois na trilha! Vamos para o próximo desafio agora... 🔄`);
 
@@ -422,6 +440,7 @@ function renderRobotInteraction(ch) {
     running = false;
     attempts++;
     sound.nudge();
+    sendAuditEvent(ch, 'wrong', hitObstacle ? 'Bateu no obstáculo' : 'Não chegou na estrela', 0);
     showHint(
       hitObstacle
         ? 'Ops! O Bit bateu em uma pedra ou saiu do caminho. Clique em Limpar e tente outra rota!'
@@ -492,10 +511,11 @@ function renderSymmetryInteraction(ch) {
       }
     }
     if (ok) {
-      completeCurrentChallenge();
+      completeCurrentChallenge('Simetria completa');
     } else {
       attempts++;
       sound.nudge();
+      sendAuditEvent(ch, 'wrong', 'Simetria incompleta', 0);
       showHint(ch.hint);
     }
   });
@@ -519,7 +539,7 @@ function launchConfetti() {
   }
 }
 
-function completeCurrentChallenge() {
+function completeCurrentChallenge(chosenOption = '') {
   sound.win();
   const missCount = state.missed[currentChallenge.id] || 0;
   delete state.missed[currentChallenge.id];
@@ -528,6 +548,7 @@ function completeCurrentChallenge() {
   const prevStars = state.completed[currentChallenge.id] || 0;
   state.completed[currentChallenge.id] = Math.max(prevStars, earnedStars);
   saveState();
+  sendAuditEvent(currentChallenge, 'correct', chosenOption || 'Concluído', earnedStars);
 
   victoryStars.textContent = '⭐'.repeat(earnedStars);
   victoryMessage.textContent =
@@ -599,7 +620,7 @@ btnModalNext.addEventListener('click', () => {
 // Register Service Worker for PWA offline support
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=5').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=6').catch(() => {});
   });
 }
 

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoria — Mundo do Teo</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --ok: #10b981;
+      --err: #ef4444;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 20px 16px 40px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.45rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, a.btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .card-val { font-size: 1.9rem; font-weight: 800; margin-top: 4px; }
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pill-ok { background: #d1fae5; color: #065f46; }
+    .pill-err { background: #fee2e2; color: #991b1b; }
+    .empty { color: var(--muted); padding: 16px 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>📊 Auditoria — Mundo do Teo</h1>
+        <div class="sub" id="date-info">Carregando...</div>
+      </div>
+      <div class="actions">
+        <button id="btn-today" class="active">Hoje</button>
+        <button id="btn-all">Tudo</button>
+        <button id="btn-refresh">🔄 Atualizar</button>
+        <button id="btn-clear">🗑️ Limpar</button>
+        <a class="btn" href="./index.html">🎮 Ir para o Jogo</a>
+      </div>
+    </header>
+
+    <section class="cards">
+      <div class="card">
+        <div class="card-label">Questões Concluídas</div>
+        <div class="card-val" id="stat-completed">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Tentativas Totais</div>
+        <div class="card-val" id="stat-attempts">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Acertos</div>
+        <div class="card-val ok" id="stat-hits">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Erros</div>
+        <div class="card-val err" id="stat-misses">0</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Desempenho por Questão</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Questão</th>
+            <th>Tema</th>
+            <th>Acertos</th>
+            <th>Erros</th>
+            <th>Taxa de Acerto</th>
+            <th>Última Tentativa</th>
+          </tr>
+        </thead>
+        <tbody id="questions-body"></tbody>
+      </table>
+      <div id="questions-empty" class="empty hidden">Nenhum registro encontrado ainda para este período.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Últimas Tentativas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Horário</th>
+            <th>Questão</th>
+            <th>Resultado</th>
+            <th>Resposta / Detalhe</th>
+          </tr>
+        </thead>
+        <tbody id="events-body"></tbody>
+      </table>
+      <div id="events-empty" class="empty hidden">Nenhuma tentativa registrada ainda.</div>
+    </section>
+  </div>
+
+  <script>
+    let mode = 'today';
+    let auditData = null;
+
+    function fmtTime(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('T');
+      return parts.length === 2 ? `${parts[0]} ${parts[1]}` : iso;
+    }
+
+    function render() {
+      if (!auditData) return;
+      const summary = mode === 'today' ? auditData.today : auditData.allTime;
+      document.getElementById('date-info').textContent =
+        mode === 'today'
+          ? `Exibindo registros de hoje (${auditData.todayDate})`
+          : 'Exibindo histórico completo';
+
+      document.getElementById('stat-completed').textContent = summary.uniqueCompleted;
+      document.getElementById('stat-attempts').textContent = summary.totalAttempts;
+      document.getElementById('stat-hits').textContent = summary.totalHits;
+      document.getElementById('stat-misses').textContent = summary.totalMisses;
+
+      const qBody = document.getElementById('questions-body');
+      const qEmpty = document.getElementById('questions-empty');
+      qBody.innerHTML = '';
+      if (!summary.questions.length) {
+        qEmpty.classList.remove('hidden');
+      } else {
+        qEmpty.classList.add('hidden');
+        summary.questions.forEach((q) => {
+          const total = q.hits + q.misses;
+          const rate = total ? Math.round((q.hits / total) * 100) : 0;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${q.challengeId.toUpperCase()}</strong> — ${q.title}</td>
+            <td>${q.tag || q.worldId || '—'}</td>
+            <td class="ok"><strong>${q.hits}</strong></td>
+            <td class="err"><strong>${q.misses}</strong></td>
+            <td>${rate}%</td>
+            <td>${fmtTime(q.lastTimestamp)}</td>
+          `;
+          qBody.appendChild(tr);
+        });
+      }
+
+      const eBody = document.getElementById('events-body');
+      const eEmpty = document.getElementById('events-empty');
+      eBody.innerHTML = '';
+      if (!summary.recentEvents.length) {
+        eEmpty.classList.remove('hidden');
+      } else {
+        eEmpty.classList.add('hidden');
+        summary.recentEvents.forEach((ev) => {
+          const isOk = ev.result === 'correct';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${fmtTime(ev.timestamp)}</td>
+            <td>${ev.challengeId.toUpperCase()} — ${ev.title}</td>
+            <td><span class="pill ${isOk ? 'pill-ok' : 'pill-err'}">${isOk ? 'Acerto' : 'Erro'}</span></td>
+            <td>${ev.chosenOption || '—'}</td>
+          `;
+          eBody.appendChild(tr);
+        });
+      }
+    }
+
+    async function loadAudit() {
+      const res = await fetch('./api/audit');
+      auditData = await res.json();
+      render();
+    }
+
+    document.getElementById('btn-today').addEventListener('click', () => {
+      mode = 'today';
+      document.getElementById('btn-today').classList.add('active');
+      document.getElementById('btn-all').classList.remove('active');
+      render();
+    });
+
+    document.getElementById('btn-all').addEventListener('click', () => {
+      mode = 'all';
+      document.getElementById('btn-all').classList.add('active');
+      document.getElementById('btn-today').classList.remove('active');
+      render();
+    });
+
+    document.getElementById('btn-refresh').addEventListener('click', loadAudit);
+
+    document.getElementById('btn-clear').addEventListener('click', async () => {
+      if (!confirm('Limpar todo o histórico de auditoria?')) return;
+      await fetch('./api/audit', { method: 'DELETE' });
+      loadAudit();
+    });
+
+    loadAudit();
+  </script>
+</body>
+</html>
