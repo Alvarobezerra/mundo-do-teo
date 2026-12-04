@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mundo do Teo — Aventuras e Desafios</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <button id="btn-home" class="btn-icon hidden" aria-label="Voltar ao mapa" title="Voltar ao mapa">
+          🗺️
+        </button>
+        <div class="brand">
+          <span class="brand-logo">🌟</span>
+          <span class="brand-title">Mundo do Teo</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-pill" title="Estrelas conquistadas">
+          <span class="stat-icon">⭐</span>
+          <span id="hud-stars">0</span>
+        </div>
+        <button id="btn-album" class="btn-pill" aria-label="Álbum de medalhas">
+          <span>🏆</span>
+          <span class="hide-xs">Álbum</span>
+        </button>
+        <button id="btn-sound" class="btn-icon" aria-label="Alternar som" title="Som ligado">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- MAP VIEW -->
+      <section id="map-view" class="view active">
+        <div class="hero-banner">
+          <div class="mascot-avatar" aria-hidden="true">🦉</div>
+          <div class="hero-text">
+            <h1>Oi, Teo! Pronto para jogar?</h1>
+            <p id="hero-subtitle">Escolha um desafio na trilha e descubra segredos incríveis!</p>
+          </div>
+        </div>
+
+        <div class="map-controls">
+          <button id="btn-play-next" class="btn-primary btn-cta">
+            🚀 Jogar Próximo Desafio
+          </button>
+          <button id="btn-unlock-all" class="btn-ghost" title="Liberar todos os desafios para explorar livremente">
+            🔓 Modo Livre
+          </button>
+        </div>
+
+        <div id="worlds-container" class="worlds-container">
+          <!-- Worlds & Trail nodes rendered by JS -->
+        </div>
+      </section>
+
+      <!-- CHALLENGE VIEW -->
+      <section id="challenge-view" class="view">
+        <div class="challenge-header">
+          <span id="challenge-world-badge" class="world-badge">Mundo</span>
+          <div class="challenge-progress-wrap">
+            <span id="challenge-number" class="challenge-number">Desafio 1 de 12</span>
+            <span id="challenge-type-tag" class="type-tag">Lógica</span>
+          </div>
+        </div>
+
+        <article class="challenge-card">
+          <h2 id="challenge-title" class="challenge-title">Título do Desafio</h2>
+
+          <!-- Visual Stage -->
+          <div id="challenge-visual" class="challenge-visual">
+            <!-- SVG / Interactive visual rendered here -->
+          </div>
+
+          <p id="challenge-prompt" class="challenge-prompt">
+            Pergunta do desafio...
+          </p>
+
+          <!-- Interactive Area -->
+          <div id="challenge-interaction" class="challenge-interaction">
+            <!-- Choice cards, Robot grid, or Symmetry grid rendered here -->
+          </div>
+
+          <!-- Mascot Hint Area -->
+          <div class="hint-bar">
+            <button id="btn-hint" class="btn-hint">
+              🦉 Pedir dica da Lumi
+            </button>
+          </div>
+
+          <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
+            <span id="feedback-icon" class="feedback-icon">🦉</span>
+            <p id="feedback-text" class="feedback-text"></p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ALBUM VIEW -->
+      <section id="album-view" class="view">
+        <div class="album-header">
+          <h2>🏆 Álbum de Conquistas do Teo</h2>
+          <p>Complete desafios para desbloquear todas as figurinhas especiais!</p>
+        </div>
+        <div id="album-grid" class="album-grid">
+          <!-- Stickers rendered by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- VICTORY MODAL -->
+    <div id="victory-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="modal-card">
+        <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+        <div class="victory-stars" id="victory-stars">⭐⭐⭐</div>
+        <h2 id="victory-title">Mandou muito bem, Teo!</h2>
+        <p id="victory-message" class="victory-message">Você resolveu o desafio!</p>
+
+        <div class="curiosity-box">
+          <span class="curiosity-label">💡 Segredo de Explorador</span>
+          <p id="victory-curiosity"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-modal-map" class="btn-secondary">🗺️ Ver Trilha</button>
+          <button id="btn-modal-next" class="btn-primary">Próximo ➡️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

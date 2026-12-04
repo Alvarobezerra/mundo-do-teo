@@ -1,0 +1,626 @@
+// Banco de desafios visuais para o Teo (8 anos)
+// Alterna entre mecânicas lúdicas de jogos e problemas visuais inspirados em olimpíadas de conhecimento.
+
+export const WORLDS = [
+  {
+    id: 'ilha',
+    name: 'Ilha dos Padrões',
+    icon: '🌴',
+    color: '#10b981'
+  },
+  {
+    id: 'oficina',
+    name: 'Oficina do Robô Bit',
+    icon: '🤖',
+    color: '#4f46e5'
+  },
+  {
+    id: 'estrelas',
+    name: 'Estação das Estrelas',
+    icon: '🚀',
+    color: '#0ea5e9'
+  },
+  {
+    id: 'planeta',
+    name: 'Planeta & Missões',
+    icon: '🌍',
+    color: '#f59e0b'
+  }
+];
+
+export const STICKERS = [
+  {
+    id: 'explorador',
+    emoji: '🧭',
+    title: 'Primeiro Passo',
+    desc: 'Completou o 1º desafio!',
+    condition: (state) => Object.keys(state.completed).length >= 1
+  },
+  {
+    id: 'construtor',
+    emoji: '🧱',
+    title: 'Olho de Águia',
+    desc: 'Contou os cubos escondidos!',
+    condition: (state) => Boolean(state.completed['c2'])
+  },
+  {
+    id: 'espelho',
+    emoji: '🪞',
+    title: 'Mestre do Espelho',
+    desc: 'Dominou a simetria mágica!',
+    condition: (state) => Boolean(state.completed['c3'])
+  },
+  {
+    id: 'programador',
+    emoji: '🤖',
+    title: 'Piloto do Bit',
+    desc: 'Guiou o Robô Bit até a estrela!',
+    condition: (state) => Boolean(state.completed['c5'])
+  },
+  {
+    id: 'astronomo',
+    emoji: '🌙',
+    title: 'Observador Lunar',
+    desc: 'Acertou o segredo das fases da Lua!',
+    condition: (state) => Boolean(state.completed['c9'])
+  },
+  {
+    id: 'campeao',
+    emoji: '🏆',
+    title: 'Super Explorador',
+    desc: 'Conquistou 15 estrelas ou mais!',
+    condition: (state) => state.totalStars >= 15
+  },
+  {
+    id: 'foguete',
+    emoji: '🚀',
+    title: 'Engenheiro Espacial',
+    desc: 'Acertou o ângulo do foguete!',
+    condition: (state) => Boolean(state.completed['c13'])
+  },
+  {
+    id: 'cofre',
+    emoji: '💰',
+    title: 'Guardião do Cofrinho',
+    desc: 'Calculou o troco na cantina!',
+    condition: (state) => Boolean(state.completed['c14'])
+  }
+];
+
+function svgClock(hour, minute) {
+  const hourAngle = ((hour % 12) + minute / 60) * 30;
+  const minAngle = minute * 6;
+  return `
+    <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" fill="#ffffff" stroke="#4f46e5" stroke-width="6"/>
+      <circle cx="60" cy="16" r="3" fill="#94a3b8"/>
+      <circle cx="104" cy="60" r="3" fill="#94a3b8"/>
+      <circle cx="60" cy="104" r="3" fill="#94a3b8"/>
+      <circle cx="16" cy="60" r="3" fill="#94a3b8"/>
+      <line x1="60" y1="60" x2="60" y2="32" stroke="#1e293b" stroke-width="5" stroke-linecap="round"
+        transform="rotate(${hourAngle} 60 60)"/>
+      <line x1="60" y1="60" x2="60" y2="20" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"
+        transform="rotate(${minAngle} 60 60)"/>
+      <circle cx="60" cy="60" r="5" fill="#4f46e5"/>
+    </svg>
+  `;
+}
+
+function isoCube(x, y, topColor, leftColor, rightColor) {
+  // Isometric cube centered around (x, y)
+  return `
+    <g transform="translate(${x}, ${y})">
+      <polygon points="0,-24 24,-12 0,0 -24,-12" fill="${topColor}" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="-24,-12 0,0 0,26 -24,14" fill="${leftColor}" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="24,-12 0,0 0,26 24,14" fill="${rightColor}" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  `;
+}
+
+export const CHALLENGES = [
+  // --- MUNDO 1: ILHA DOS PADRÕES ---
+  {
+    id: 'c1',
+    worldId: 'ilha',
+    title: 'A Ponte das Pedras',
+    icon: '🪨',
+    tag: 'Padrões',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 420 120" width="420" height="120">
+        <rect x="10" y="75" width="400" height="30" rx="15" fill="#bae6fd"/>
+        <circle cx="48" cy="60" r="24" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+        <polygon points="116,36 142,84 90,84" fill="#facc15" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="160" y="38" width="46" height="46" rx="8" fill="#10b981" stroke="#047857" stroke-width="4"/>
+        <circle cx="252" cy="60" r="24" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+        <polygon points="320,36 346,84 294,84" fill="#facc15" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="364" y="36" width="46" height="48" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="387" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#475569">?</text>
+      </svg>
+    `,
+    prompt: 'Para atravessar o rio, o Teo pisa nas pedras seguindo uma ordem. Qual pedra vem no lugar do "?"?',
+    choices: [
+      { id: 'a', label: 'Círculo Azul', emoji: '🔵' },
+      { id: 'b', label: 'Quadrado Verde', emoji: '🟩' },
+      { id: 'c', label: 'Triângulo Amarelo', emoji: '🔺' },
+      { id: 'd', label: 'Estrela Roxa', emoji: '🟣' }
+    ],
+    answer: 'b',
+    hint: 'Olhe a sequência: Círculo Azul, Triângulo Amarelo, Quadrado Verde... e depois começa tudo de novo!',
+    curiosity: 'Descobrir padrões ajuda nosso cérebro a prever o futuro — os cientistas usam isso até para prever o tempo!'
+  },
+  {
+    id: 'c2',
+    worldId: 'ilha',
+    title: 'A Torre de Cubos',
+    icon: '🧱',
+    tag: 'Visão 3D',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 260 180" width="260" height="180">
+        <!-- Back/bottom layer (2x2 base, 1 hidden behind!) -->
+        ${isoCube(130, 86, '#93c5fd', '#60a5fa', '#3b82f6')}
+        ${isoCube(106, 98, '#93c5fd', '#60a5fa', '#3b82f6')}
+        ${isoCube(154, 98, '#93c5fd', '#60a5fa', '#3b82f6')}
+        ${isoCube(130, 110, '#93c5fd', '#60a5fa', '#3b82f6')}
+        <!-- Second layer (2 cubes on back-left and back) -->
+        ${isoCube(130, 60, '#fde047', '#facc15', '#eab308')}
+        ${isoCube(106, 72, '#fde047', '#facc15', '#eab308')}
+        <!-- Top layer (1 cube) -->
+        ${isoCube(130, 34, '#6ee7b7', '#34d399', '#10b981')}
+      </svg>
+    `,
+    prompt: 'Quantos cubos de madeira foram usados no total para montar esta torre? (Cuidado: existem cubos escondidos embaixo!)',
+    choices: [
+      { id: '5', label: '5 cubos', emoji: '5️⃣' },
+      { id: '6', label: '6 cubos', emoji: '6️⃣' },
+      { id: '7', label: '7 cubos', emoji: '7️⃣' },
+      { id: '8', label: '8 cubos', emoji: '8️⃣' }
+    ],
+    answer: '7',
+    hint: 'Conte por andares! No andar de baixo cabem 4 cubos (2 na frente e 2 atrás). No do meio tem 2 amarelos, e no topo tem 1 verde.',
+    curiosity: 'Arquitetos e criadores de jogos como Minecraft usam a visão 3D para imaginar o que está atrás dos blocos!'
+  },
+  {
+    id: 'c3',
+    worldId: 'ilha',
+    title: 'Espelho Mágico',
+    icon: '🪞',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 70" width="280" height="70">
+        <rect x="10" y="10" width="260" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="41" text-anchor="middle" font-size="16" font-weight="800" fill="#3730a3">
+          Toque nos quadrados da direita para espelhar!
+        </text>
+      </svg>
+    `,
+    prompt: 'Pinte os quadrados do lado direito para que eles fiquem igualzinhos a um reflexo no espelho!',
+    // 4 rows x 4 cols. Left 2 cols are fixed, right 2 cols are interactive.
+    leftPattern: [
+      [1, 0],
+      [1, 1],
+      [0, 1],
+      [1, 0]
+    ],
+    hint: 'O que está perto da linha pontilhada amarela na esquerda também deve ficar perto dela na direita!',
+    curiosity: 'As asas das borboletas e as folhas de muitas árvores têm simetria — um lado é o espelho do outro!'
+  },
+  {
+    id: 'c4',
+    worldId: 'ilha',
+    title: 'Balança das Frutas',
+    icon: '⚖️',
+    tag: 'Raciocínio',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 150" width="380" height="150">
+        <!-- Scale 1 -->
+        <rect x="15" y="12" width="165" height="126" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="35" y1="95" x2="160" y2="95" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="97,95 85,120 110,120" fill="#64748b"/>
+        <text x="58" y="82" text-anchor="middle" font-size="30">🍉</text>
+        <text x="97" y="80" text-anchor="middle" font-size="18" font-weight="900" fill="#4f46e5">=</text>
+        <text x="135" y="82" text-anchor="middle" font-size="24">🍎🍎</text>
+        <!-- Scale 2 -->
+        <rect x="200" y="12" width="165" height="126" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="220" y1="95" x2="345" y2="95" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="282,95 270,120 295,120" fill="#64748b"/>
+        <text x="242" y="82" text-anchor="middle" font-size="28">🍎</text>
+        <text x="278" y="80" text-anchor="middle" font-size="18" font-weight="900" fill="#4f46e5">=</text>
+        <text x="320" y="82" text-anchor="middle" font-size="20">🍓🍓🍓</text>
+      </svg>
+    `,
+    prompt: 'Se 1 melancia pesa igual a 2 maçãs, e 1 maçã pesa igual a 3 morangos... quantos morangos equilibram 1 melancia?',
+    choices: [
+      { id: '3', label: '3 morangos', emoji: '🍓' },
+      { id: '5', label: '5 morangos', emoji: '🍓' },
+      { id: '6', label: '6 morangos', emoji: '🍓' },
+      { id: '8', label: '8 morangos', emoji: '🍓' }
+    ],
+    answer: '6',
+    hint: 'Cada maçã vale 3 morangos. Como a melancia vale 2 maçãs, temos 3 morangos + 3 morangos!',
+    curiosity: 'Trocar uma coisa por outra que vale o mesmo é o segredo por trás de todas as equações matemáticas!'
+  },
+
+  // --- MUNDO 2: OFICINA DO ROBÔ BIT ---
+  {
+    id: 'c5',
+    worldId: 'oficina',
+    title: 'Guia do Robô Bit',
+    icon: '🤖',
+    tag: 'Programação',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          Monte os passos e aperte Testar!
+        </text>
+      </svg>
+    `,
+    prompt: 'Ajude o Robô Bit 🤖 a chegar na estrela ⭐ sem bater nas pedras 🪨!',
+    gridSize: 4,
+    start: [0, 0],
+    goal: [2, 3],
+    walls: [[1, 1], [1, 2], [2, 1]],
+    hint: 'Você pode ir primeiro para baixo ou para a direita, desviando das pedras cinzas do meio!',
+    curiosity: 'Dar instruções passo a passo para um robô se chama algoritmo — é assim que os videogames funcionam!'
+  },
+  {
+    id: 'c6',
+    worldId: 'oficina',
+    title: 'Hora do Foguete',
+    icon: '⏰',
+    tag: 'Tempo',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 130" width="280" height="130">
+        <rect x="10" y="10" width="260" height="110" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <g transform="translate(26, 17)">
+          ${svgClock(3, 0)}
+        </g>
+        <text x="195" y="55" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">Agora são 3 horas.</text>
+        <text x="195" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="#4f46e5">+ 2 horas e meia</text>
+      </svg>
+    `,
+    prompt: 'O relógio marca 3 horas. O foguete do Bit vai decolar daqui a 2 horas e meia. Qual relógio mostra a hora da decolagem?',
+    choices: [
+      { id: 'a', label: '5:00', svg: svgClock(5, 0) },
+      { id: 'b', label: '5:30', svg: svgClock(5, 30) },
+      { id: 'c', label: '6:00', svg: svgClock(6, 0) },
+      { id: 'd', label: '4:30', svg: svgClock(4, 30) }
+    ],
+    answer: 'b',
+    hint: '3 horas + 2 horas dá 5 horas. Com mais meia hora, o ponteiro grande aponta para baixo (no 6, que é 30 minutos)!',
+    curiosity: 'Os ponteiros do relógio dão voltas em círculos de 12 horas — por isso 3 + 2 = 5!'
+  },
+  {
+    id: 'c7',
+    worldId: 'oficina',
+    title: 'Festa da Pizza',
+    icon: '🍕',
+    tag: 'Divisão',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 260 150" width="260" height="150">
+        <circle cx="130" cy="75" r="62" fill="#f59e0b" stroke="#b45309" stroke-width="4"/>
+        <circle cx="130" cy="75" r="52" fill="#fde047"/>
+        <!-- 8 slices -->
+        <line x1="130" y1="23" x2="130" y2="127" stroke="#b45309" stroke-width="2.5"/>
+        <line x1="78" y1="75" x2="182" y2="75" stroke="#b45309" stroke-width="2.5"/>
+        <line x1="93" y1="38" x2="167" y2="112" stroke="#b45309" stroke-width="2.5"/>
+        <line x1="167" y1="38" x2="93" y2="112" stroke="#b45309" stroke-width="2.5"/>
+        <!-- Pepperoni dots -->
+        <circle cx="115" cy="52" r="5" fill="#ef4444"/>
+        <circle cx="148" cy="55" r="5" fill="#ef4444"/>
+        <circle cx="152" cy="92" r="5" fill="#ef4444"/>
+        <circle cx="110" cy="95" r="5" fill="#ef4444"/>
+        <circle cx="132" cy="108" r="5" fill="#ef4444"/>
+      </svg>
+    `,
+    prompt: 'Esta pizza tem 8 fatias. O Teo e mais 3 amigos (4 crianças ao todo!) vão dividir igualmente. Quantas fatias cada um ganha?',
+    choices: [
+      { id: '1', label: '1 fatia', emoji: '🍕' },
+      { id: '2', label: '2 fatias', emoji: '🍕🍕' },
+      { id: '3', label: '3 fatias', emoji: '🍕🍕🍕' },
+      { id: '4', label: '4 fatias', emoji: '🍕🍕🍕🍕' }
+    ],
+    answer: '2',
+    hint: 'Atenção: são 4 crianças (o Teo + 3 amigos). Se você der 2 fatias para cada uma das 4 crianças, dá 2 + 2 + 2 + 2 = 8!',
+    curiosity: 'Ler com calma ("Teo e mais 3 amigos") é um superpoder que evita pegadinhas em qualquer desafio!'
+  },
+  {
+    id: 'c8',
+    worldId: 'oficina',
+    title: 'Os Cabos Coloridos',
+    icon: '🔌',
+    tag: 'Lógica',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 340 150" width="340" height="150">
+        <rect x="15" y="15" width="310" height="120" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <!-- Left plugs -->
+        <circle cx="55" cy="42" r="14" fill="#ef4444"/>
+        <text x="55" y="47" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">1</text>
+        <circle cx="55" cy="78" r="14" fill="#3b82f6"/>
+        <text x="55" y="83" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">2</text>
+        <circle cx="55" cy="114" r="14" fill="#10b981"/>
+        <text x="55" y="119" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">3</text>
+        <!-- Tangled wires -->
+        <path d="M 69 42 C 140 42, 180 114, 265 114" fill="none" stroke="#ef4444" stroke-width="5"/>
+        <path d="M 69 78 C 140 78, 170 42, 265 42" fill="none" stroke="#3b82f6" stroke-width="5"/>
+        <path d="M 69 114 C 140 114, 180 78, 265 78" fill="none" stroke="#10b981" stroke-width="5"/>
+        <!-- Right machines -->
+        <rect x="265" y="27" width="42" height="30" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+        <text x="286" y="48" text-anchor="middle" font-size="18">⚡</text>
+        <rect x="265" y="63" width="42" height="30" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="3"/>
+        <text x="286" y="84" text-anchor="middle" font-size="18">🎵</text>
+        <rect x="265" y="99" width="42" height="30" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/>
+        <text x="286" y="120" text-anchor="middle" font-size="18">💡</text>
+      </svg>
+    `,
+    prompt: 'Siga os fios com os olhos! Qual tomada liga a lâmpada 💡 lá embaixo?',
+    choices: [
+      { id: '1', label: 'Tomada 1 (Vermelha)', emoji: '🔴' },
+      { id: '2', label: 'Tomada 2 (Azul)', emoji: '🔵' },
+      { id: '3', label: 'Tomada 3 (Verde)', emoji: '🟢' },
+      { id: 'nenhuma', label: 'Nenhuma delas', emoji: '❌' }
+    ],
+    answer: '1',
+    hint: 'Coloque o dedo na Lâmpada 💡 e volte pelo fio dela até o lado esquerdo!',
+    curiosity: 'Seguir caminhos de trás para frente é uma técnica famosa que os detetives e matemáticos usam!'
+  },
+
+  // --- MUNDO 3: ESTAÇÃO DAS ESTRELAS ---
+  {
+    id: 'c9',
+    worldId: 'estrelas',
+    title: 'Fases da Lua',
+    icon: '🌙',
+    tag: 'Astronomia',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 115" width="380" height="115">
+        <rect x="8" y="8" width="364" height="99" rx="18" fill="#0f172a"/>
+        <!-- Lua Nova -->
+        <circle cx="55" cy="58" r="24" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+        <!-- Quarto Crescente -->
+        <circle cx="140" cy="58" r="24" fill="#1e293b"/>
+        <path d="M 140 34 A 24 24 0 0 1 140 82 Z" fill="#fef08a"/>
+        <!-- Lua Cheia -->
+        <circle cx="225" cy="58" r="24" fill="#fef08a"/>
+        <!-- ? -->
+        <circle cx="315" cy="58" r="24" fill="#1e293b" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>
+        <text x="315" y="66" text-anchor="middle" font-size="24" font-weight="900" fill="#f8fafc">?</text>
+      </svg>
+    `,
+    prompt: 'A Lua vai mudando de aparência no céu: Nova, Crescente, Cheia... Qual é a próxima fase no "?"?',
+    choices: [
+      { id: 'a', label: 'Quarto Minguante (metade esquerda)', emoji: '🌗' },
+      { id: 'b', label: 'Duas Luas Cheias', emoji: '🌕' },
+      { id: 'c', label: 'Sol Brilhante', emoji: '☀️' },
+      { id: 'd', label: 'Estrela Cadente', emoji: '🌠' }
+    ],
+    answer: 'a',
+    hint: 'Depois que a Lua fica toda iluminada (Cheia), ela começa a diminuir pelo outro lado!',
+    curiosity: 'A Lua não muda de forma de verdade — nós só vemos partes diferentes iluminadas pelo Sol enquanto ela gira ao redor da Terra!'
+  },
+  {
+    id: 'c10',
+    worldId: 'estrelas',
+    title: 'A Fila dos Aliens',
+    icon: '👾',
+    tag: 'Ordenação',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="180" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">
+          🟣 Roxo é MAIS ALTO que o 🟢 Verde.
+        </text>
+        <text x="180" y="72" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">
+          🟠 Laranja é MENOR que o 🟢 Verde.
+        </text>
+        <text x="180" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">
+          Organize do menor para o maior!
+        </text>
+      </svg>
+    `,
+    prompt: 'Se colocarmos os 3 alienígenas em fila do menor para o maior, quem fica bem no MEIO?',
+    choices: [
+      { id: 'roxo', label: 'Alien Roxo', emoji: '🟣' },
+      { id: 'verde', label: 'Alien Verde', emoji: '🟢' },
+      { id: 'laranja', label: 'Alien Laranja', emoji: '🟠' },
+      { id: 'igual', label: 'Todos têm o mesmo tamanho', emoji: '📏' }
+    ],
+    answer: 'verde',
+    hint: 'O Roxo é maior que o Verde, e o Laranja é menor que o Verde. Então quem está entre os dois?',
+    curiosity: 'Comparar pistas uma por uma ajuda a resolver mistérios sem precisar adivinhar!'
+  },
+  {
+    id: 'c11',
+    worldId: 'estrelas',
+    title: 'Missão Asteroide',
+    icon: '☄️',
+    tag: 'Programação',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          Desvie dos asteroides no espaço!
+        </text>
+      </svg>
+    `,
+    prompt: 'Programe o Robô Bit 🤖 para pegar o cristal espacial ⭐ desviando dos asteroides 🪨!',
+    gridSize: 5,
+    start: [4, 0],
+    goal: [0, 4],
+    walls: [[3, 0], [3, 1], [1, 2], [1, 3], [2, 3]],
+    hint: 'Comece andando para a direita para sair de baixo dos primeiros asteroides!',
+    curiosity: 'Os robôs que exploram Marte recebem comandos da Terra exatamente assim, em blocos de movimento!'
+  },
+  {
+    id: 'c12',
+    worldId: 'estrelas',
+    title: 'O Guarda-Roupa Espacial',
+    icon: '👕',
+    tag: 'Combinações',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="160" height="110" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <text x="90" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#1d4ed8">2 Capacete / Boné</text>
+        <text x="90" y="84" text-anchor="middle" font-size="40">🧢  🎩</text>
+        <rect x="190" y="10" width="160" height="110" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+        <text x="270" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#a16207">3 Camisetas</text>
+        <text x="270" y="84" text-anchor="middle" font-size="34">🔴 🟢 🔵</text>
+      </svg>
+    `,
+    prompt: 'O Teo tem 2 chapéus e 3 camisetas diferentes. De quantas maneiras diferentes ele pode se vestir usando 1 chapéu e 1 camiseta?',
+    choices: [
+      { id: '5', label: '5 combinações', emoji: '5️⃣' },
+      { id: '6', label: '6 combinações', emoji: '6️⃣' },
+      { id: '7', label: '7 combinações', emoji: '7️⃣' },
+      { id: '9', label: '9 combinações', emoji: '9️⃣' }
+    ],
+    answer: '6',
+    hint: 'Com o boné 🧢 ele pode usar 3 camisetas. Com a cartola 🎩 ele também pode usar 3 camisetas. Quanto dá 3 + 3?',
+    curiosity: 'Contar combinações é um dos truques favoritos dos criadores de jogos para fazer milhares de personagens diferentes!'
+  },
+
+  // --- MUNDO 4: PLANETA & MISSÕES (OBAFOG, OBEF, OBICT, OBA) ---
+  {
+    id: 'c13',
+    worldId: 'planeta',
+    title: 'Foguete de Canudo',
+    icon: '🚀',
+    tag: 'Física Prática',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 140" width="380" height="140">
+        <rect x="10" y="10" width="360" height="120" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <line x1="25" y1="112" x2="355" y2="112" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+        <!-- Trajectory A: straight up -->
+        <path d="M 60 110 L 60 28" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+        <text x="60" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#475569">A (Em pé)</text>
+        <!-- Trajectory B: 45 deg -->
+        <path d="M 60 110 Q 190 15 315 110" stroke="#4f46e5" stroke-width="4" stroke-dasharray="6 4" fill="none"/>
+        <text x="195" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#4f46e5">B (Inclinado no meio)</text>
+        <!-- Trajectory C: almost flat -->
+        <path d="M 60 110 Q 100 95 140 110" stroke="#f97316" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+        <text x="140" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#ea580c">C (Quase deitado)</text>
+        <text x="58" y="110" font-size="24">🚀</text>
+      </svg>
+    `,
+    prompt: 'O Teo construiu um foguete de papel e canudo! Em qual posição ele deve soprar para o foguete ir MAIS LONGE na horizontal?',
+    choices: [
+      { id: 'a', label: 'A: Apontado reto para cima', emoji: '⬆️' },
+      { id: 'b', label: 'B: Inclinado no meio (45°)', emoji: '↗️' },
+      { id: 'c', label: 'C: Quase deitado no chão', emoji: '➡️' },
+      { id: 'd', label: 'Apontado para baixo', emoji: '⬇️' }
+    ],
+    answer: 'b',
+    hint: 'Se apontar reto para cima, ele sobe e cai no mesmo lugar. Se apontar quase deitado, bate logo no chão. O meio-termo faz o arco mais longo!',
+    curiosity: 'Na física dos lançamentos, o ângulo de 45 graus (bem no meio!) é o campeão de distância — até no futebol quando o goleiro dá um chutão!'
+  },
+  {
+    id: 'c14',
+    worldId: 'planeta',
+    title: 'A Cantina do Explorador',
+    icon: '🪙',
+    tag: 'Dinheiro & Troco',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 135" width="380" height="135">
+        <rect x="10" y="10" width="360" height="115" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+        <!-- Nota de 10 -->
+        <rect x="28" y="34" width="94" height="52" rx="8" fill="#fca5a5" stroke="#dc2626" stroke-width="3"/>
+        <text x="75" y="66" text-anchor="middle" font-size="20" font-weight="900" fill="#7f1d1d">R$ 10</text>
+        <text x="75" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#64748b">O que Teo tem</text>
+        <!-- Itens -->
+        <rect x="150" y="24" width="95" height="86" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="197" y="58" text-anchor="middle" font-size="24">🧃 R$ 4</text>
+        <text x="197" y="92" text-anchor="middle" font-size="24">🥪 R$ 3</text>
+        <!-- Troco -->
+        <rect x="268" y="34" width="84" height="52" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="3" stroke-dasharray="5 4"/>
+        <text x="310" y="66" text-anchor="middle" font-size="18" font-weight="900" fill="#047857">Troco?</text>
+      </svg>
+    `,
+    prompt: 'O Teo tem R$ 10. Ele comprou um suco de R$ 4 e um lanche de R$ 3. Quanto dinheiro sobrou de troco para guardar no cofrinho?',
+    choices: [
+      { id: '2', label: 'R$ 2', emoji: '🪙' },
+      { id: '3', label: 'R$ 3', emoji: '🪙' },
+      { id: '4', label: 'R$ 4', emoji: '🪙' },
+      { id: '7', label: 'R$ 7', emoji: '💵' }
+    ],
+    answer: '3',
+    hint: 'Primeiro some o que ele gastou: 4 + 3 = 7 reais. Agora tire 7 de 10!',
+    curiosity: 'Guardar o troco no cofrinho aos poucos ajuda a conquistar brinquedos ou livros maiores no futuro!'
+  },
+  {
+    id: 'c15',
+    worldId: 'planeta',
+    title: 'Energia do Sol',
+    icon: '☀️',
+    tag: 'Ciência & Tech',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+        <circle cx="70" cy="48" r="24" fill="#facc15"/>
+        <path d="M 98 58 L 155 72" stroke="#f59e0b" stroke-width="4" stroke-dasharray="6 4"/>
+        <polygon points="150,82 220,62 240,94 170,112" fill="#1d4ed8" stroke="#1e293b" stroke-width="3"/>
+        <line x1="185" y1="72" x2="205" y2="103" stroke="#93c5fd" stroke-width="2"/>
+        <line x1="160" y1="97" x2="230" y2="78" stroke="#93c5fd" stroke-width="2"/>
+        <text x="295" y="75" text-anchor="middle" font-size="30">🔋⚡</text>
+      </svg>
+    `,
+    prompt: 'A base espacial do Teo usa placas azuis no telhado para gerar eletricidade sem poluir. O que essas placas usam para produzir energia?',
+    choices: [
+      { id: 'sol', label: 'Luz do Sol', emoji: '☀️' },
+      { id: 'areia', label: 'Areia da praia', emoji: '🏖️' },
+      { id: 'gelo', label: 'Cubos de gelo', emoji: '🧊' },
+      { id: 'nuvem', label: 'Som do trovão', emoji: '🌩️' }
+    ],
+    answer: 'sol',
+    hint: 'Olhe o desenho: os raios amarelos estão saindo lá de cima e batendo na placa azul!',
+    curiosity: 'Essa é a energia solar! Até a Estação Espacial Internacional usa placas gigantes como essas no espaço!'
+  },
+  {
+    id: 'c16',
+    worldId: 'planeta',
+    title: 'Dia e Noite na Terra',
+    icon: '🌍',
+    tag: 'Astronomia',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 135" width="360" height="135">
+        <rect x="10" y="10" width="340" height="115" rx="16" fill="#0f172a"/>
+        <circle cx="65" cy="68" r="30" fill="#facc15"/>
+        <line x1="102" y1="48" x2="150" y2="54" stroke="#fde047" stroke-width="3"/>
+        <line x1="102" y1="68" x2="150" y2="68" stroke="#fde047" stroke-width="3"/>
+        <line x1="102" y1="88" x2="150" y2="82" stroke="#fde047" stroke-width="3"/>
+        <!-- Earth half lit, half dark -->
+        <circle cx="220" cy="68" r="42" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+        <path d="M 220 26 A 42 42 0 0 0 220 110 Z" fill="#38bdf8"/>
+        <circle cx="200" cy="60" r="8" fill="#22c55e"/>
+        <circle cx="242" cy="74" r="6" fill="#475569"/>
+        <text x="195" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">Lado A</text>
+        <text x="245" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#94a3b8">Lado B</text>
+      </svg>
+    `,
+    prompt: 'Quando o Sol ilumina o Lado A da Terra, lá é dia. Por que depois de algumas horas o Lado A vira noite?',
+    choices: [
+      { id: 'gira', label: 'Porque a Terra gira como um pião', emoji: '🌀' },
+      { id: 'apaga', label: 'Porque o Sol se apaga toda noite', emoji: '💡' },
+      { id: 'lua', label: 'Porque a Lua empurra o Sol', emoji: '🌙' },
+      { id: 'nuvens', label: 'Porque as nuvens cobrem tudo', emoji: '☁️' }
+    ],
+    answer: 'gira',
+    hint: 'Imagine uma bola girando na frente de uma lanterna: a parte que está na luz vai girando até ir para a sombra!',
+    curiosity: 'A Terra dá uma volta completa em torno de si mesma em 24 horas — é exatamente a duração de um dia inteiro!'
+  }
+];
