@@ -1,12 +1,12 @@
 import { WORLDS, CHALLENGES, STICKERS } from './challenges.js';
 import { sound } from './audio.js';
 
-const STORAGE_KEY = 'mundo_do_teo_v1';
+const STORAGE_KEY = 'mundo_do_teo_v2';
 
 const defaultState = {
   completed: {}, // { challengeId: stars (1..3) }
   totalStars: 0,
-  freeMode: false,
+  freeMode: true,
   soundEnabled: true
 };
 
@@ -519,7 +519,7 @@ btnModalNext.addEventListener('click', () => {
 // Register Service Worker for PWA offline support
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=2').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=3').catch(() => {});
   });
 }
 
