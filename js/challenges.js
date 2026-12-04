@@ -216,6 +216,14 @@ export const CHALLENGES = [
       { id: '7', label: '7 cubos', emoji: '7️⃣' },
       { id: '8', label: '8 cubos', emoji: '8️⃣' }
     ],
+    distractorPool: [
+      { id: '4', label: '4 cubos', emoji: '4️⃣' },
+      { id: '5', label: '5 cubos', emoji: '5️⃣' },
+      { id: '6', label: '6 cubos', emoji: '6️⃣' },
+      { id: '8', label: '8 cubos', emoji: '8️⃣' },
+      { id: '9', label: '9 cubos', emoji: '9️⃣' },
+      { id: '10', label: '10 cubos', emoji: '🔟' }
+    ],
     answer: '7',
     hint: 'Conte por andares! No andar de baixo cabem 4 cubos (2 na frente e 2 atrás). No do meio tem 2 amarelos, e no topo tem 1 verde.',
     curiosity: 'Arquitetos e criadores de jogos como Minecraft usam a visão 3D para imaginar o que está atrás dos blocos!'
@@ -277,6 +285,15 @@ export const CHALLENGES = [
       { id: '5', label: '5 morangos', emoji: '🍓' },
       { id: '6', label: '6 morangos', emoji: '🍓' },
       { id: '8', label: '8 morangos', emoji: '🍓' }
+    ],
+    distractorPool: [
+      { id: '2', label: '2 morangos', emoji: '🍓' },
+      { id: '3', label: '3 morangos', emoji: '🍓' },
+      { id: '4', label: '4 morangos', emoji: '🍓' },
+      { id: '5', label: '5 morangos', emoji: '🍓' },
+      { id: '7', label: '7 morangos', emoji: '🍓' },
+      { id: '8', label: '8 morangos', emoji: '🍓' },
+      { id: '9', label: '9 morangos', emoji: '🍓' }
     ],
     answer: '6',
     hint: 'Cada maçã vale 3 morangos. Como a melancia vale 2 maçãs, temos 3 morangos + 3 morangos!',
@@ -525,6 +542,14 @@ export const CHALLENGES = [
       { id: '7', label: '7 combinações', emoji: '7️⃣' },
       { id: '9', label: '9 combinações', emoji: '9️⃣' }
     ],
+    distractorPool: [
+      { id: '4', label: '4 combinações', emoji: '4️⃣' },
+      { id: '5', label: '5 combinações', emoji: '5️⃣' },
+      { id: '7', label: '7 combinações', emoji: '7️⃣' },
+      { id: '8', label: '8 combinações', emoji: '8️⃣' },
+      { id: '9', label: '9 combinações', emoji: '9️⃣' },
+      { id: '10', label: '10 combinações', emoji: '🔟' }
+    ],
     answer: '6',
     hint: 'Com o boné 🧢 ele pode usar 3 camisetas. Com a cartola 🎩 ele também pode usar 3 camisetas. Quanto dá 3 + 3?',
     curiosity: 'Contar combinações é um dos truques favoritos dos criadores de jogos para fazer milhares de personagens diferentes!'
@@ -593,6 +618,14 @@ export const CHALLENGES = [
       { id: '2', label: 'R$ 2', emoji: '🪙' },
       { id: '3', label: 'R$ 3', emoji: '🪙' },
       { id: '4', label: 'R$ 4', emoji: '🪙' },
+      { id: '7', label: 'R$ 7', emoji: '💵' }
+    ],
+    distractorPool: [
+      { id: '1', label: 'R$ 1', emoji: '🪙' },
+      { id: '2', label: 'R$ 2', emoji: '🪙' },
+      { id: '4', label: 'R$ 4', emoji: '🪙' },
+      { id: '5', label: 'R$ 5', emoji: '💵' },
+      { id: '6', label: 'R$ 6', emoji: '💵' },
       { id: '7', label: 'R$ 7', emoji: '💵' }
     ],
     answer: '3',
@@ -693,6 +726,14 @@ export const CHALLENGES = [
       { id: '8', label: '8 cubos', emoji: '8️⃣' },
       { id: '9', label: '9 cubos', emoji: '9️⃣' },
       { id: '10', label: '10 cubos', emoji: '🔟' }
+    ],
+    distractorPool: [
+      { id: '6', label: '6 cubos', emoji: '6️⃣' },
+      { id: '7', label: '7 cubos', emoji: '7️⃣' },
+      { id: '8', label: '8 cubos', emoji: '8️⃣' },
+      { id: '10', label: '10 cubos', emoji: '🔟' },
+      { id: '11', label: '11 cubos', emoji: '🧱' },
+      { id: '12', label: '12 cubos', emoji: '🧱' }
     ],
     answer: '9',
     hint: 'No andar azul de baixo são 2 fileiras de 3 cubos (6 ao todo). No amarelo são 2 cubos, e no rosa de cima tem 1!',
@@ -925,6 +966,14 @@ export const CHALLENGES = [
       { id: 'saturno', label: 'Saturno', emoji: '🪐' },
       { id: 'mercurio', label: 'Mercúrio', emoji: '⚪' }
     ],
+    distractorPool: [
+      { id: 'marte', label: 'Marte', emoji: '🔴' },
+      { id: 'terra', label: 'Terra', emoji: '🌍' },
+      { id: 'mercurio', label: 'Mercúrio', emoji: '⚪' },
+      { id: 'venus', label: 'Vênus', emoji: '🟡' },
+      { id: 'jupiter', label: 'Júpiter', emoji: '🟠' },
+      { id: 'netuno', label: 'Netuno', emoji: '🔵' }
+    ],
     answer: 'saturno',
     hint: 'É o planeta desenhado bem na ponta direita, com um grande arco amarelo em volta!',
     curiosity: 'Os anéis de Saturno são feitos de bilhões de pedaços de gelo e poeira espacial girando bem rápido!'
@@ -954,6 +1003,13 @@ export const CHALLENGES = [
       { id: '3', label: '3 semanas', emoji: '3️⃣' },
       { id: '4', label: '4 semanas', emoji: '4️⃣' }
     ],
+    distractorPool: [
+      { id: '1', label: '1 semana', emoji: '1️⃣' },
+      { id: '3', label: '3 semanas', emoji: '3️⃣' },
+      { id: '4', label: '4 semanas', emoji: '4️⃣' },
+      { id: '5', label: '5 semanas', emoji: '5️⃣' },
+      { id: '6', label: '6 semanas', emoji: '6️⃣' }
+    ],
     answer: '2',
     hint: 'De 12 para chegar em 20 faltam 8 reais. Se ele ganha 4 reais por semana, 4 + 4 = 8!',
     curiosity: 'Planejar quanto tempo falta para juntar dinheiro é um superpoder da educação financeira!'
@@ -981,6 +1037,13 @@ export const CHALLENGES = [
       { id: '8', label: '8 passos', emoji: '8️⃣' },
       { id: '10', label: '10 passos', emoji: '🔟' },
       { id: '12', label: '12 passos', emoji: '🐾' }
+    ],
+    distractorPool: [
+      { id: '5', label: '5 passos', emoji: '5️⃣' },
+      { id: '6', label: '6 passos', emoji: '6️⃣' },
+      { id: '8', label: '8 passos', emoji: '8️⃣' },
+      { id: '12', label: '12 passos', emoji: '🐾' },
+      { id: '14', label: '14 passos', emoji: '🐾' }
     ],
     answer: '10',
     hint: 'Some os 4 lados da borda: 3 + 2 + 3 + 2!',
@@ -1014,6 +1077,14 @@ export const CHALLENGES = [
       { id: '24', label: '24', emoji: '✨' },
       { id: '30', label: '30', emoji: '✨' },
       { id: '32', label: '32', emoji: '🚀' }
+    ],
+    distractorPool: [
+      { id: '18', label: '18', emoji: '✨' },
+      { id: '20', label: '20', emoji: '✨' },
+      { id: '24', label: '24', emoji: '✨' },
+      { id: '28', label: '28', emoji: '✨' },
+      { id: '30', label: '30', emoji: '✨' },
+      { id: '36', label: '36', emoji: '🚀' }
     ],
     answer: '32',
     hint: 'Cada número é o dobro do anterior (2+2=4, 4+4=8, 8+8=16). Quanto é 16 + 16?',

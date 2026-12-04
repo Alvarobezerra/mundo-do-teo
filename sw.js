@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-do-teo-v4';
+const CACHE_NAME = 'mundo-do-teo-v5';
 const ASSETS = [
   './',
   './index.html',

@@ -1,10 +1,11 @@
-import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=4';
+import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=5';
 import { sound } from './audio.js';
 
 const STORAGE_KEY = 'mundo_do_teo_v2';
 
 const defaultState = {
   completed: {}, // { challengeId: stars (1..3) }
+  missed: {}, // { challengeId: missCount }
   totalStars: 0,
   freeMode: true,
   soundEnabled: true
@@ -13,6 +14,7 @@ const defaultState = {
 let state = loadState();
 let currentChallenge = null;
 let attempts = 0;
+let pendingSkipTimer = null;
 
 // DOM Elements
 const views = {
@@ -79,7 +81,15 @@ function updateHud() {
   btnUnlockAll.textContent = state.freeMode ? '🔓 Modo Livre: Ligado' : '🔓 Modo Livre';
 }
 
+function clearPendingSkip() {
+  if (pendingSkipTimer) {
+    clearTimeout(pendingSkipTimer);
+    pendingSkipTimer = null;
+  }
+}
+
 function showView(name) {
+  clearPendingSkip();
   Object.entries(views).forEach(([key, el]) => {
     el.classList.toggle('active', key === name);
   });
@@ -95,8 +105,26 @@ function isChallengeUnlocked(index) {
 }
 
 function getNextChallengeIndex() {
-  const idx = CHALLENGES.findIndex((c) => !state.completed[c.id]);
-  return idx === -1 ? 0 : idx;
+  const freshIdx = CHALLENGES.findIndex((c) => !state.completed[c.id] && !state.missed[c.id]);
+  if (freshIdx !== -1) return freshIdx;
+  const missedIdx = CHALLENGES.findIndex((c) => !state.completed[c.id]);
+  return missedIdx === -1 ? 0 : missedIdx;
+}
+
+function getNextChallengeAfter(currentId) {
+  const startIdx = CHALLENGES.findIndex((c) => c.id === currentId);
+  const total = CHALLENGES.length;
+  // 1. Procura o próximo desafio ainda não completado e não pulado
+  for (let offset = 1; offset < total; offset++) {
+    const c = CHALLENGES[(startIdx + offset) % total];
+    if (!state.completed[c.id] && !state.missed[c.id]) return c.id;
+  }
+  // 2. Se todos os novos acabaram, retoma um dos que ficaram para depois
+  for (let offset = 1; offset < total; offset++) {
+    const c = CHALLENGES[(startIdx + offset) % total];
+    if (!state.completed[c.id]) return c.id;
+  }
+  return null;
 }
 
 function renderMap() {
@@ -124,14 +152,22 @@ function renderMap() {
       const globalIdx = CHALLENGES.findIndex((item) => item.id === ch.id);
       const unlocked = isChallengeUnlocked(globalIdx);
       const stars = state.completed[ch.id] || 0;
+      const isMissed = !stars && Boolean(state.missed[ch.id]);
 
       const btn = document.createElement('button');
       btn.className = 'node-btn';
       if (stars > 0) btn.classList.add('completed');
+      else if (isMissed) btn.classList.add('missed');
       else if (unlocked) btn.classList.add('unlocked');
       btn.disabled = !unlocked;
 
-      const starsText = stars > 0 ? '⭐'.repeat(stars) : unlocked ? 'Jogar!' : '🔒';
+      const starsText = stars > 0
+        ? '⭐'.repeat(stars)
+        : isMissed
+        ? '🔄 Retomar'
+        : unlocked
+        ? 'Jogar!'
+        : '🔒';
       btn.innerHTML = `
         <span class="node-icon">${ch.icon}</span>
         <span class="node-name">${globalIdx + 1}. ${ch.title}</span>
@@ -164,6 +200,7 @@ function renderAlbum() {
 }
 
 function openChallenge(challengeId) {
+  clearPendingSkip();
   const idx = CHALLENGES.findIndex((c) => c.id === challengeId);
   if (idx === -1) return;
   currentChallenge = CHALLENGES[idx];
@@ -200,11 +237,34 @@ function renderInteraction(ch) {
   }
 }
 
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildChoicesForChallenge(ch) {
+  const correct = ch.choices.find((c) => c.id === ch.answer);
+  let wrongList;
+  if (Array.isArray(ch.distractorPool) && ch.distractorPool.length >= 3) {
+    const pool = ch.distractorPool.filter((c) => c.id !== ch.answer);
+    wrongList = shuffleArray(pool).slice(0, 3);
+  } else {
+    wrongList = ch.choices.filter((c) => c.id !== ch.answer);
+  }
+  return shuffleArray([correct, ...wrongList]);
+}
+
 function renderChoiceInteraction(ch) {
   const grid = document.createElement('div');
   grid.className = 'choices-grid';
+  const renderedChoices = buildChoicesForChallenge(ch);
+  let locked = false;
 
-  ch.choices.forEach((choice) => {
+  renderedChoices.forEach((choice) => {
     const btn = document.createElement('button');
     btn.className = 'choice-btn';
     btn.innerHTML = `
@@ -212,16 +272,33 @@ function renderChoiceInteraction(ch) {
       <span>${choice.label}</span>
     `;
     btn.addEventListener('click', () => {
+      if (locked) return;
       if (choice.id === ch.answer) {
+        locked = true;
         btn.classList.add('correct');
         completeCurrentChallenge();
       } else {
-        attempts++;
+        locked = true;
         sound.nudge();
-        btn.classList.remove('wrong');
-        void btn.offsetWidth;
         btn.classList.add('wrong');
-        showHint(`Quase lá! ${ch.hint}`);
+        grid.querySelectorAll('.choice-btn').forEach((b) => {
+          b.disabled = true;
+        });
+
+        state.missed[ch.id] = (state.missed[ch.id] || 0) + 1;
+        saveState();
+
+        showHint(`Ops! Esse ficou para depois na trilha! Vamos para o próximo desafio agora... 🔄`);
+
+        const nextId = getNextChallengeAfter(ch.id);
+        pendingSkipTimer = setTimeout(() => {
+          pendingSkipTimer = null;
+          if (nextId) {
+            openChallenge(nextId);
+          } else {
+            showView('map');
+          }
+        }, 1900);
       }
     });
     grid.appendChild(btn);
@@ -444,7 +521,10 @@ function launchConfetti() {
 
 function completeCurrentChallenge() {
   sound.win();
-  const earnedStars = attempts === 0 ? 3 : attempts === 1 ? 2 : 1;
+  const missCount = state.missed[currentChallenge.id] || 0;
+  delete state.missed[currentChallenge.id];
+  const totalTries = attempts + missCount;
+  const earnedStars = totalTries === 0 ? 3 : totalTries === 1 ? 2 : 1;
   const prevStars = state.completed[currentChallenge.id] || 0;
   state.completed[currentChallenge.id] = Math.max(prevStars, earnedStars);
   saveState();
@@ -453,12 +533,12 @@ function completeCurrentChallenge() {
   victoryMessage.textContent =
     earnedStars === 3
       ? 'De primeira! Você é um gênio explorador!'
-      : 'Muito bem! Você não desistiu e conseguiu!';
+      : 'Muito bem! Você voltou e conseguiu!';
   victoryCuriosity.textContent = currentChallenge.curiosity;
 
-  const idx = CHALLENGES.findIndex((c) => c.id === currentChallenge.id);
-  const hasNext = idx < CHALLENGES.length - 1;
-  btnModalNext.classList.toggle('hidden', !hasNext);
+  const nextId = getNextChallengeAfter(currentChallenge.id);
+  btnModalNext.classList.toggle('hidden', !nextId);
+  btnModalNext.dataset.nextId = nextId || '';
 
   launchConfetti();
   victoryModal.classList.remove('hidden');
@@ -508,9 +588,9 @@ btnModalMap.addEventListener('click', () => {
 btnModalNext.addEventListener('click', () => {
   sound.pop();
   victoryModal.classList.add('hidden');
-  const idx = CHALLENGES.findIndex((c) => c.id === currentChallenge.id);
-  if (idx + 1 < CHALLENGES.length) {
-    openChallenge(CHALLENGES[idx + 1].id);
+  const nextId = btnModalNext.dataset.nextId;
+  if (nextId) {
+    openChallenge(nextId);
   } else {
     showView('map');
   }
@@ -519,7 +599,7 @@ btnModalNext.addEventListener('click', () => {
 // Register Service Worker for PWA offline support
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=4').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=5').catch(() => {});
   });
 }
 

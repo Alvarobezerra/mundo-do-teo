@@ -306,6 +306,12 @@ body {
   box-shadow: 0 4px 0 #10b981;
 }
 
+.node-btn.missed {
+  background: #fffbeb;
+  border-color: #fbbf24;
+  box-shadow: 0 4px 0 #f59e0b;
+}
+
 .node-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
