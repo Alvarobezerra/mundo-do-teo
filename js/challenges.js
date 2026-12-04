@@ -25,6 +25,24 @@ export const WORLDS = [
     name: 'Planeta & Missões',
     icon: '🌍',
     color: '#f59e0b'
+  },
+  {
+    id: 'enigmas',
+    name: 'Vale dos Enigmas',
+    icon: '🧩',
+    color: '#8b5cf6'
+  },
+  {
+    id: 'lab',
+    name: 'Laboratório Maluco',
+    icon: '🧪',
+    color: '#ec4899'
+  },
+  {
+    id: 'galaxia',
+    name: 'Galáxia & Tesouro',
+    icon: '🪐',
+    color: '#0284c7'
   }
 ];
 
@@ -84,6 +102,27 @@ export const STICKERS = [
     title: 'Guardião do Cofrinho',
     desc: 'Calculou o troco na cantina!',
     condition: (state) => Boolean(state.completed['c14'])
+  },
+  {
+    id: 'detetive',
+    emoji: '🕵️',
+    title: 'Decifrador de Códigos',
+    desc: 'Desvendou o código secreto!',
+    condition: (state) => Boolean(state.completed['c18'])
+  },
+  {
+    id: 'cientista',
+    emoji: '🧪',
+    title: 'Cientista Curioso',
+    desc: 'Completou o Laboratório Maluco!',
+    condition: (state) => ['c21', 'c22', 'c23', 'c24'].every((id) => Boolean(state.completed[id]))
+  },
+  {
+    id: 'mestre',
+    emoji: '👑',
+    title: 'Lenda da Galáxia',
+    desc: 'Conquistou 50 estrelas ou mais!',
+    condition: (state) => state.totalStars >= 50
   }
 ];
 
@@ -622,5 +661,362 @@ export const CHALLENGES = [
     answer: 'gira',
     hint: 'Imagine uma bola girando na frente de uma lanterna: a parte que está na luz vai girando até ir para a sombra!',
     curiosity: 'A Terra dá uma volta completa em torno de si mesma em 24 horas — é exatamente a duração de um dia inteiro!'
+  },
+
+  // --- MUNDO 5: VALE DOS ENIGMAS (OBMEP, Canguru, Bebras) ---
+  {
+    id: 'c17',
+    worldId: 'enigmas',
+    title: 'A Torre Gigante',
+    icon: '🏰',
+    tag: 'Visão 3D',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 190" width="280" height="190">
+        <!-- Base 3x2 (6 cubes) -->
+        ${isoCube(116, 102, '#93c5fd', '#60a5fa', '#3b82f6')}
+        ${isoCube(140, 90, '#93c5fd', '#60a5fa', '#3b82f6')}
+        ${isoCube(164, 78, '#93c5fd', '#60a5fa', '#3b82f6')}
+        ${isoCube(140, 114, '#93c5fd', '#60a5fa', '#3b82f6')}
+        ${isoCube(164, 102, '#93c5fd', '#60a5fa', '#3b82f6')}
+        ${isoCube(188, 90, '#93c5fd', '#60a5fa', '#3b82f6')}
+        <!-- Middle 2 cubes -->
+        ${isoCube(140, 64, '#fde047', '#facc15', '#eab308')}
+        ${isoCube(164, 52, '#fde047', '#facc15', '#eab308')}
+        <!-- Top 1 cube -->
+        ${isoCube(164, 26, '#f9a8d4', '#f472b6', '#ec4899')}
+      </svg>
+    `,
+    prompt: 'Esta torre tem 3 andares! Quantos cubos existem no total, contando os que estão escondidos atrás?',
+    choices: [
+      { id: '7', label: '7 cubos', emoji: '7️⃣' },
+      { id: '8', label: '8 cubos', emoji: '8️⃣' },
+      { id: '9', label: '9 cubos', emoji: '9️⃣' },
+      { id: '10', label: '10 cubos', emoji: '🔟' }
+    ],
+    answer: '9',
+    hint: 'No andar azul de baixo são 2 fileiras de 3 cubos (6 ao todo). No amarelo são 2 cubos, e no rosa de cima tem 1!',
+    curiosity: 'Contar por camadas (de baixo para cima) é o truque dos campeões de desafios espaciais!'
+  },
+  {
+    id: 'c18',
+    worldId: 'enigmas',
+    title: 'O Código Secreto',
+    icon: '🔐',
+    tag: 'Criptografia',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 140" width="360" height="140">
+        <rect x="10" y="10" width="340" height="120" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+        <text x="180" y="38" text-anchor="middle" font-size="14" font-weight="900" fill="#5b21b6">CHAVE SECRETA</text>
+        <text x="180" y="68" text-anchor="middle" font-size="20" font-weight="800" fill="#1e293b">🌟 = C   ⚡ = A   🌙 = S   🔥 = O</text>
+        <rect x="85" y="84" width="190" height="36" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+        <text x="180" y="109" text-anchor="middle" font-size="22" font-weight="900">🌟  ⚡  🌙  ⚡</text>
+      </svg>
+    `,
+    prompt: 'Use a chave secreta para decifrar a mensagem: 🌟 ⚡ 🌙 ⚡. Qual palavra aparece?',
+    choices: [
+      { id: 'caso', label: 'CASO', emoji: '🔎' },
+      { id: 'casa', label: 'CASA', emoji: '🏠' },
+      { id: 'saco', label: 'SACO', emoji: '🎒' },
+      { id: 'coisa', label: 'COSA', emoji: '✨' }
+    ],
+    answer: 'casa',
+    hint: 'Troque cada desenho pela letra dele na ordem: 🌟 é C, ⚡ é A, 🌙 é S, e ⚡ no final é A!',
+    curiosity: 'Trocar letras por símbolos se chama criptografia — é assim que mensagens no celular ficam protegidas!'
+  },
+  {
+    id: 'c19',
+    worldId: 'enigmas',
+    title: 'A Corrida dos Bichos',
+    icon: '🏁',
+    tag: 'Lógica',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="180" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">1. 🐰 Coelho chegou em 1º lugar.</text>
+        <text x="180" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">2. 🦊 Raposa chegou na frente do 🐸 Sapo.</text>
+        <text x="180" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">3. 🐢 Tartaruga chegou depois do 🐸 Sapo.</text>
+      </svg>
+    `,
+    prompt: 'Quem chegou em 2º lugar na corrida da floresta?',
+    choices: [
+      { id: 'coelho', label: 'Coelho', emoji: '🐰' },
+      { id: 'raposa', label: 'Raposa', emoji: '🦊' },
+      { id: 'sapo', label: 'Sapo', emoji: '🐸' },
+      { id: 'tartaruga', label: 'Tartaruga', emoji: '🐢' }
+    ],
+    answer: 'raposa',
+    hint: 'O 1º já é o Coelho. Sobram Raposa, Sapo e Tartaruga. Como a Raposa veio antes do Sapo e o Sapo antes da Tartaruga, quem vem logo depois do Coelho?',
+    curiosity: 'Colocar pistas em ordem em uma linha imaginária resolve quase todos os enigmas de corrida!'
+  },
+  {
+    id: 'c20',
+    worldId: 'enigmas',
+    title: 'Espelho do Castelo',
+    icon: '👑',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#5b21b6">
+          Complete a outra metade do brasão!
+        </text>
+      </svg>
+    `,
+    prompt: 'Toque nos quadrados da direita para espelhar exatamente o desenho da esquerda!',
+    leftPattern: [
+      [1, 1],
+      [0, 1],
+      [1, 1],
+      [0, 0]
+    ],
+    hint: 'Na 1ª linha os dois quadrados estão pintados. Na 2ª linha só o quadrado encostado na linha amarela!',
+    curiosity: 'Muitos castelos, bandeiras e brasões medievais eram desenhados com simetria perfeita!'
+  },
+
+  // --- MUNDO 6: LABORATÓRIO MALUCO (OBR, OBAFOG, OBICT) ---
+  {
+    id: 'c21',
+    worldId: 'lab',
+    title: 'Circuito do Robô',
+    icon: '⚡',
+    tag: 'Programação',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#9d174d">
+          Faça a curva e pegue a bateria ⭐!
+        </text>
+      </svg>
+    `,
+    prompt: 'Guie o Robô Bit 🤖 pelo corredor em S até a estrela ⭐ sem bater nas paredes 🪨!',
+    gridSize: 5,
+    start: [0, 0],
+    goal: [4, 4],
+    walls: [[0, 2], [1, 2], [2, 2], [2, 0], [3, 4], [4, 2]],
+    hint: 'Desça primeiro até a linha 3 ou 4 para passar por baixo da parede do meio!',
+    curiosity: 'Robôs de fábrica usam sensores para não bater nas paredes, seguindo rotas programadas!'
+  },
+  {
+    id: 'c22',
+    worldId: 'lab',
+    title: 'O Foguete Veloz',
+    icon: '🧨',
+    tag: 'Física Prática',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 135" width="380" height="135">
+        <rect x="10" y="10" width="360" height="115" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <!-- A: flat nose, huge front wings -->
+        <rect x="48" y="45" width="24" height="62" rx="4" fill="#94a3b8"/>
+        <rect x="26" y="48" width="68" height="14" fill="#f87171"/>
+        <text x="60" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#1e293b">A</text>
+        <!-- B: pointy nose, tail fins -->
+        <polygon points="190,26 176,50 204,50" fill="#4f46e5"/>
+        <rect x="176" y="50" width="28" height="55" fill="#6366f1"/>
+        <polygon points="176,85 162,108 176,105" fill="#f59e0b"/>
+        <polygon points="204,85 218,108 204,105" fill="#f59e0b"/>
+        <text x="190" y="20" text-anchor="middle" font-size="14" font-weight="900" fill="#4f46e5">B</text>
+        <!-- C: crooked / no fins -->
+        <rect x="306" y="45" width="26" height="62" rx="10" fill="#cbd5e1" transform="rotate(14 319 76)"/>
+        <text x="318" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#1e293b">C</text>
+      </svg>
+    `,
+    prompt: 'O Teo fez 3 foguetes de papel. Qual deles corta o ar melhor e voa mais reto?',
+    choices: [
+      { id: 'a', label: 'A: Ponta reta e asas na frente', emoji: '🧱' },
+      { id: 'b', label: 'B: Bico pontudo e aletas atrás', emoji: '🚀' },
+      { id: 'c', label: 'C: Torto e sem aletas', emoji: '🌀' },
+      { id: 'todos', label: 'Todos voam igual', emoji: '🤷' }
+    ],
+    answer: 'b',
+    hint: 'Um bico pontudo fura o ar com facilidade, e as aletas atrás ajudam o foguete a não girar no ar!',
+    curiosity: 'Esse formato se chama aerodinâmica — os aviões, carros de corrida e até os peixes têm formatos parecidos!'
+  },
+  {
+    id: 'c23',
+    worldId: 'lab',
+    title: 'Afunda ou Flutua?',
+    icon: '💧',
+    tag: 'Ciências',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 340 140" width="340" height="140">
+        <rect x="30" y="15" width="280" height="110" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+        <path d="M 32 45 Q 100 38 170 45 T 308 45 L 308 122 L 32 122 Z" fill="#38bdf8" opacity="0.55"/>
+        <text x="85" y="44" text-anchor="middle" font-size="24">🍾</text>
+        <text x="165" y="112" text-anchor="middle" font-size="24">🪨</text>
+        <text x="245" y="112" text-anchor="middle" font-size="24">🔑</text>
+      </svg>
+    `,
+    prompt: 'No tanque de água, a rolha flutuou e a pedra e a chave afundaram. Se o Teo jogar uma bola de isopor bem leve, o que acontece?',
+    choices: [
+      { id: 'flutua', label: 'Ela flutua na superfície', emoji: '🎈' },
+      { id: 'afunda', label: 'Ela afunda até o fundo', emoji: '⚓' },
+      { id: 'voa', label: 'Ela sai voando', emoji: '🕊️' },
+      { id: 'derrete', label: 'Ela desaparece na hora', emoji: '✨' }
+    ],
+    answer: 'flutua',
+    hint: 'O isopor é cheio de arzinho preso dentro dele, sendo muito mais leve que a água!',
+    curiosity: 'Navios gigantes de metal só flutuam porque são cheios de ar por dentro, ficando mais leves que a água que empurram!'
+  },
+  {
+    id: 'c24',
+    worldId: 'lab',
+    title: 'Lixeira Inteligente',
+    icon: '♻️',
+    tag: 'Sustentabilidade',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 130" width="380" height="130">
+        <rect x="10" y="10" width="360" height="110" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+        <rect x="28" y="34" width="68" height="68" rx="10" fill="#3b82f6"/>
+        <text x="62" y="72" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">PAPEL</text>
+        <rect x="112" y="34" width="68" height="68" rx="10" fill="#ef4444"/>
+        <text x="146" y="72" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">PLÁSTICO</text>
+        <rect x="196" y="34" width="68" height="68" rx="10" fill="#22c55e"/>
+        <text x="230" y="72" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">VIDRO</text>
+        <rect x="280" y="34" width="68" height="68" rx="10" fill="#eab308"/>
+        <text x="314" y="72" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">METAL</text>
+      </svg>
+    `,
+    prompt: 'O Teo terminou um suco de latinha de alumínio 🥫. Em qual lixeira ele deve jogar para reciclar?',
+    choices: [
+      { id: 'azul', label: 'Azul (Papel)', emoji: '🟦' },
+      { id: 'vermelha', label: 'Vermelha (Plástico)', emoji: '🟥' },
+      { id: 'verde', label: 'Verde (Vidro)', emoji: '🟩' },
+      { id: 'amarela', label: 'Amarela (Metal)', emoji: '🟨' }
+    ],
+    answer: 'amarela',
+    hint: 'O alumínio da latinha é um tipo de metal!',
+    curiosity: 'Uma latinha reciclada economiza energia suficiente para deixar uma TV ligada por 3 horas!'
+  },
+
+  // --- MUNDO 7: GALÁXIA & TESOURO (OBA, OBEF, OBMEP) ---
+  {
+    id: 'c25',
+    worldId: 'galaxia',
+    title: 'O Senhor dos Anéis',
+    icon: '🪐',
+    tag: 'Astronomia',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 135" width="360" height="135">
+        <rect x="10" y="10" width="340" height="115" rx="16" fill="#0f172a"/>
+        <circle cx="48" cy="68" r="22" fill="#facc15"/>
+        <circle cx="96" cy="68" r="7" fill="#94a3b8"/>
+        <circle cx="124" cy="68" r="10" fill="#fbbf24"/>
+        <circle cx="158" cy="68" r="11" fill="#38bdf8"/>
+        <circle cx="192" cy="68" r="9" fill="#ef4444"/>
+        <circle cx="238" cy="68" r="22" fill="#fdba74"/>
+        <!-- Saturn with rings -->
+        <ellipse cx="304" cy="68" rx="34" ry="9" fill="none" stroke="#fde047" stroke-width="4" transform="rotate(-18 304 68)"/>
+        <circle cx="304" cy="68" r="16" fill="#fcd34d"/>
+      </svg>
+    `,
+    prompt: 'Navegando pelo Sistema Solar, o Teo viu um planeta gigante famoso pelos seus lindos anéis brilhantes! Qual planeta é esse?',
+    choices: [
+      { id: 'marte', label: 'Marte', emoji: '🔴' },
+      { id: 'terra', label: 'Terra', emoji: '🌍' },
+      { id: 'saturno', label: 'Saturno', emoji: '🪐' },
+      { id: 'mercurio', label: 'Mercúrio', emoji: '⚪' }
+    ],
+    answer: 'saturno',
+    hint: 'É o planeta desenhado bem na ponta direita, com um grande arco amarelo em volta!',
+    curiosity: 'Os anéis de Saturno são feitos de bilhões de pedaços de gelo e poeira espacial girando bem rápido!'
+  },
+  {
+    id: 'c26',
+    worldId: 'galaxia',
+    title: 'O Cofrinho do Skate',
+    icon: '🛹',
+    tag: 'Poupança',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 130" width="380" height="130">
+        <rect x="10" y="10" width="360" height="110" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+        <text x="78" y="64" text-anchor="middle" font-size="34">🛹</text>
+        <text x="78" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="#1e293b">Custa R$ 20</text>
+        <text x="190" y="64" text-anchor="middle" font-size="34">🐷</text>
+        <text x="190" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="#047857">Já tem R$ 12</text>
+        <text x="302" y="64" text-anchor="middle" font-size="30">🪙</text>
+        <text x="302" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#4f46e5">+ R$ 4 por semana</text>
+      </svg>
+    `,
+    prompt: 'O Teo quer comprar um skate de R$ 20. Ele já juntou R$ 12 no cofrinho e ganha R$ 4 por semana. Quantas semanas faltam?',
+    choices: [
+      { id: '1', label: '1 semana', emoji: '1️⃣' },
+      { id: '2', label: '2 semanas', emoji: '2️⃣' },
+      { id: '3', label: '3 semanas', emoji: '3️⃣' },
+      { id: '4', label: '4 semanas', emoji: '4️⃣' }
+    ],
+    answer: '2',
+    hint: 'De 12 para chegar em 20 faltam 8 reais. Se ele ganha 4 reais por semana, 4 + 4 = 8!',
+    curiosity: 'Planejar quanto tempo falta para juntar dinheiro é um superpoder da educação financeira!'
+  },
+  {
+    id: 'c27',
+    worldId: 'galaxia',
+    title: 'Passeio da Formiga',
+    icon: '🐜',
+    tag: 'Perímetro',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 300 140" width="300" height="140">
+        <rect x="65" y="25" width="170" height="90" fill="#dcfce7" stroke="#16a34a" stroke-width="5" rx="6"/>
+        <text x="150" y="19" text-anchor="middle" font-size="14" font-weight="900" fill="#15803d">3 passos</text>
+        <text x="150" y="132" text-anchor="middle" font-size="14" font-weight="900" fill="#15803d">3 passos</text>
+        <text x="32" y="75" text-anchor="middle" font-size="14" font-weight="900" fill="#15803d">2 passos</text>
+        <text x="268" y="75" text-anchor="middle" font-size="14" font-weight="900" fill="#15803d">2 passos</text>
+        <text x="150" y="78" text-anchor="middle" font-size="28">🐜</text>
+      </svg>
+    `,
+    prompt: 'A formiguinha deu uma volta completa pela borda do jardim retangular. Quantos passos ela deu ao todo?',
+    choices: [
+      { id: '5', label: '5 passos', emoji: '5️⃣' },
+      { id: '8', label: '8 passos', emoji: '8️⃣' },
+      { id: '10', label: '10 passos', emoji: '🔟' },
+      { id: '12', label: '12 passos', emoji: '🐾' }
+    ],
+    answer: '10',
+    hint: 'Some os 4 lados da borda: 3 + 2 + 3 + 2!',
+    curiosity: 'A soma de todos os lados em volta de uma figura se chama perímetro!'
+  },
+  {
+    id: 'c28',
+    worldId: 'galaxia',
+    title: 'Salto no Espaço',
+    icon: '🌌',
+    tag: 'Padrões',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 400 115" width="400" height="115">
+        <rect x="8" y="10" width="384" height="95" rx="18" fill="#0f172a"/>
+        <circle cx="52" cy="58" r="24" fill="#3b82f6"/>
+        <text x="52" y="65" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">2</text>
+        <circle cx="126" cy="58" r="24" fill="#6366f1"/>
+        <text x="126" y="65" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">4</text>
+        <circle cx="200" cy="58" r="24" fill="#8b5cf6"/>
+        <text x="200" y="65" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">8</text>
+        <circle cx="274" cy="58" r="24" fill="#ec4899"/>
+        <text x="274" y="65" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">16</text>
+        <circle cx="348" cy="58" r="24" fill="#1e293b" stroke="#facc15" stroke-width="3" stroke-dasharray="5 4"/>
+        <text x="348" y="65" text-anchor="middle" font-size="22" font-weight="900" fill="#facc15">?</text>
+      </svg>
+    `,
+    prompt: 'A nave do Teo dobra o número de energia a cada planeta: 2, 4, 8, 16... Qual número vem no planeta "?"?',
+    choices: [
+      { id: '18', label: '18', emoji: '✨' },
+      { id: '24', label: '24', emoji: '✨' },
+      { id: '30', label: '30', emoji: '✨' },
+      { id: '32', label: '32', emoji: '🚀' }
+    ],
+    answer: '32',
+    hint: 'Cada número é o dobro do anterior (2+2=4, 4+4=8, 8+8=16). Quanto é 16 + 16?',
+    curiosity: 'Dobrar números sem parar cresce super rápido — os computadores usam potências de 2 para guardar toda a memória!'
   }
 ];

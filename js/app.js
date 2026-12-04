@@ -1,4 +1,4 @@
-import { WORLDS, CHALLENGES, STICKERS } from './challenges.js';
+import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=4';
 import { sound } from './audio.js';
 
 const STORAGE_KEY = 'mundo_do_teo_v2';
@@ -519,7 +519,7 @@ btnModalNext.addEventListener('click', () => {
 // Register Service Worker for PWA offline support
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=3').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=4').catch(() => {});
   });
 }
 
