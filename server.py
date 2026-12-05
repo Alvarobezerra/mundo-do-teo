@@ -73,6 +73,7 @@ def build_summary(events, date_filter=None):
         "uniqueCompleted": len(completed_ids),
         "totalHits": total_hits,
         "totalMisses": total_misses,
+        "screenTimeMinutes": total_hits * 5,
         "questions": list(by_question.values()),
         "recentEvents": list(reversed(filtered)),
     }

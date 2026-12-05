@@ -124,6 +124,11 @@
         <div class="card-label">Erros</div>
         <div class="card-val err" id="stat-misses">0</div>
       </div>
+      <div class="card" style="border-color:#c7d2fe;background:#eef2ff;">
+        <div class="card-label">⏱️ Tempo de Tela Ganho</div>
+        <div class="card-val" style="color:var(--primary);" id="stat-screentime">0 min</div>
+        <div class="sub">+5 min por acerto</div>
+      </div>
     </section>
 
     <section class="panel">
@@ -179,6 +184,14 @@
       return parts.length === 2 ? parts[1] : iso;
     }
 
+    function fmtScreenTime(mins) {
+      if (!mins) return '0 min';
+      if (mins < 60) return `${mins} min`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m ? `${h}h ${m}min (${mins}m)` : `${h}h (${mins}m)`;
+    }
+
     function render() {
       if (!auditData) return;
       const summary = mode === 'today' ? auditData.today : auditData.allTime;
@@ -191,6 +204,8 @@
       document.getElementById('stat-attempts').textContent = summary.totalAttempts;
       document.getElementById('stat-hits').textContent = summary.totalHits;
       document.getElementById('stat-misses').textContent = summary.totalMisses;
+      const mins = summary.screenTimeMinutes ?? (summary.totalHits * 5);
+      document.getElementById('stat-screentime').textContent = fmtScreenTime(mins);
 
       const qBody = document.getElementById('questions-body');
       const qEmpty = document.getElementById('questions-empty');
@@ -235,7 +250,7 @@
           tr.innerHTML = `
             <td>${fmtTime(ev.timestamp)}</td>
             <td>${ev.challengeId.toUpperCase()} — ${ev.title}</td>
-            <td><span class="pill ${isOk ? 'pill-ok' : 'pill-err'}">${isOk ? 'Acerto' : 'Erro'}</span></td>
+            <td><span class="pill ${isOk ? 'pill-ok' : 'pill-err'}">${isOk ? 'Acerto (+5 min)' : 'Erro'}</span></td>
             <td>${ev.chosenOption || '—'}</td>
           `;
           eBody.appendChild(tr);
