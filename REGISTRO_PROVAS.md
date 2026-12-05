@@ -25,12 +25,13 @@ Guia de controle das provas oficiais salvas em `c:\Dev\Teodor\referencias\` (foc
 
 | Edição / Ano | Nível | Arquivo | Status no Jogo |
 |---|---|---|---|
-| 28ª OBA (2025) | Nível 1 | `Prova nivel 1 da 28 OBA DE 2025_compressed.pdf` | Pronto para adaptar! |
-| 28ª OBA (2025) | Nível 2 | `Prova nivel 2 da 28 OBA DE 2025_compressed.pdf` | Extra (4º e 5º ano) |
-| 28ª OBA (2025) | Nível 3 | `Prova nível 3 da 28 OBA de 2025_compressed.pdf` | Extra (6º ao 9º ano) |
-| 28ª OBA (2025) | Nível 4 | `Prova nivel 4 da 28 OBA DE 2025_compressed.pdf` | Extra (Ensino Médio) |
-
-> **Dica para próximos downloads da OBA:** para o Teo (3º ano), basta baixar apenas o **Nível 1** (e opcionalmente Nível 2) dos anos anteriores (ex.: 27ª OBA 2024, 26ª OBA 2023) + os gabaritos do Nível 1.
+| 29ª OBA (2026) | Nível 1 (Gabarito Comentado) | `oba_2026_n1_gabarito.pdf` | Pronto para adaptar! |
+| 28ª OBA (2025) | Nível 1 (Prova) | `Prova nivel 1 da 28 OBA DE 2025_compressed.pdf` | Pronto para adaptar! |
+| 28ª OBA (2025) | Nível 1 (Gabarito) | `oba_2025_n1_gabarito.pdf` | Pronto para adaptar! |
+| 27ª OBA (2024) | Nível 1 (Prova + Gabarito) | `oba_2024_n1_prova.pdf` / `oba_2024_n1_gabarito.pdf` | Pronto para adaptar! |
+| 26ª OBA (2023) | Nível 1 (Prova + Gabarito) | `oba_2023_n1_prova.pdf` / `oba_2023_n1_gabarito.pdf` | Pronto para adaptar! |
+| 25ª OBA (2022) | Nível 1 (Prova + Gabarito) | `oba_2022_n1_prova.pdf` / `oba_2022_n1_gabarito.pdf` | Pronto para adaptar! |
+| 28ª OBA (2025) | Níveis 2, 3 e 4 (Provas) | `Prova nivel 2/3/4 da 28 OBA...pdf` | Extras (4º ano+) |
 
 ---
 
