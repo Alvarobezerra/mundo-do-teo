@@ -49,6 +49,12 @@ export const WORLDS = [
     name: 'Copa do Cleiton',
     icon: '🦅',
     color: '#18181b'
+  },
+  {
+    id: 'espaco',
+    name: 'Espaço do Clebisvaldo',
+    icon: '🛸',
+    color: '#0369a1'
   }
 ];
 
@@ -143,6 +149,20 @@ export const STICKERS = [
     title: 'Mestre do Ketchup',
     desc: 'Ajudou Cleiton e Clebisvaldo na cozinha!',
     condition: (state) => Boolean(state.completed['c29']) && Boolean(state.completed['c35'])
+  },
+  {
+    id: 'astronauta',
+    emoji: '🛸',
+    title: 'Explorador da OBA',
+    desc: 'Completou os desafios espaciais da Lua e Foguetes!',
+    condition: (state) => Boolean(state.completed['c37']) && Boolean(state.completed['c40'])
+  },
+  {
+    id: 'maquinista',
+    emoji: '🚂',
+    title: 'Maquinista da Farinha',
+    desc: 'Descobriu o tamanho da locomotiva!',
+    condition: (state) => Boolean(state.completed['c43'])
   }
 ];
 
@@ -1388,5 +1408,254 @@ export const CHALLENGES = [
     walls: [[3, 2], [2, 1], [2, 3], [1, 2]],
     hint: 'Como tem um cone bem na frente do Bit, dê um passo para o lado, suba e volte para o meio!',
     curiosity: 'Nos campeonatos de futebol de robôs da OBR, os robôs precisam desviar dos adversários sozinhos usando algoritmos!'
+  },
+
+  // --- MUNDO 9: ESPAÇO DO CLEBISVALDO (OBA 2024 Nível 1 + OBMEP Mirim 2024) ---
+  {
+    id: 'c37',
+    worldId: 'espaco',
+    title: 'Segredo da Lua',
+    icon: '🌙',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#0f172a"/>
+        <circle cx="290" cy="40" r="3" fill="#fff"/>
+        <circle cx="60" cy="35" r="2" fill="#fff"/>
+        <circle cx="140" cy="28" r="2" fill="#fde047"/>
+        <circle cx="180" cy="72" r="38" fill="#cbd5e1"/>
+        <circle cx="168" cy="62" r="8" fill="#94a3b8"/>
+        <circle cx="195" cy="82" r="10" fill="#94a3b8"/>
+        <circle cx="185" cy="52" r="5" fill="#94a3b8"/>
+        <text x="85" y="84" font-size="30">🚀</text>
+      </svg>
+    `,
+    prompt: 'O Cleiton leu um livro sobre a nossa Lua! Qual frase abaixo é uma MENTIRA (está toda errada) sobre a Lua?',
+    choices: [
+      { id: 'ar', label: 'Na Lua não tem ar para respirar', emoji: '💨' },
+      { id: 'mentira', label: 'A Lua tem mar, floresta e os astronautas moram lá', emoji: '🌲' },
+      { id: 'ceu', label: 'O céu da Lua é escuro mesmo de dia', emoji: '🌌' },
+      { id: 'crateras', label: 'A Lua tem muitas crateras e montanhas', emoji: '🪨' }
+    ],
+    answer: 'mentira',
+    hint: 'Na Lua não existe água líquida nem árvores — e nenhum astronauta mora lá de verdade!',
+    curiosity: 'As partes escuras da Lua pareciam mares para os antigos, por isso deram nomes de "mares", mas são só rochas antigas!'
+  },
+  {
+    id: 'c38',
+    worldId: 'espaco',
+    title: 'Tamanhos no Espaço',
+    icon: '🌍',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#0f172a"/>
+        <circle cx="95" cy="65" r="34" fill="#38bdf8"/>
+        <circle cx="88" cy="58" r="10" fill="#22c55e"/>
+        <text x="95" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Terra</text>
+        <circle cx="200" cy="65" r="18" fill="#94a3b8"/>
+        <text x="200" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Mercúrio</text>
+        <circle cx="285" cy="65" r="11" fill="#e2e8f0"/>
+        <text x="285" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Lua</text>
+      </svg>
+    `,
+    prompt: 'Olhando para o desenho da Terra, de Mercúrio e da Lua, qual frase está CERTA?',
+    choices: [
+      { id: 'certo', label: 'A Terra é maior que Mercúrio, e Mercúrio é maior que a Lua', emoji: '✅' },
+      { id: 'lua', label: 'A Lua é maior que a Terra', emoji: '🌙' },
+      { id: 'merc', label: 'Mercúrio é maior que a Terra', emoji: '⚪' },
+      { id: 'igual', label: 'Todos têm o mesmo tamanho', emoji: '📏' }
+    ],
+    answer: 'certo',
+    hint: 'Compare as bolinhas na imagem da esquerda para a direita: Terra (grande), Mercúrio (médio), Lua (menor)!',
+    curiosity: 'Cabem quase 4 Luas lado a lado na largura da Terra — e Mercúrio é só um pouquinho maior que a Lua!'
+  },
+  {
+    id: 'c39',
+    worldId: 'espaco',
+    title: 'Volta ao Redor do Sol',
+    icon: '☀️',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 320 140" width="320" height="140">
+        <rect x="10" y="10" width="300" height="120" rx="16" fill="#0f172a"/>
+        <ellipse cx="160" cy="70" rx="105" ry="42" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="160" cy="70" r="24" fill="#facc15"/>
+        <circle cx="265" cy="70" r="12" fill="#38bdf8"/>
+        <text x="265" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Terra</text>
+      </svg>
+    `,
+    prompt: 'A Terra gira ao redor do Sol sem parar! Quanto tempo ela demora para dar uma volta completa (1 ano)?',
+    choices: [
+      { id: '365', label: '365 dias', emoji: '📅' },
+      { id: '30', label: '30 dias', emoji: '🗓️' },
+      { id: '7', label: '7 dias', emoji: '📆' },
+      { id: '24', label: '24 horas', emoji: '⏰' }
+    ],
+    distractorPool: [
+      { id: '7', label: '7 dias', emoji: '📆' },
+      { id: '24', label: '24 horas', emoji: '⏰' },
+      { id: '30', label: '30 dias', emoji: '🗓️' },
+      { id: '100', label: '100 dias', emoji: '📅' },
+      { id: '180', label: '180 dias', emoji: '📅' }
+    ],
+    answer: '365',
+    hint: 'Cada volta completa da Terra ao redor do Sol forma 1 ano inteiro!',
+    curiosity: 'Enquanto a Terra dá 1 volta no Sol (365 dias), ela também gira 365 vezes em torno de si mesma!'
+  },
+  {
+    id: 'c40',
+    worldId: 'espaco',
+    title: 'Foguete de Garrafa',
+    icon: '🚀',
+    tag: 'Astronáutica (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <line x1="25" y1="104" x2="335" y2="104" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+        <text x="85" y="96" text-anchor="middle" font-size="26">🚲💨</text>
+        <path d="M 120 96 L 185 96" stroke="#3b82f6" stroke-width="4" stroke-dasharray="5 3"/>
+        <text x="205" y="92" text-anchor="middle" font-size="30">🚀</text>
+        <path d="M 225 76 Q 275 26 320 62" stroke="#4f46e5" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+      </svg>
+    `,
+    prompt: 'Na base de foguetes da OBAFOG, o Clebisvaldo enche a base com uma bomba de pneu de bicicleta. O que acontece quando colocamos MAIS ar comprimido?',
+    choices: [
+      { id: 'longe', label: 'O foguete ganha mais força e voa mais longe', emoji: '🚀' },
+      { id: 'pesado', label: 'O foguete fica pesado e cai na hora', emoji: '🪨' },
+      { id: 'igual', label: 'Voa exatamente a mesma distância', emoji: '🤷' },
+      { id: 'tras', label: 'O foguete voa para trás', emoji: '⬅️' }
+    ],
+    answer: 'longe',
+    hint: 'Mais ar apertado lá dentro significa mais pressão empurrando o foguete na hora do lançamento!',
+    curiosity: 'É por isso que na OBAFOG Nível 1 os estudantes prendem bem a base no chão e bombam bastante ar antes de soltar o gatilho!'
+  },
+  {
+    id: 'c41',
+    worldId: 'espaco',
+    title: 'Pulos do Cleiton',
+    icon: '⚽',
+    tag: 'Sequência (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 120" width="380" height="120">
+        <rect x="10" y="10" width="360" height="100" rx="16" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+        <text x="190" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#065f46">Treino do Corinthians — Pulando Corda</text>
+        <text x="190" y="78" text-anchor="middle" font-size="20" font-weight="900" fill="#1e293b">1º: 2  •  2º: 4  •  3º: 6  •  4º: 8  ...  9º: ?</text>
+      </svg>
+    `,
+    prompt: 'O Cleiton pula corda contando de 2 em 2: no 1º pulo falou 2, no 2º falou 4, no 3º falou 6... Que número ele falou no 9º pulo?',
+    choices: [
+      { id: '16', label: '16', emoji: '🔢' },
+      { id: '18', label: '18', emoji: '🦅' },
+      { id: '20', label: '20', emoji: '🔢' },
+      { id: '22', label: '22', emoji: '🔢' }
+    ],
+    distractorPool: [
+      { id: '14', label: '14', emoji: '🔢' },
+      { id: '16', label: '16', emoji: '🔢' },
+      { id: '20', label: '20', emoji: '🔢' },
+      { id: '22', label: '22', emoji: '🔢' },
+      { id: '24', label: '24', emoji: '🔢' }
+    ],
+    answer: '18',
+    hint: 'Conte 9 vezes de 2 em 2 nos dedos: 2, 4, 6, 8, 10, 12, 14, 16... e o 9º é?',
+    curiosity: 'Contar de 2 em 2 é igualzinho à tabuada do 2: 9 × 2 = 18!'
+  },
+  {
+    id: 'c42',
+    worldId: 'espaco',
+    title: 'Chegada no Campo',
+    icon: '⏰',
+    tag: 'Tempo (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 340 130" width="340" height="130">
+        <rect x="10" y="10" width="320" height="110" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <g transform="translate(26, 17)">
+          ${svgClock(9, 0)}
+        </g>
+        <text x="218" y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#1e293b">Chegou às 9:00 ⚽</text>
+        <text x="218" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#4f46e5">Caminhou 15 minutos</text>
+      </svg>
+    `,
+    prompt: 'O Teo caminhou 15 minutos de casa até o campo de futebol e chegou lá às 9 horas da manhã. A que horas ele saiu de casa?',
+    choices: [
+      { id: '8h45', label: '8 horas e 45 minutos', emoji: '🕗' },
+      { id: '8h30', label: '8 horas e 30 minutos', emoji: '🕣' },
+      { id: '9h15', label: '9 horas e 15 minutos', emoji: '🕘' },
+      { id: '8h15', label: '8 horas e 15 minutos', emoji: '🕗' }
+    ],
+    answer: '8h45',
+    hint: 'Como 1 hora tem 60 minutos, voltando 15 minutos antes das 9 horas fica 8 horas e 45 minutos (60 - 15 = 45)!',
+    curiosity: 'Os relógios contam os minutos até 60, diferente do nosso dinheiro que vai até 100!'
+  },
+  {
+    id: 'c43',
+    worldId: 'espaco',
+    title: 'O Trem da Farinha',
+    icon: '🚂',
+    tag: 'Lógica (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 140" width="380" height="140">
+        <rect x="10" y="10" width="360" height="120" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+        <text x="190" y="48" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">🚂 + 🚃 + 🚃 = 28 metros</text>
+        <text x="190" y="96" text-anchor="middle" font-size="16" font-weight="900" fill="#ea580c">🚂 + 🚃 + 🚃 + 🚃 = 38 metros</text>
+      </svg>
+    `,
+    prompt: 'O trem que leva farinha e ketchup tem uma locomotiva e vagões iguais. Com 2 vagões mede 28 metros. Com 3 vagões mede 38 metros. Quanto mede só a locomotiva 🚂?',
+    choices: [
+      { id: '6', label: '6 metros', emoji: '🚂' },
+      { id: '8', label: '8 metros', emoji: '🚂' },
+      { id: '10', label: '10 metros', emoji: '🚂' },
+      { id: '12', label: '12 metros', emoji: '🚂' }
+    ],
+    distractorPool: [
+      { id: '6', label: '6 metros', emoji: '🚂' },
+      { id: '10', label: '10 metros', emoji: '🚂' },
+      { id: '12', label: '12 metros', emoji: '🚂' },
+      { id: '14', label: '14 metros', emoji: '🚂' },
+      { id: '16', label: '16 metros', emoji: '🚂' }
+    ],
+    answer: '8',
+    hint: 'Quando entrou 1 vagão a mais, o trem aumentou de 28 para 38 (aumentou 10 metros!). Então cada vagão mede 10 m. Tire os 2 vagões (20 m) de 28 m!',
+    curiosity: 'Comparar duas coisas quase iguais para descobrir o valor da diferença é um dos segredos mais legais da matemática!'
+  },
+  {
+    id: 'c44',
+    worldId: 'espaco',
+    title: 'Ovos de Ouro',
+    icon: '🥚',
+    tag: 'Preços (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 130" width="380" height="130">
+        <rect x="10" y="10" width="360" height="110" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+        <text x="190" y="54" text-anchor="middle" font-size="22" font-weight="900" fill="#1e293b">🥚🥚🥚🥚  =  🥚 + R$ 15</text>
+        <text x="190" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#854d0e">4 caixas custam R$ 15 a mais que 1 caixa!</text>
+      </svg>
+    `,
+    prompt: 'Na feira do Clebisvaldo, 4 caixas de ovos custam 15 reais A MAIS do que 1 caixa de ovos. Quanto custam as 4 caixas juntas?',
+    choices: [
+      { id: '15', label: 'R$ 15', emoji: '🪙' },
+      { id: '20', label: 'R$ 20', emoji: '🥚' },
+      { id: '25', label: 'R$ 25', emoji: '💵' },
+      { id: '30', label: 'R$ 30', emoji: '💵' }
+    ],
+    distractorPool: [
+      { id: '12', label: 'R$ 12', emoji: '🪙' },
+      { id: '15', label: 'R$ 15', emoji: '🪙' },
+      { id: '18', label: 'R$ 18', emoji: '💵' },
+      { id: '24', label: 'R$ 24', emoji: '💵' },
+      { id: '25', label: 'R$ 25', emoji: '💵' }
+    ],
+    answer: '20',
+    hint: 'Tire 1 caixa dos dois lados: sobram 3 caixas custando 15 reais! Então cada caixa custa 5 reais (5 + 5 + 5 = 15). E 4 caixas custam?',
+    curiosity: 'Cortar coisas iguais dos dois lados da balança deixa o problema bem pequenininho e fácil!'
   }
 ];

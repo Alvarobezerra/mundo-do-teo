@@ -12,7 +12,7 @@ Guia de controle das provas oficiais salvas em `c:\Dev\Teodor\referencias\` (foc
 | 2025 | 1ª Fase | Mirim 2 | `pf1m2-2025.pdf` | Disponível para desafios extras |
 | 2025 | 2ª Fase | Mirim 1 | `pf2m1-2025.pdf` | Disponível para adaptar |
 | 2025 | 2ª Fase | Mirim 2 | `pf2m2-2025.pdf` | Disponível para desafios extras |
-| 2024 | 1ª Fase | Mirim 1 | `pf1m1-2024.pdf` | Disponível para adaptar |
+| 2024 | 1ª Fase | Mirim 1 | `pf1m1-2024.pdf` | Adaptado no Mundo 9 (`c41`, `c42`, `c43`, `c44`) |
 | 2024 | 1ª Fase | Mirim 2 | `pf1m2-2024.pdf` | Disponível para desafios extras |
 | 2024 | 2ª Fase | Mirim 1 | `pf2m1-2024.pdf` | Disponível para adaptar |
 | 2024 | 2ª Fase | Mirim 2 | `pf2m2-2024.pdf` | Disponível para desafios extras |
@@ -28,7 +28,7 @@ Guia de controle das provas oficiais salvas em `c:\Dev\Teodor\referencias\` (foc
 | 29ª OBA (2026) | Nível 1 (Gabarito Comentado) | `oba_2026_n1_gabarito.pdf` | Pronto para adaptar! |
 | 28ª OBA (2025) | Nível 1 (Prova) | `Prova nivel 1 da 28 OBA DE 2025_compressed.pdf` | Pronto para adaptar! |
 | 28ª OBA (2025) | Nível 1 (Gabarito) | `oba_2025_n1_gabarito.pdf` | Pronto para adaptar! |
-| 27ª OBA (2024) | Nível 1 (Prova + Gabarito) | `oba_2024_n1_prova.pdf` / `oba_2024_n1_gabarito.pdf` | Pronto para adaptar! |
+| 27ª OBA (2024) | Nível 1 (Prova + Gabarito) | `oba_2024_n1_prova.pdf` / `oba_2024_n1_gabarito.pdf` | Adaptado no Mundo 9 (`c37`, `c38`, `c39`, `c40`) |
 | 26ª OBA (2023) | Nível 1 (Prova + Gabarito) | `oba_2023_n1_prova.pdf` / `oba_2023_n1_gabarito.pdf` | Pronto para adaptar! |
 | 25ª OBA (2022) | Nível 1 (Prova + Gabarito) | `oba_2022_n1_prova.pdf` / `oba_2022_n1_gabarito.pdf` | Pronto para adaptar! |
 | 28ª OBA (2025) | Níveis 2, 3 e 4 (Provas) | `Prova nivel 2/3/4 da 28 OBA...pdf` | Extras (4º ano+) |
