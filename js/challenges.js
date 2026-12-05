@@ -43,6 +43,12 @@ export const WORLDS = [
     name: 'Galáxia & Tesouro',
     icon: '🪐',
     color: '#0284c7'
+  },
+  {
+    id: 'copa',
+    name: 'Copa do Cleiton',
+    icon: '🦅',
+    color: '#18181b'
   }
 ];
 
@@ -123,6 +129,20 @@ export const STICKERS = [
     title: 'Lenda da Galáxia',
     desc: 'Conquistou 50 estrelas ou mais!',
     condition: (state) => state.totalStars >= 50
+  },
+  {
+    id: 'timao',
+    emoji: '🦅',
+    title: 'Craque do Timão',
+    desc: 'Acertou o desafio das camisas do Corinthians!',
+    condition: (state) => Boolean(state.completed['c33'])
+  },
+  {
+    id: 'chef',
+    emoji: '🍅',
+    title: 'Mestre do Ketchup',
+    desc: 'Ajudou Cleiton e Clebisvaldo na cozinha!',
+    condition: (state) => Boolean(state.completed['c29']) && Boolean(state.completed['c35'])
   }
 ];
 
@@ -1089,5 +1109,284 @@ export const CHALLENGES = [
     answer: '32',
     hint: 'Cada número é o dobro do anterior (2+2=4, 4+4=8, 8+8=16). Quanto é 16 + 16?',
     curiosity: 'Dobrar números sem parar cresce super rápido — os computadores usam potências de 2 para guardar toda a memória!'
+  },
+
+  // --- MUNDO 8: COPA DO CLEITON (Adaptado de OBMEP Mirim 1 - 2025 e 2026) ---
+  {
+    id: 'c29',
+    worldId: 'copa',
+    title: 'O Ketchup Sumido',
+    icon: '🍅',
+    tag: 'Contagem',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 140" width="380" height="140">
+        <rect x="10" y="10" width="360" height="120" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+        <!-- 7 visible ketchup packets -->
+        <text x="48" y="54" font-size="26">🍅</text>
+        <text x="88" y="54" font-size="26">🍅</text>
+        <text x="128" y="54" font-size="26">🍅</text>
+        <text x="168" y="54" font-size="26">🍅</text>
+        <text x="68" y="96" font-size="26">🍅</text>
+        <text x="108" y="96" font-size="26">🍅</text>
+        <text x="148" y="96" font-size="26">🍅</text>
+        <!-- Flour pile covering the rest -->
+        <ellipse cx="285" cy="74" rx="68" ry="42" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+        <text x="285" y="70" text-anchor="middle" font-size="14" font-weight="900" fill="#475569">FARINHA</text>
+        <text x="285" y="90" text-anchor="middle" font-size="18" font-weight="900" fill="#ea580c">? 🍅</text>
+      </svg>
+    `,
+    prompt: 'O Cleiton tinha 12 sachês de ketchup na mesa, mas o Clebisvaldo derrubou farinha em cima de alguns! Quantos sachês ficaram escondidos embaixo da farinha?',
+    choices: [
+      { id: '4', label: '4 sachês', emoji: '🍅' },
+      { id: '5', label: '5 sachês', emoji: '🍅' },
+      { id: '6', label: '6 sachês', emoji: '🍅' },
+      { id: '7', label: '7 sachês', emoji: '🍅' }
+    ],
+    distractorPool: [
+      { id: '3', label: '3 sachês', emoji: '🍅' },
+      { id: '4', label: '4 sachês', emoji: '🍅' },
+      { id: '6', label: '6 sachês', emoji: '🍅' },
+      { id: '7', label: '7 sachês', emoji: '🍅' },
+      { id: '8', label: '8 sachês', emoji: '🍅' }
+    ],
+    answer: '5',
+    hint: 'Conte quantos sachês de ketchup dá para ver fora da farinha (são 7). Quanto falta de 7 para chegar em 12?',
+    curiosity: 'Esse tipo de desafio aparece direto nas olimpíadas — descobrir o que está escondido usando o total!'
+  },
+  {
+    id: 'c30',
+    worldId: 'copa',
+    title: 'A Régua do Ovo',
+    icon: '🥚',
+    tag: 'Medidas',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 120" width="380" height="120">
+        <rect x="14" y="62" width="352" height="36" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+        <text x="34" y="86" font-size="12" font-weight="900" fill="#713f12">6</text>
+        <text x="86" y="86" font-size="12" font-weight="900" fill="#713f12">8</text>
+        <text x="138" y="86" font-size="12" font-weight="900" fill="#713f12">10</text>
+        <text x="190" y="86" font-size="12" font-weight="900" fill="#713f12">12</text>
+        <text x="242" y="86" font-size="12" font-weight="900" fill="#713f12">14</text>
+        <text x="294" y="86" font-size="12" font-weight="900" fill="#713f12">16</text>
+        <text x="346" y="86" font-size="12" font-weight="900" fill="#713f12">18</text>
+        <text x="194" y="48" text-anchor="middle" font-size="28">🥚</text>
+        <text x="194" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#4f46e5">Começou no 12 cm</text>
+      </svg>
+    `,
+    prompt: 'Um ovo rolou na régua! Ele começou no 12, andou 5 cm para a direita e depois 9 cm para a esquerda. Quantos cm ele precisa andar para a direita para voltar ao 12?',
+    choices: [
+      { id: '3', label: '3 cm', emoji: '📏' },
+      { id: '4', label: '4 cm', emoji: '📏' },
+      { id: '5', label: '5 cm', emoji: '📏' },
+      { id: '6', label: '6 cm', emoji: '📏' }
+    ],
+    distractorPool: [
+      { id: '2', label: '2 cm', emoji: '📏' },
+      { id: '3', label: '3 cm', emoji: '📏' },
+      { id: '5', label: '5 cm', emoji: '📏' },
+      { id: '6', label: '6 cm', emoji: '📏' },
+      { id: '7', label: '7 cm', emoji: '📏' }
+    ],
+    answer: '4',
+    hint: 'Do 12, + 5 vai para o 17. Depois 17 - 9 vai para o 8. Do 8 para voltar ao 12 faltam quantos?',
+    curiosity: 'Andar para a frente e para trás na régua é igualzinho a somar e subtrair na reta numérica!'
+  },
+  {
+    id: 'c31',
+    worldId: 'copa',
+    title: 'Torneio do Timão',
+    icon: '⚽',
+    tag: 'Combinações',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 340 140" width="340" height="140">
+        <rect x="10" y="10" width="320" height="120" rx="16" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+        <line x1="85" y1="42" x2="255" y2="42" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="85" y1="98" x2="255" y2="98" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="85" y1="42" x2="85" y2="98" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="255" y1="42" x2="255" y2="98" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="85" y1="42" x2="255" y2="98" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="255" y1="42" x2="85" y2="98" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+        <text x="85" y="49" text-anchor="middle" font-size="26">🦅</text>
+        <text x="255" y="49" text-anchor="middle" font-size="26">🦁</text>
+        <text x="85" y="106" text-anchor="middle" font-size="26">🦊</text>
+        <text x="255" y="106" text-anchor="middle" font-size="26">🦈</text>
+      </svg>
+    `,
+    prompt: 'O Cleiton organizou uma mini-copa de futebol com 4 times! Cada time joga uma única vez contra cada um dos outros. Quantos jogos acontecem ao todo?',
+    choices: [
+      { id: '4', label: '4 jogos', emoji: '⚽' },
+      { id: '6', label: '6 jogos', emoji: '⚽' },
+      { id: '8', label: '8 jogos', emoji: '⚽' },
+      { id: '12', label: '12 jogos', emoji: '⚽' }
+    ],
+    distractorPool: [
+      { id: '3', label: '3 jogos', emoji: '⚽' },
+      { id: '4', label: '4 jogos', emoji: '⚽' },
+      { id: '5', label: '5 jogos', emoji: '⚽' },
+      { id: '8', label: '8 jogos', emoji: '⚽' },
+      { id: '10', label: '10 jogos', emoji: '⚽' },
+      { id: '12', label: '12 jogos', emoji: '⚽' }
+    ],
+    answer: '6',
+    hint: 'Conte os tracinhos ligando os times no desenho! O 🦅 joga 3 vezes, o 🦁 joga mais 2 novas, e o 🦊 mais 1 nova!',
+    curiosity: 'Na Copa do Mundo, os grupos de 4 seleções também têm exatamente 6 jogos na primeira fase!'
+  },
+  {
+    id: 'c32',
+    worldId: 'copa',
+    title: 'Bandeja de Ovos',
+    icon: '🥚',
+    tag: 'Equilíbrio',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 130" width="380" height="130">
+        <rect x="14" y="16" width="160" height="98" rx="16" fill="#fefce8" stroke="#eab308" stroke-width="3"/>
+        <text x="94" y="54" text-anchor="middle" font-size="20">🥚🥚🥚🥚🥚</text>
+        <text x="94" y="84" text-anchor="middle" font-size="20">🥚🥚🥚🥚</text>
+        <text x="94" y="106" text-anchor="middle" font-size="12" font-weight="900" fill="#854d0e">9 ovos</text>
+        <text x="190" y="72" text-anchor="middle" font-size="24">➡️</text>
+        <rect x="206" y="16" width="160" height="98" rx="16" fill="#fefce8" stroke="#eab308" stroke-width="3"/>
+        <text x="286" y="68" text-anchor="middle" font-size="22">🥚🥚🥚</text>
+        <text x="286" y="106" text-anchor="middle" font-size="12" font-weight="900" fill="#854d0e">3 ovos</text>
+      </svg>
+    `,
+    prompt: 'O Clebisvaldo tem 9 ovos na bandeja da esquerda e 3 ovos na bandeja da direita. Quantos ovos ele deve passar da esquerda para a direita para as duas ficarem iguais?',
+    choices: [
+      { id: '2', label: '2 ovos', emoji: '🥚' },
+      { id: '3', label: '3 ovos', emoji: '🥚' },
+      { id: '4', label: '4 ovos', emoji: '🥚' },
+      { id: '6', label: '6 ovos', emoji: '🥚' }
+    ],
+    distractorPool: [
+      { id: '1', label: '1 ovo', emoji: '🥚' },
+      { id: '2', label: '2 ovos', emoji: '🥚' },
+      { id: '4', label: '4 ovos', emoji: '🥚' },
+      { id: '5', label: '5 ovos', emoji: '🥚' },
+      { id: '6', label: '6 ovos', emoji: '🥚' }
+    ],
+    answer: '3',
+    hint: 'Ao todo são 9 + 3 = 12 ovos. Para ficarem iguais, cada bandeja precisa ter 6 ovos!',
+    curiosity: 'Dividir igualmente juntando tudo primeiro (9 + 3 = 12, metade é 6) é muito mais fácil do que tentar no chute!'
+  },
+  {
+    id: 'c33',
+    worldId: 'copa',
+    title: 'Camisas do Corinthians',
+    icon: '🦅',
+    tag: 'Lógica',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 120" width="380" height="120">
+        <rect x="10" y="10" width="360" height="100" rx="16" fill="#18181b"/>
+        <rect x="28" y="30" width="52" height="58" rx="8" fill="#ffffff"/>
+        <text x="54" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#18181b">8</text>
+        <rect x="96" y="30" width="52" height="58" rx="8" fill="#3f3f46"/>
+        <text x="122" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">?</text>
+        <rect x="164" y="30" width="52" height="58" rx="8" fill="#3f3f46"/>
+        <text x="190" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">?</text>
+        <rect x="232" y="30" width="52" height="58" rx="8" fill="#3f3f46"/>
+        <text x="258" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">?</text>
+        <rect x="300" y="30" width="52" height="58" rx="8" fill="#ffffff"/>
+        <text x="326" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#18181b">12</text>
+      </svg>
+    `,
+    prompt: 'Cinco amigos do Corinthians têm camisas com números diferentes. A menor é 8 e a maior é 12. Qual frase é COM CERTEZA verdadeira?',
+    choices: [
+      { id: '10', label: 'Alguém usa a camisa 10', emoji: '🖤' },
+      { id: '13', label: 'Alguém usa a camisa 13', emoji: '🤍' },
+      { id: 'sem9', label: 'Ninguém usa a camisa 9', emoji: '❌' },
+      { id: '7', label: 'Alguém usa a camisa 7', emoji: '⚽' }
+    ],
+    answer: '10',
+    hint: 'Entre 8 e 12 só existem 5 números inteiros diferentes: 8, 9, 10, 11 e 12! Como são 5 amigos com números diferentes, todos esses números são usados!',
+    curiosity: 'Essa é uma questão clássica de certeza lógica: quando há 5 vagas e 5 números possíveis, nenhum número fica de fora!'
+  },
+  {
+    id: 'c34',
+    worldId: 'copa',
+    title: 'Corrida do Ketchup',
+    icon: '🏃',
+    tag: 'Raciocínio',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 130" width="380" height="130">
+        <rect x="10" y="10" width="360" height="110" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="290" y1="20" x2="290" y2="110" stroke="#ef4444" stroke-width="4" stroke-dasharray="6 4"/>
+        <text x="150" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">🐢 Cleiton (mais lento)  —  na linha</text>
+        <text x="150" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">🏃 Teo (velocidade média) —  na linha</text>
+        <text x="150" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">⚡ Clebisvaldo (mais rápido) — na linha</text>
+      </svg>
+    `,
+    prompt: 'Cleiton, Teo e Clebisvaldo estão empatados lado a lado agora! Todos saíram do mesmo lugar e nunca pararam. Em que ordem eles largaram?',
+    choices: [
+      { id: 'cleiton', label: 'Cleiton, depois Teo, depois Clebisvaldo', emoji: '🐢' },
+      { id: 'clebisvaldo', label: 'Clebisvaldo, depois Teo, depois Cleiton', emoji: '⚡' },
+      { id: 'teo', label: 'Teo, depois Cleiton, depois Clebisvaldo', emoji: '🏃' },
+      { id: 'juntos', label: 'Todos largaram juntos', emoji: '🏁' }
+    ],
+    answer: 'cleiton',
+    hint: 'Se o Cleiton é o mais lento e conseguiu empatar com o Clebisvaldo (mais rápido), quem precisou sair bem antes?',
+    curiosity: 'Para alguém mais devagar alcançar alguém mais rápido, precisa de mais tempo — ou seja, largar na frente!'
+  },
+  {
+    id: 'c35',
+    worldId: 'copa',
+    title: 'Bolo de Farinha',
+    icon: '🍰',
+    tag: 'Frações',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 140" width="280" height="140">
+        <rect x="40" y="16" width="200" height="108" rx="12" fill="#fde68a" stroke="#b45309" stroke-width="4"/>
+        <line x1="90" y1="16" x2="90" y2="124" stroke="#b45309" stroke-width="2"/>
+        <line x1="140" y1="16" x2="140" y2="124" stroke="#b45309" stroke-width="2"/>
+        <line x1="190" y1="16" x2="190" y2="124" stroke="#b45309" stroke-width="2"/>
+        <line x1="40" y1="52" x2="240" y2="52" stroke="#b45309" stroke-width="2"/>
+        <line x1="40" y1="88" x2="240" y2="88" stroke="#b45309" stroke-width="2"/>
+      </svg>
+    `,
+    prompt: 'O Clebisvaldo fez um bolo com 12 pedaços! Ele deu 1/3 (um terço) para o Cleiton. Depois, deu metade do que sobrou para o Teo. Com quantos pedaços ele ficou?',
+    choices: [
+      { id: '2', label: '2 pedaços', emoji: '🍰' },
+      { id: '4', label: '4 pedaços', emoji: '🍰' },
+      { id: '6', label: '6 pedaços', emoji: '🍰' },
+      { id: '8', label: '8 pedaços', emoji: '🍰' }
+    ],
+    distractorPool: [
+      { id: '2', label: '2 pedaços', emoji: '🍰' },
+      { id: '3', label: '3 pedaços', emoji: '🍰' },
+      { id: '5', label: '5 pedaços', emoji: '🍰' },
+      { id: '6', label: '6 pedaços', emoji: '🍰' },
+      { id: '8', label: '8 pedaços', emoji: '🍰' }
+    ],
+    answer: '4',
+    hint: '1/3 de 12 é 12 ÷ 3 = 4 pedaços (sobram 8). Metade de 8 é 4!',
+    curiosity: 'Olhar as fileiras do bolo ajuda: 3 fileiras de 4 pedaços! Dar 1 fileira (1/3) deixa 2 fileiras (8 pedaços)!'
+  },
+  {
+    id: 'c36',
+    worldId: 'copa',
+    title: 'Bit na Arena',
+    icon: '🏟️',
+    tag: 'Programação',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">
+          Drible os cones e faça o gol ⭐!
+        </text>
+      </svg>
+    `,
+    prompt: 'Programe o Robô Bit 🤖 para driblar os cones 🪨 e marcar o golaço na estrela ⭐!',
+    gridSize: 5,
+    start: [4, 2],
+    goal: [0, 2],
+    walls: [[3, 2], [2, 1], [2, 3], [1, 2]],
+    hint: 'Como tem um cone bem na frente do Bit, dê um passo para o lado, suba e volte para o meio!',
+    curiosity: 'Nos campeonatos de futebol de robôs da OBR, os robôs precisam desviar dos adversários sozinhos usando algoritmos!'
   }
 ];
