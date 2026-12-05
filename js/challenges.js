@@ -55,6 +55,12 @@ export const WORLDS = [
     name: 'Espaço do Clebisvaldo',
     icon: '🛸',
     color: '#0369a1'
+  },
+  {
+    id: 'corinthians21',
+    name: 'Timão no Século XXI',
+    icon: '🖤',
+    color: '#18181b'
   }
 ];
 
@@ -163,6 +169,13 @@ export const STICKERS = [
     title: 'Maquinista da Farinha',
     desc: 'Descobriu o tamanho da locomotiva!',
     condition: (state) => Boolean(state.completed['c43'])
+  },
+  {
+    id: 'fiel21',
+    emoji: '🖤',
+    title: 'Fiel do Século XXI',
+    desc: 'Zerou o quiz especial do Corinthians!',
+    condition: (state) => ['c45', 'c46', 'c47', 'c48', 'c49', 'c50'].every((id) => Boolean(state.completed[id]))
   }
 ];
 
@@ -1657,5 +1670,185 @@ export const CHALLENGES = [
     answer: '20',
     hint: 'Tire 1 caixa dos dois lados: sobram 3 caixas custando 15 reais! Então cada caixa custa 5 reais (5 + 5 + 5 = 15). E 4 caixas custam?',
     curiosity: 'Cortar coisas iguais dos dois lados da balança deixa o problema bem pequenininho e fácil!'
+  },
+
+  // --- MUNDO 10: TIMÃO NO SÉCULO XXI (Corinthians 2001–2025) ---
+  {
+    id: 'c45',
+    worldId: 'corinthians21',
+    title: 'O Ano Mágico de 2012',
+    icon: '🏆',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#18181b"/>
+        <text x="180" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#facc15">2012 • ANO HISTÓRICO</text>
+        <text x="115" y="88" text-anchor="middle" font-size="36">🏆</text>
+        <text x="180" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">+</text>
+        <text x="245" y="88" text-anchor="middle" font-size="36">🌏</text>
+        <text x="180" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#cbd5e1">Libertadores Invicta + Japão</text>
+      </svg>
+    `,
+    prompt: 'Em 2012 o Corinthians ganhou a Libertadores invicto e viajou até o Japão para vencer o Chelsea por 1 a 0! Qual título ele conquistou lá?',
+    choices: [
+      { id: 'mundial', label: 'Mundial de Clubes', emoji: '🌍' },
+      { id: 'copa_selecoes', label: 'Copa do Mundo de Seleções', emoji: '🏳️' },
+      { id: 'basquete', label: 'Torneio de Basquete', emoji: '🏀' },
+      { id: 'olimpiada', label: 'Olimpíadas de Inverno', emoji: '⛷️' }
+    ],
+    answer: 'mundial',
+    hint: 'Foi um torneio entre os campeões de cada continente do mundo inteiro!',
+    curiosity: 'Milhares de corinthianos viajaram até o Japão em 2012 — ficou conhecido como a "Invasão Japonesa"!'
+  },
+  {
+    id: 'c46',
+    worldId: 'corinthians21',
+    title: 'O Gigante da Fiel',
+    icon: '🧤',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 340 130" width="340" height="130">
+        <rect x="10" y="10" width="320" height="110" rx="16" fill="#f8fafc" stroke="#18181b" stroke-width="3"/>
+        <rect x="55" y="26" width="230" height="74" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="150" y="76" text-anchor="middle" font-size="38">🧤</text>
+        <text x="200" y="72" text-anchor="middle" font-size="28">⚽</text>
+        <text x="170" y="112" text-anchor="middle" font-size="12" font-weight="900" fill="#18181b">Defesa histórica em 2012!</text>
+      </svg>
+    `,
+    prompt: 'Na Libertadores de 2012, um goleiro gigante fez defesas milagrosas (como no chute do Vasco!) e virou um dos maiores ídolos do Timão neste século. Quem é ele?',
+    choices: [
+      { id: 'cassio', label: 'Cássio', emoji: '🧤' },
+      { id: 'tite', label: 'Tite', emoji: '📋' },
+      { id: 'guerrero', label: 'Paolo Guerrero', emoji: '⚽' },
+      { id: 'ronaldo', label: 'Ronaldo Fenômeno', emoji: '9️⃣' }
+    ],
+    answer: 'cassio',
+    hint: 'Ele usava a camisa 12 e defendeu o gol do Corinthians por mais de 10 anos!',
+    curiosity: 'Cássio também foi eleito o melhor jogador do Mundial de Clubes de 2012 no Japão!'
+  },
+  {
+    id: 'c47',
+    worldId: 'corinthians21',
+    title: 'O Gol do Mundial',
+    icon: '⚽',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="42" text-anchor="middle" font-size="13" font-weight="900" fill="#94a3b8">FINAL DO MUNDIAL 2012</text>
+        <text x="180" y="78" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">CORINTHIANS  1  ×  0  CHELSEA</text>
+      </svg>
+    `,
+    prompt: 'Na grande final do Mundial de 2012 contra o Chelsea, quem marcou de cabeça o gol da vitória do Corinthians?',
+    choices: [
+      { id: 'guerrero', label: 'Paolo Guerrero', emoji: '⚽' },
+      { id: 'cassio', label: 'Cássio', emoji: '🧤' },
+      { id: 'carille', label: 'Fábio Carille', emoji: '📋' },
+      { id: 'clebisvaldo', label: 'Clebisvaldo', emoji: '🍅' }
+    ],
+    answer: 'guerrero',
+    hint: 'Era o atacante camisa 9, que também fez o primeiro gol oficial da Arena em Itaquera!',
+    curiosity: 'Guerrero marcou de cabeça depois de uma jogada rápida no segundo tempo, garantindo o bicampeonato mundial!'
+  },
+  {
+    id: 'c48',
+    worldId: 'corinthians21',
+    title: 'A Casa Nova (2014)',
+    icon: '🏟️',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#f8fafc" stroke="#18181b" stroke-width="3"/>
+        <ellipse cx="180" cy="64" rx="115" ry="38" fill="#18181b"/>
+        <ellipse cx="180" cy="64" rx="82" ry="24" fill="#22c55e"/>
+        <text x="180" y="70" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">ARENA • 2014</text>
+        <text x="180" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">Recebeu até a abertura da Copa do Mundo!</text>
+      </svg>
+    `,
+    prompt: 'Em 2014, o Corinthians inaugurou sua casa nova em São Paulo (atual Neo Química Arena). Em qual bairro fica o estádio?',
+    choices: [
+      { id: 'itaquera', label: 'Itaquera', emoji: '🏟️' },
+      { id: 'copacabana', label: 'Copacabana', emoji: '🏖️' },
+      { id: 'pelourinho', label: 'Pelourinho', emoji: '🏛️' },
+      { id: 'pantanal', label: 'Pantanal', emoji: '🐊' }
+    ],
+    answer: 'itaquera',
+    hint: 'Fica na Zona Leste de São Paulo e muita gente chama carinhosamente de "Arena Itaquera"!',
+    curiosity: 'Além dos jogos do Timão, a Arena em Itaquera recebeu 6 partidas da Copa do Mundo de 2014!'
+  },
+  {
+    id: 'c49',
+    worldId: 'corinthians21',
+    title: 'Brasileirões do Século',
+    icon: '⭐',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 120" width="380" height="120">
+        <rect x="10" y="10" width="360" height="100" rx="16" fill="#18181b"/>
+        <text x="65" y="64" text-anchor="middle" font-size="26">🏆</text>
+        <text x="65" y="90" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">2005</text>
+        <text x="142" y="64" text-anchor="middle" font-size="26">🏆</text>
+        <text x="142" y="90" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">2011</text>
+        <text x="220" y="64" text-anchor="middle" font-size="26">🏆</text>
+        <text x="220" y="90" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">2015</text>
+        <text x="298" y="64" text-anchor="middle" font-size="26">🏆</text>
+        <text x="298" y="90" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">2017</text>
+      </svg>
+    `,
+    prompt: 'O Corinthians ganhou o Brasileirão em 2005, 2011, 2015 e 2017. Quantos títulos são no desenho e quantos anos se passaram entre 2011 e 2015?',
+    choices: [
+      { id: '4_4', label: '4 títulos e 4 anos', emoji: '🏆' },
+      { id: '4_2', label: '4 títulos e 2 anos', emoji: '🏆' },
+      { id: '3_4', label: '3 títulos e 4 anos', emoji: '🏆' },
+      { id: '5_4', label: '5 títulos e 4 anos', emoji: '🏆' }
+    ],
+    distractorPool: [
+      { id: '3_3', label: '3 títulos e 3 anos', emoji: '🏆' },
+      { id: '4_2', label: '4 títulos e 2 anos', emoji: '🏆' },
+      { id: '4_6', label: '4 títulos e 6 anos', emoji: '🏆' },
+      { id: '5_4', label: '5 títulos e 4 anos', emoji: '🏆' }
+    ],
+    answer: '4_4',
+    hint: 'Conte as 4 taças na imagem! E faça 2015 - 2011 para descobrir quantos anos se passaram entre os dois!',
+    curiosity: 'Os títulos de 2011 e 2015 foram comandados pelo técnico Tite!'
+  },
+  {
+    id: 'c50',
+    worldId: 'corinthians21',
+    title: 'Taças da Copa do Brasil',
+    icon: '🥇',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#fefce8" stroke="#eab308" stroke-width="3"/>
+        <text x="105" y="62" text-anchor="middle" font-size="28">🏆 2009</text>
+        <text x="180" y="62" text-anchor="middle" font-size="20" font-weight="900" fill="#854d0e">➡️</text>
+        <text x="255" y="62" text-anchor="middle" font-size="28">🏆 2025</text>
+        <text x="180" y="94" text-anchor="middle" font-size="13" font-weight="800" fill="#713f12">Copa do Brasil</text>
+      </svg>
+    `,
+    prompt: 'O Timão venceu a Copa do Brasil em 2009 (com Ronaldo Fenômeno!) e voltou a levantar a taça em 2025. Quantos anos se passaram de 2009 até 2025?',
+    choices: [
+      { id: '14', label: '14 anos', emoji: '📅' },
+      { id: '15', label: '15 anos', emoji: '📅' },
+      { id: '16', label: '16 anos', emoji: '🦅' },
+      { id: '18', label: '18 anos', emoji: '📅' }
+    ],
+    distractorPool: [
+      { id: '12', label: '12 anos', emoji: '📅' },
+      { id: '14', label: '14 anos', emoji: '📅' },
+      { id: '15', label: '15 anos', emoji: '📅' },
+      { id: '18', label: '18 anos', emoji: '📅' },
+      { id: '20', label: '20 anos', emoji: '📅' }
+    ],
+    answer: '16',
+    hint: 'Faça a conta de 2025 menos 2009 (ou conte de 2009 até 2019 = 10 anos, e de 2019 até 2025 = mais 6 anos)!',
+    curiosity: 'Em 2009, Ronaldo Fenômeno foi o grande destaque da conquista invicta da Copa do Brasil!'
   }
 ];
