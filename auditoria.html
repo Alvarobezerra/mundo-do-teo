@@ -349,10 +349,11 @@
         eEmpty.classList.add('hidden');
         summary.recentEvents.forEach((ev) => {
           const isOk = ev.result === 'correct';
+          const serialTag = ev.serialNumber ? `#${ev.serialNumber} ` : '';
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td>${fmtTime(ev.timestamp)}</td>
-            <td>${ev.challengeId.toUpperCase()} — ${ev.title}</td>
+            <td><strong>${serialTag}</strong>${ev.challengeId.toUpperCase()} — ${ev.title}</td>
             <td><span class="pill ${isOk ? 'pill-ok' : 'pill-err'}">${isOk ? 'Acerto' : 'Erro'}</span></td>
             <td>${ev.chosenOption || '—'}</td>
           `;

@@ -128,19 +128,24 @@ class AuditHTTPHandler(SimpleHTTPRequestHandler):
             self._send_json(400, {"error": "Invalid JSON"})
             return
 
-        event = {
-            "timestamp": datetime.now().isoformat(timespec="seconds"),
-            "challengeId": str(payload.get("challengeId", "")),
-            "title": str(payload.get("title", "")),
-            "worldId": str(payload.get("worldId", "")),
-            "tag": str(payload.get("tag", "")),
-            "result": "correct" if payload.get("result") == "correct" else "wrong",
-            "chosenOption": str(payload.get("chosenOption", "")),
-            "starsEarned": int(payload.get("starsEarned", 0) or 0),
-        }
-
+        serial_num = int(payload.get("serialNumber", 0) or 0)
         with LOCK:
             events = load_events()
+            if event_result := ("correct" if payload.get("result") == "correct" else "wrong"):
+                pass
+            if not serial_num and event_result == "correct":
+                serial_num = sum(1 for e in events if e.get("result") == "correct") + 1
+            event = {
+                "timestamp": datetime.now().isoformat(timespec="seconds"),
+                "challengeId": str(payload.get("challengeId", "")),
+                "title": str(payload.get("title", "")),
+                "worldId": str(payload.get("worldId", "")),
+                "tag": str(payload.get("tag", "")),
+                "result": event_result,
+                "chosenOption": str(payload.get("chosenOption", "")),
+                "starsEarned": int(payload.get("starsEarned", 0) or 0),
+                "serialNumber": serial_num,
+            }
             events.append(event)
             save_events(events)
 

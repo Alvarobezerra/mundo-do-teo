@@ -151,7 +151,8 @@ export function recordAuditEvent(payload) {
     tag: String(payload.tag || ''),
     result: payload.result === 'correct' ? 'correct' : 'wrong',
     chosenOption: String(payload.chosenOption || ''),
-    starsEarned: Number(payload.starsEarned || 0) || 0
+    starsEarned: Number(payload.starsEarned || 0) || 0,
+    serialNumber: Number(payload.serialNumber || 0) || 0
   };
 
   const events = loadLocalAuditEvents();

@@ -1,15 +1,17 @@
 import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=13';
 import { generateRandomChallenge } from './generator.js?v=13';
 import { sound } from './audio.js';
-import { recordAuditEvent } from './audit-store.js?v=15';
+import { recordAuditEvent, loadLocalAuditEvents } from './audit-store.js?v=15';
 import { initAccessGate } from './gate.js?v=14';
 
 const STORAGE_KEY = 'mundo_do_teo_v2';
+const BASE_HISTORICAL_DONE = 22;
 
 const defaultState = {
   completed: {}, // { challengeId: stars (1..3) }
   missed: {}, // { challengeId: missCount }
   totalStars: 0,
+  solvedCount: null,
   freeMode: true,
   soundEnabled: true
 };
@@ -33,6 +35,8 @@ const btnPlayNext = document.getElementById('btn-play-next');
 const btnInfinite = document.getElementById('btn-infinite');
 const btnUnlockAll = document.getElementById('btn-unlock-all');
 const hudStars = document.getElementById('hud-stars');
+const hudDone = document.getElementById('hud-done');
+const heroSubtitle = document.getElementById('hero-subtitle');
 const worldsContainer = document.getElementById('worlds-container');
 const albumGrid = document.getElementById('album-grid');
 
@@ -77,15 +81,29 @@ function saveState() {
   updateHud();
 }
 
+function getDoneCount() {
+  if (typeof state.solvedCount === 'number' && !Number.isNaN(state.solvedCount)) {
+    return state.solvedCount;
+  }
+  const localHits = loadLocalAuditEvents().filter((e) => e.result === 'correct').length;
+  const completedKeys = Object.keys(state.completed || {}).length;
+  return Math.max(BASE_HISTORICAL_DONE, localHits, completedKeys);
+}
+
 function updateHud() {
+  const done = getDoneCount();
   hudStars.textContent = String(state.totalStars);
+  if (hudDone) hudDone.textContent = String(done);
+  if (heroSubtitle) {
+    heroSubtitle.textContent = `Você já fez ${done} questões! Próxima missão: #${done + 1}`;
+  }
   sound.enabled = state.soundEnabled;
   btnSound.textContent = state.soundEnabled ? '🔊' : '🔇';
   btnUnlockAll.classList.toggle('active-mode', state.freeMode);
   btnUnlockAll.textContent = state.freeMode ? '🔓 Modo Livre: Ligado' : '🔓 Modo Livre';
 }
 
-function sendAuditEvent(ch, result, chosenOption = '', starsEarned = 0) {
+function sendAuditEvent(ch, result, chosenOption = '', starsEarned = 0, serialNumber = 0) {
   if (!ch) return;
   recordAuditEvent({
     challengeId: ch.id,
@@ -94,7 +112,8 @@ function sendAuditEvent(ch, result, chosenOption = '', starsEarned = 0) {
     tag: ch.tag,
     result,
     chosenOption,
-    starsEarned
+    starsEarned,
+    serialNumber
   });
 }
 
@@ -224,8 +243,9 @@ function openChallenge(challengeId) {
   attempts = 0;
 
   const world = WORLDS.find((w) => w.id === currentChallenge.worldId);
+  const nextSerial = getDoneCount() + 1;
   challengeWorldBadge.textContent = `${world.icon} ${world.name}`;
-  challengeNumber.textContent = `Desafio ${idx + 1} de ${CHALLENGES.length}`;
+  challengeNumber.textContent = `Questão #${nextSerial} • ${idx + 1}/${CHALLENGES.length}`;
   challengeTypeTag.textContent = currentChallenge.tag;
   challengeTitle.textContent = `${currentChallenge.icon} ${currentChallenge.title}`;
   challengeVisual.innerHTML = currentChallenge.visualSvg();
@@ -243,8 +263,9 @@ function openInfiniteChallenge() {
   currentChallenge = generateRandomChallenge();
   attempts = 0;
 
+  const nextSerial = getDoneCount() + 1;
   challengeWorldBadge.textContent = '⚡ Missão Infinita';
-  challengeNumber.textContent = 'Gerado na Hora';
+  challengeNumber.textContent = `Questão #${nextSerial} • Infinito`;
   challengeTypeTag.textContent = currentChallenge.tag;
   challengeTitle.textContent = `${currentChallenge.icon} ${currentChallenge.title}`;
   challengeVisual.innerHTML = currentChallenge.visualSvg();
@@ -574,8 +595,10 @@ function completeCurrentChallenge(chosenOption = '') {
   const earnedStars = totalTries === 0 ? 3 : totalTries === 1 ? 2 : 1;
   const prevStars = state.completed[currentChallenge.id] || 0;
   state.completed[currentChallenge.id] = Math.max(prevStars, earnedStars);
+  const nextSerial = getDoneCount() + 1;
+  state.solvedCount = nextSerial;
   saveState();
-  sendAuditEvent(currentChallenge, 'correct', chosenOption || 'Concluído', earnedStars);
+  sendAuditEvent(currentChallenge, 'correct', chosenOption || 'Concluído', earnedStars, nextSerial);
 
   victoryStars.textContent = '⭐'.repeat(earnedStars);
   victoryMessage.textContent =
@@ -661,7 +684,7 @@ btnModalNext.addEventListener('click', () => {
 // Register Service Worker for PWA offline support
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=14').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=15').catch(() => {});
   });
 }
 
