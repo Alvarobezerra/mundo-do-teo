@@ -1,5 +1,7 @@
 import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=10';
 import { sound } from './audio.js';
+import { recordAuditEvent } from './audit-store.js?v=11';
+import { initAccessGate } from './gate.js?v=11';
 
 const STORAGE_KEY = 'mundo_do_teo_v2';
 
@@ -83,19 +85,15 @@ function updateHud() {
 
 function sendAuditEvent(ch, result, chosenOption = '', starsEarned = 0) {
   if (!ch) return;
-  fetch('./api/audit', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      challengeId: ch.id,
-      title: ch.title,
-      worldId: ch.worldId,
-      tag: ch.tag,
-      result,
-      chosenOption,
-      starsEarned
-    })
-  }).catch(() => {});
+  recordAuditEvent({
+    challengeId: ch.id,
+    title: ch.title,
+    worldId: ch.worldId,
+    tag: ch.tag,
+    result,
+    chosenOption,
+    starsEarned
+  });
 }
 
 function clearPendingSkip() {
@@ -620,10 +618,14 @@ btnModalNext.addEventListener('click', () => {
 // Register Service Worker for PWA offline support
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=10').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=11').catch(() => {});
   });
 }
 
-// Init
-updateHud();
-renderMap();
+// Init with tablet access gate
+const appShell = document.getElementById('app');
+initAccessGate(() => {
+  if (appShell) appShell.classList.remove('hidden');
+  updateHud();
+  renderMap();
+});

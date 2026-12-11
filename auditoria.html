@@ -89,10 +89,34 @@
     .pill-ok { background: #d1fae5; color: #065f46; }
     .pill-err { background: #fee2e2; color: #991b1b; }
     .empty { color: var(--muted); padding: 16px 0; text-align: center; }
+    .hidden { display: none !important; }
+    #access-gate {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: radial-gradient(circle at top right, #dbeafe 0%, #eef6ff 55%, #f5f3ff 100%);
+    }
+    .gate-card {
+      width: 100%; max-width: 360px; background: #fff; border-radius: 22px;
+      border: 2px solid #e2e8f0; box-shadow: 0 10px 25px -5px rgba(30,41,59,0.1);
+      padding: 28px 24px; text-align: center;
+    }
+    .gate-icon { font-size: 2.6rem; margin-bottom: 8px; }
+    .gate-title { margin: 0 0 6px; font-size: 1.4rem; font-weight: 900; color: #3730a3; }
+    .gate-subtitle { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
+    .gate-dots { display: flex; justify-content: center; gap: 14px; margin-bottom: 10px; }
+    .gate-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cbd5e1; background: #f8fafc; }
+    .gate-dot.filled { background: var(--primary); border-color: var(--primary); transform: scale(1.1); }
+    .gate-error { min-height: 20px; margin: 4px 0 14px; color: #ef4444; font-size: 0.9rem; font-weight: 800; }
+    .gate-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .gate-key {
+      background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px;
+      padding: 14px 8px; font-family: inherit; font-size: 1.15rem; font-weight: 900;
+      color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 #cbd5e1;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div id="audit-wrap" class="wrap hidden">
     <header>
       <div>
         <h1>📊 Auditoria — Mundo do Teo</h1>
@@ -166,7 +190,10 @@
     </section>
   </div>
 
-  <script>
+  <script type="module">
+    import { initAccessGate } from './js/gate.js?v=11';
+    import { fetchAuditSummary, clearAuditEvents } from './js/audit-store.js?v=11';
+
     let mode = 'today';
     let auditData = null;
 
@@ -259,8 +286,7 @@
     }
 
     async function loadAudit() {
-      const res = await fetch('./api/audit');
-      auditData = await res.json();
+      auditData = await fetchAuditSummary();
       render();
     }
 
@@ -282,11 +308,14 @@
 
     document.getElementById('btn-clear').addEventListener('click', async () => {
       if (!confirm('Limpar todo o histórico de auditoria?')) return;
-      await fetch('./api/audit', { method: 'DELETE' });
+      await clearAuditEvents();
       loadAudit();
     });
 
-    loadAudit();
+    initAccessGate(() => {
+      document.getElementById('audit-wrap').classList.remove('hidden');
+      loadAudit();
+    });
   </script>
 </body>
 </html>
