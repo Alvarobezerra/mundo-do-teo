@@ -1850,5 +1850,419 @@ export const CHALLENGES = [
     answer: '16',
     hint: 'Faça a conta de 2025 menos 2009 (ou conte de 2009 até 2019 = 10 anos, e de 2019 até 2025 = mais 6 anos)!',
     curiosity: 'Em 2009, Ronaldo Fenômeno foi o grande destaque da conquista invicta da Copa do Brasil!'
+  },
+
+  // --- REFORÇO PARA MÍNIMO DE 6 QUESTÕES POR ABA (c51 a c64) ---
+  {
+    id: 'c51',
+    worldId: 'ilha',
+    title: 'Colar do Clebisvaldo',
+    icon: '🍅',
+    tag: 'Padrões',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 110" width="380" height="110">
+        <rect x="10" y="10" width="360" height="90" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+        <text x="50" y="66" text-anchor="middle" font-size="30">🍅</text>
+        <text x="106" y="66" text-anchor="middle" font-size="30">🥚</text>
+        <text x="162" y="66" text-anchor="middle" font-size="30">🥚</text>
+        <text x="218" y="66" text-anchor="middle" font-size="30">🍅</text>
+        <text x="274" y="66" text-anchor="middle" font-size="30">🥚</text>
+        <text x="330" y="66" text-anchor="middle" font-size="28" font-weight="900" fill="#ea580c">?</text>
+      </svg>
+    `,
+    prompt: 'O Clebisvaldo arrumou os ingredientes na fila: Ketchup, Ovo, Ovo, Ketchup, Ovo... Qual vem no lugar do "?"?',
+    choices: [
+      { id: 'ovo', label: 'Ovo', emoji: '🥚' },
+      { id: 'ketchup', label: 'Ketchup', emoji: '🍅' },
+      { id: 'farinha', label: 'Farinha', emoji: '🌾' },
+      { id: 'bola', label: 'Bola', emoji: '⚽' }
+    ],
+    answer: 'ovo',
+    hint: 'Cada grupo tem 1 ketchup e 2 ovos juntos! Depois do 2º ketchup já tem 1 ovo — falta outro ovo!',
+    curiosity: 'Padrões repetidos como A-B-B aparecem em músicas, azulejos e jogos!'
+  },
+  {
+    id: 'c52',
+    worldId: 'ilha',
+    title: 'Espelho da Farinha',
+    icon: '🪞',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          Espelhe o desenho do outro lado!
+        </text>
+      </svg>
+    `,
+    prompt: 'Toque nos quadrados da direita para espelhar perfeitamente o lado esquerdo!',
+    leftPattern: [
+      [0, 1],
+      [1, 0],
+      [1, 0],
+      [0, 1]
+    ],
+    hint: 'Nas pontas (1ª e 4ª linhas) o quadrado pintado fica encostado na linha amarela!',
+    curiosity: 'Espelhar figuras treina o cérebro para geometria e desenhos em 3D!'
+  },
+  {
+    id: 'c53',
+    worldId: 'oficina',
+    title: 'Bit na Oficina',
+    icon: '🤖',
+    tag: 'Programação',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          Desvie das caixas da oficina!
+        </text>
+      </svg>
+    `,
+    prompt: 'Ajude o Robô Bit 🤖 a pegar a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [3, 0],
+    goal: [0, 3],
+    walls: [[2, 0], [2, 1], [1, 2], [0, 2]],
+    hint: 'Vá primeiro para a direita até o canto, suba tudo e depois entre para a estrela!',
+    curiosity: 'Planejar o caminho antes de apertar Testar é o que bons programadores fazem!'
+  },
+  {
+    id: 'c54',
+    worldId: 'oficina',
+    title: 'Partida do Timão',
+    icon: '⏰',
+    tag: 'Tempo',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 320 130" width="320" height="130">
+        <rect x="10" y="10" width="300" height="110" rx="16" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+        <g transform="translate(24, 17)">
+          ${svgClock(4, 0)}
+        </g>
+        <text x="206" y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#18181b">Começou às 4:00 🦅</text>
+        <text x="206" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#4f46e5">Durou 2 horas</text>
+      </svg>
+    `,
+    prompt: 'O jogo do Corinthians começou às 4 horas da tarde e durou 2 horas inteiras. Qual relógio mostra a hora em que o jogo acabou?',
+    choices: [
+      { id: '5', label: '5:00', svg: svgClock(5, 0) },
+      { id: '6', label: '6:00', svg: svgClock(6, 0) },
+      { id: '7', label: '7:00', svg: svgClock(7, 0) },
+      { id: '630', label: '6:30', svg: svgClock(6, 30) }
+    ],
+    answer: '6',
+    hint: '4 horas + 2 horas = 6 horas em ponto (ponteiro pequeno no 6 e grande no 12)!',
+    curiosity: 'Um jogo oficial de futebol tem 90 minutos de bola rolando mais o intervalo — quase 2 horas no total!'
+  },
+  {
+    id: 'c55',
+    worldId: 'estrelas',
+    title: 'Lua vs Sol',
+    icon: '🌞',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#0f172a"/>
+        <circle cx="95" cy="65" r="42" fill="#facc15"/>
+        <text x="95" y="70" text-anchor="middle" font-size="13" font-weight="900" fill="#713f12">SOL</text>
+        <circle cx="265" cy="65" r="10" fill="#e2e8f0"/>
+        <text x="265" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Lua</text>
+      </svg>
+    `,
+    prompt: 'No céu a Lua e o Sol parecem do mesmo tamanho, mas isso é só porque a Lua está bem mais perto! Qual frase abaixo está ERRADA?',
+    choices: [
+      { id: 'errada', label: 'A Lua tem quase o mesmo tamanho real do Sol', emoji: '❌' },
+      { id: 'crateras', label: 'A Lua tem muitas crateras e montanhas', emoji: '🪨' },
+      { id: 'ceu', label: 'O céu da Lua é preto por não ter atmosfera', emoji: '🌌' },
+      { id: 'mar', label: 'A Lua não tem água líquida nem mares de verdade', emoji: '🌙' }
+    ],
+    answer: 'errada',
+    hint: 'O Sol é gigantesco! Ele é cerca de 400 vezes maior que a Lua, mas está 400 vezes mais longe!',
+    curiosity: 'Essa coincidência incrível de 400 vezes faz acontecer os eclipses solares perfeitos!'
+  },
+  {
+    id: 'c56',
+    worldId: 'estrelas',
+    title: 'Gigantes de Gás',
+    icon: '🪐',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#0f172a"/>
+        <circle cx="85" cy="65" r="30" fill="#fdba74"/>
+        <circle cx="170" cy="65" r="22" fill="#fde047"/>
+        <ellipse cx="170" cy="65" rx="34" ry="8" fill="none" stroke="#fef08a" stroke-width="3" transform="rotate(-15 170 65)"/>
+        <circle cx="245" cy="65" r="16" fill="#67e8f9"/>
+        <circle cx="305" cy="65" r="15" fill="#3b82f6"/>
+      </svg>
+    `,
+    prompt: 'Os 4 maiores planetas do Sistema Solar (Júpiter, Saturno, Urano e Netuno) são diferentes da Terra. Do que eles são feitos principalmente?',
+    choices: [
+      { id: 'gas', label: 'De gás (planetas gasosos)', emoji: '💨' },
+      { id: 'ferro', label: 'Só de ferro derretido', emoji: '🔩' },
+      { id: 'farinha', label: 'De farinha e ovo', emoji: '🌾' },
+      { id: 'madeira', label: 'De madeira espacial', emoji: '🪵' }
+    ],
+    answer: 'gas',
+    hint: 'Não daria para pisar no chão deles como na Terra, porque são bolas gigantes de gás!',
+    curiosity: 'Júpiter é tão grande que caberiam mais de 1.300 planetas Terra dentro dele!'
+  },
+  {
+    id: 'c57',
+    worldId: 'planeta',
+    title: 'Cobertor da Terra',
+    icon: '🌍',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 320 130" width="320" height="130">
+        <rect x="10" y="10" width="300" height="110" rx="16" fill="#0f172a"/>
+        <circle cx="160" cy="65" r="46" fill="none" stroke="#7dd3fc" stroke-width="8" opacity="0.45"/>
+        <circle cx="160" cy="65" r="36" fill="#38bdf8"/>
+        <circle cx="150" cy="58" r="12" fill="#22c55e"/>
+        <circle cx="174" cy="74" r="9" fill="#22c55e"/>
+      </svg>
+    `,
+    prompt: 'A Terra tem uma camada de ar em volta dela que nos deixa respirar e protege a vida do planeta. Como se chama essa camada?',
+    choices: [
+      { id: 'atm', label: 'Atmosfera', emoji: '🌬️' },
+      { id: 'cratera', label: 'Cratera', emoji: '🕳️' },
+      { id: 'cometa', label: 'Cometa', emoji: '☄️' },
+      { id: 'orbita', label: 'Órbita', emoji: '🔄' }
+    ],
+    answer: 'atm',
+    hint: 'É a camada azul clarinha de gases em volta da Terra, que também faz o céu ficar azul!',
+    curiosity: 'Sem a atmosfera, não existiria vento, nuvens, chuva nem som na Terra!'
+  },
+  {
+    id: 'c58',
+    worldId: 'planeta',
+    title: 'Bola do Cleiton',
+    icon: '⚽',
+    tag: 'Finanças (OBEF)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+        <text x="95" y="64" text-anchor="middle" font-size="34">⚽</text>
+        <text x="95" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="#18181b">Bola: R$ 25</text>
+        <text x="255" y="64" text-anchor="middle" font-size="34">🐷</text>
+        <text x="255" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="#047857">Tem: R$ 15</text>
+      </svg>
+    `,
+    prompt: 'O Cleiton quer comprar uma bola do Corinthians que custa R$ 25. Ele já tem R$ 15 no cofrinho. Quanto dinheiro ainda falta?',
+    choices: [
+      { id: '8', label: 'R$ 8', emoji: '🪙' },
+      { id: '10', label: 'R$ 10', emoji: '💵' },
+      { id: '12', label: 'R$ 12', emoji: '💵' },
+      { id: '15', label: 'R$ 15', emoji: '💵' }
+    ],
+    distractorPool: [
+      { id: '5', label: 'R$ 5', emoji: '🪙' },
+      { id: '8', label: 'R$ 8', emoji: '🪙' },
+      { id: '12', label: 'R$ 12', emoji: '💵' },
+      { id: '15', label: 'R$ 15', emoji: '💵' },
+      { id: '20', label: 'R$ 20', emoji: '💵' }
+    ],
+    answer: '10',
+    hint: 'Quanto falta de 15 para chegar em 25? Faça 25 - 15!',
+    curiosity: 'Saber exatamente quanto falta ajuda a decidir se vale a pena esperar ou economizar!'
+  },
+  {
+    id: 'c59',
+    worldId: 'enigmas',
+    title: 'Os Cartões da Mesa',
+    icon: '🃏',
+    tag: 'Números (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 380 120" width="380" height="120">
+        <rect x="10" y="10" width="360" height="100" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+        <rect x="34" y="34" width="48" height="54" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+        <text x="58" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#1e293b">3</text>
+        <rect x="100" y="34" width="48" height="54" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+        <text x="124" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#1e293b">5</text>
+        <rect x="166" y="34" width="48" height="54" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+        <text x="190" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#1e293b">1</text>
+        <rect x="232" y="34" width="48" height="54" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+        <text x="256" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#1e293b">4</text>
+        <rect x="298" y="34" width="48" height="54" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+        <text x="322" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#1e293b">2</text>
+      </svg>
+    `,
+    prompt: 'O Teo vai tirar 3 cartões da mesa e deixar só 2 na ordem em que estão! Qual é o MAIOR número de 2 algarismos que pode sobrar?',
+    choices: [
+      { id: '42', label: '42', emoji: '🃏' },
+      { id: '52', label: '52', emoji: '🃏' },
+      { id: '54', label: '54', emoji: '🏆' },
+      { id: '53', label: '53', emoji: '🃏' }
+    ],
+    distractorPool: [
+      { id: '35', label: '35', emoji: '🃏' },
+      { id: '42', label: '42', emoji: '🃏' },
+      { id: '51', label: '51', emoji: '🃏' },
+      { id: '52', label: '52', emoji: '🃏' },
+      { id: '53', label: '53', emoji: '🃏' }
+    ],
+    answer: '54',
+    hint: 'Como não pode trocar a ordem, escolha o maior cartão da esquerda (5) e depois o maior que vem depois dele (4)!',
+    curiosity: 'Questão real adaptada da OBMEP Mirim 2025: o primeiro algarismo (dezena) manda no tamanho do número!'
+  },
+  {
+    id: 'c60',
+    worldId: 'enigmas',
+    title: 'Corte no Barbante',
+    icon: '✂️',
+    tag: 'Lógica (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 320 130" width="320" height="130">
+        <rect x="10" y="10" width="300" height="110" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <path d="M 70 35 L 220 35 C 255 35, 255 95, 220 95 L 70 95" fill="none" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/>
+        <line x1="155" y1="20" x2="155" y2="112" stroke="#4f46e5" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="155" y="122" text-anchor="middle" font-size="14" font-weight="900" fill="#4f46e5">✂️ 1 tesourada</text>
+      </svg>
+    `,
+    prompt: 'Um barbante dobrado em formato de U vai ser cortado bem na linha azul com UMA tesourada! Com quantos pedaços de barbante vamos ficar?',
+    choices: [
+      { id: '2', label: '2 pedaços', emoji: '✂️' },
+      { id: '3', label: '3 pedaços', emoji: '🧶' },
+      { id: '4', label: '4 pedaços', emoji: '✂️' },
+      { id: '5', label: '5 pedaços', emoji: '✂️' }
+    ],
+    distractorPool: [
+      { id: '1', label: '1 pedaço', emoji: '✂️' },
+      { id: '2', label: '2 pedaços', emoji: '✂️' },
+      { id: '4', label: '4 pedaços', emoji: '✂️' },
+      { id: '5', label: '5 pedaços', emoji: '✂️' }
+    ],
+    answer: '3',
+    hint: 'A tesoura corta o fio 2 vezes (em cima e embaixo): sobra 1 pedaço em cima à esquerda, 1 embaixo à esquerda e a curva da direita!',
+    curiosity: 'Cada corte em um fio gera +1 pedaço: 2 cortes no mesmo barbante dão 1 + 2 = 3 pedaços!'
+  },
+  {
+    id: 'c61',
+    worldId: 'lab',
+    title: 'Água na Torneira',
+    icon: '🚰',
+    tag: 'Sustentabilidade (OBICT)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 340 130" width="340" height="130">
+        <rect x="10" y="10" width="320" height="110" rx="16" fill="#ecfeff" stroke="#67e8f9" stroke-width="2"/>
+        <text x="100" y="72" text-anchor="middle" font-size="36">🪥</text>
+        <text x="170" y="72" text-anchor="middle" font-size="24">➕</text>
+        <text x="240" y="72" text-anchor="middle" font-size="36">🚰</text>
+        <text x="170" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">Hora de escovar os dentes!</text>
+      </svg>
+    `,
+    prompt: 'O Clebisvaldo vai escovar os dentes depois de comer bolo de ketchup. Qual atitude ajuda a economizar água do planeta?',
+    choices: [
+      { id: 'fechar', label: 'Fechar a torneira enquanto escova', emoji: '💧' },
+      { id: 'aberta', label: 'Deixar a torneira aberta o tempo todo', emoji: '🌊' },
+      { id: 'mangueira', label: 'Usar a mangueira do quintal', emoji: '🚿' },
+      { id: 'balde', label: 'Jogar água no chão', emoji: '🪣' }
+    ],
+    answer: 'fechar',
+    hint: 'Enquanto você passa a escova nos dentes, a água da torneira aberta vai direto para o ralo sem uso!',
+    curiosity: 'Fechar a torneira ao escovar os dentes economiza até 12 litros de água por vez!'
+  },
+  {
+    id: 'c62',
+    worldId: 'lab',
+    title: 'Crateras no Espaço',
+    icon: '☄️',
+    tag: 'Ciências (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#0f172a"/>
+        <circle cx="95" cy="65" r="24" fill="#cbd5e1"/>
+        <circle cx="88" cy="58" r="5" fill="#94a3b8"/>
+        <circle cx="104" cy="72" r="6" fill="#94a3b8"/>
+        <circle cx="185" cy="65" r="24" fill="#ef4444"/>
+        <circle cx="178" cy="60" r="5" fill="#b91c1c"/>
+        <circle cx="275" cy="65" r="20" fill="#94a3b8"/>
+        <circle cx="270" cy="62" r="4" fill="#64748b"/>
+      </svg>
+    `,
+    prompt: 'O que a Lua, Marte e Mercúrio têm em comum na sua superfície?',
+    choices: [
+      { id: 'crateras', label: 'Todos têm crateras e montanhas', emoji: '🪨' },
+      { id: 'florestas', label: 'Todos têm florestas tropicais', emoji: '🌴' },
+      { id: 'oceanos', label: 'Todos têm oceanos de água', emoji: '🌊' },
+      { id: 'futebol', label: 'Todos têm campos de futebol', emoji: '⚽' }
+    ],
+    answer: 'crateras',
+    hint: 'Ao longo de bilhões de anos, muitos meteoros bateram nesses astros formando buracos redondos!',
+    curiosity: 'Como Mercúrio e a Lua quase não têm vento ou chuva, as crateras antigas ficam preservadas lá!'
+  },
+  {
+    id: 'c63',
+    worldId: 'galaxia',
+    title: 'Ano Mais Curto',
+    icon: '🏎️',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#0f172a"/>
+        <circle cx="55" cy="65" r="26" fill="#facc15"/>
+        <circle cx="120" cy="65" r="9" fill="#94a3b8"/>
+        <text x="120" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Mercúrio</text>
+        <circle cx="195" cy="65" r="13" fill="#38bdf8"/>
+        <text x="195" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Terra</text>
+        <circle cx="290" cy="65" r="18" fill="#3b82f6"/>
+        <text x="290" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Netuno</text>
+      </svg>
+    `,
+    prompt: 'Quanto mais perto do Sol um planeta fica, menor é o caminho que ele precisa dar! Qual planeta tem o "ano" mais curto de todos?',
+    choices: [
+      { id: 'mercurio', label: 'Mercúrio (o mais perto do Sol)', emoji: '⚪' },
+      { id: 'terra', label: 'Terra', emoji: '🌍' },
+      { id: 'netuno', label: 'Netuno (o mais distante)', emoji: '🔵' },
+      { id: 'saturno', label: 'Saturno', emoji: '🪐' }
+    ],
+    answer: 'mercurio',
+    hint: 'Olhe quem está bem coladinho no Sol amarelo!',
+    curiosity: 'Um ano em Mercúrio dura apenas 88 dias da Terra — lá você faria aniversário quase 4 vezes por ano!'
+  },
+  {
+    id: 'c64',
+    worldId: 'galaxia',
+    title: 'Gols do Campeonato',
+    icon: '⚽',
+    tag: 'Soma (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#facc15">GOLS DO CORINTHIANS</text>
+        <text x="180" y="78" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">1º jogo: ⚽⚽⚽  •  2º: ⚽⚽  •  3º: ⚽⚽⚽⚽</text>
+      </svg>
+    `,
+    prompt: 'O Corinthians marcou 3 gols no 1º jogo, 2 gols no 2º jogo e 4 gols no 3º jogo! Quantos gols o Timão marcou ao todo nos 3 jogos?',
+    choices: [
+      { id: '7', label: '7 gols', emoji: '⚽' },
+      { id: '8', label: '8 gols', emoji: '⚽' },
+      { id: '9', label: '9 gols', emoji: '🦅' },
+      { id: '10', label: '10 gols', emoji: '⚽' }
+    ],
+    distractorPool: [
+      { id: '6', label: '6 gols', emoji: '⚽' },
+      { id: '7', label: '7 gols', emoji: '⚽' },
+      { id: '8', label: '8 gols', emoji: '⚽' },
+      { id: '10', label: '10 gols', emoji: '⚽' },
+      { id: '11', label: '11 gols', emoji: '⚽' }
+    ],
+    answer: '9',
+    hint: 'Some os três jogos: 3 + 2 = 5, e 5 + 4 = ?',
+    curiosity: 'Somar os pontos ou gols de vários jogos é assim que os campeonatos montam a tabela!'
   }
 ];
