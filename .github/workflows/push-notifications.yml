@@ -1,0 +1,65 @@
+name: Enviar Notificação Push para o Tablet
+
+on:
+  schedule:
+    # Todo dia às 18:00 UTC (15:00 horário de Brasília)
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'Título da notificação'
+        required: false
+        default: 'Mundo do Teo 🌟'
+      body:
+        description: 'Mensagem da notificação'
+        required: false
+        default: 'Hora da aventura! Que tal completar um novo desafio hoje? 🚀'
+
+jobs:
+  send-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar assinatura do tablet
+        id: check
+        env:
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+        run: |
+          if [ -z "$PUSH_SUBSCRIPTION" ]; then
+            echo "Secret PUSH_SUBSCRIPTION ainda não configurado. Ative as notificações em auditoria.html no tablet primeiro."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Instalar pywebpush
+        if: steps.check.outputs.skip == 'false'
+        run: pip install --quiet pywebpush
+
+      - name: Enviar notificação Web Push
+        if: steps.check.outputs.skip == 'false'
+        env:
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_TITLE: ${{ github.event.inputs.title || 'Mundo do Teo 🌟' }}
+          PUSH_BODY: ${{ github.event.inputs.body || 'Hora da aventura! Que tal completar um novo desafio hoje? 🚀' }}
+        run: |
+          python - << 'EOF'
+          import json
+          import os
+          from pywebpush import webpush
+
+          subscription = json.loads(os.environ["PUSH_SUBSCRIPTION"])
+          payload = json.dumps({
+              "title": os.environ["PUSH_TITLE"],
+              "body": os.environ["PUSH_BODY"],
+              "url": "./index.html",
+          }, ensure_ascii=False)
+
+          resp = webpush(
+              subscription_info=subscription,
+              data=payload,
+              vapid_private_key=os.environ["VAPID_PRIVATE_KEY"],
+              vapid_claims={"sub": "mailto:alvarobezerra@users.noreply.github.com"},
+          )
+          print(f"Push enviado com status: {resp.status_code}")
+          EOF

@@ -1,5 +1,5 @@
-import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=10';
-import { generateRandomChallenge } from './generator.js?v=12';
+import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=13';
+import { generateRandomChallenge } from './generator.js?v=13';
 import { sound } from './audio.js';
 import { recordAuditEvent } from './audit-store.js?v=11';
 import { initAccessGate } from './gate.js?v=11';
@@ -661,7 +661,7 @@ btnModalNext.addEventListener('click', () => {
 // Register Service Worker for PWA offline support
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=12').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=13').catch(() => {});
   });
 }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-do-teo-v12';
+const CACHE_NAME = 'mundo-do-teo-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './js/audio.js',
   './js/audit-store.js',
   './js/gate.js',
+  './js/push.js',
   './js/challenges.js',
   './js/generator.js',
   './js/app.js',
@@ -48,5 +49,50 @@ self.addEventListener('fetch', (event) => {
         return response;
       })
       .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+  );
+});
+
+// Web Push: exibe notificações enviadas para o tablet
+self.addEventListener('push', (event) => {
+  let data = {
+    title: 'Mundo do Teo 🌟',
+    body: 'Hora da aventura! Que tal completar um novo desafio hoje?',
+    url: './index.html'
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      data = { ...data, ...parsed };
+    } catch {
+      data.body = event.data.text() || data.body;
+    }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: './icons/icon-192.png',
+      badge: './icons/icon-192.png',
+      tag: 'mundo-do-teo-lembrete',
+      renotify: true,
+      data: { url: data.url || './index.html' }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || './index.html';
+
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) {
+          return client.focus();
+        }
+      }
+      return clients.openWindow(targetUrl);
+    })
   );
 });

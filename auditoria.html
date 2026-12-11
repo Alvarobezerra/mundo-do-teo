@@ -188,11 +188,26 @@
       </table>
       <div id="events-empty" class="empty hidden">Nenhuma tentativa registrada ainda.</div>
     </section>
+
+    <section class="panel" id="push-panel">
+      <h2>🔔 Notificações Push no Tablet Samsung</h2>
+      <p class="sub" id="push-status-text" style="margin: 0 0 12px;">Verificando suporte...</p>
+      <div class="actions" style="margin-bottom: 12px;">
+        <button id="btn-push-enable">🔔 Ativar Notificações neste Tablet</button>
+        <button id="btn-push-copy" class="hidden">📋 Copiar Assinatura (JSON)</button>
+        <button id="btn-push-disable" class="hidden">🔕 Desativar</button>
+      </div>
+      <textarea id="push-sub-json" class="hidden" readonly rows="4" style="width:100%;font-family:monospace;font-size:0.8rem;padding:10px;border:1px solid var(--border);border-radius:10px;background:#f8fafc;"></textarea>
+      <p id="push-hint" class="sub hidden" style="margin:8px 0 0;">
+        Copie o JSON acima e salve como secret <code>PUSH_SUBSCRIPTION</code> no repositório GitHub (ou me envie aqui no chat para eu salvar para você).
+      </p>
+    </section>
   </div>
 
   <script type="module">
     import { initAccessGate } from './js/gate.js?v=11';
     import { fetchAuditSummary, clearAuditEvents } from './js/audit-store.js?v=11';
+    import { getPushStatus, subscribeToPush, unsubscribeFromPush } from './js/push.js?v=13';
 
     let mode = 'today';
     let auditData = null;
@@ -312,9 +327,74 @@
       loadAudit();
     });
 
+    const pushStatusEl = document.getElementById('push-status-text');
+    const btnPushEnable = document.getElementById('btn-push-enable');
+    const btnPushCopy = document.getElementById('btn-push-copy');
+    const btnPushDisable = document.getElementById('btn-push-disable');
+    const pushSubTextarea = document.getElementById('push-sub-json');
+    const pushHintEl = document.getElementById('push-hint');
+
+    async function refreshPushUI() {
+      try {
+        const status = await getPushStatus();
+        if (!status.supported) {
+          pushStatusEl.textContent = 'Este navegador não suporta Web Push.';
+          btnPushEnable.disabled = true;
+          return;
+        }
+        if (status.subscription) {
+          pushStatusEl.textContent = '✅ Notificações ativas neste dispositivo.';
+          pushSubTextarea.value = JSON.stringify(status.subscription.toJSON());
+          pushSubTextarea.classList.remove('hidden');
+          btnPushCopy.classList.remove('hidden');
+          btnPushDisable.classList.remove('hidden');
+          pushHintEl.classList.remove('hidden');
+          btnPushEnable.textContent = '🔄 Reenviar Teste Local';
+        } else {
+          pushStatusEl.textContent =
+            status.permission === 'denied'
+              ? '❌ Permissão bloqueada nas configurações do Chrome para este site.'
+              : 'Notificações ainda não ativadas neste tablet.';
+          pushSubTextarea.classList.add('hidden');
+          btnPushCopy.classList.add('hidden');
+          btnPushDisable.classList.add('hidden');
+          pushHintEl.classList.add('hidden');
+          btnPushEnable.textContent = '🔔 Ativar Notificações neste Tablet';
+        }
+      } catch (err) {
+        pushStatusEl.textContent = 'Erro ao verificar notificações: ' + err.message;
+      }
+    }
+
+    btnPushEnable.addEventListener('click', async () => {
+      try {
+        await subscribeToPush();
+        await refreshPushUI();
+      } catch (err) {
+        alert(err.message || 'Não foi possível ativar as notificações.');
+      }
+    });
+
+    btnPushCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pushSubTextarea.value);
+        btnPushCopy.textContent = '✅ Copiado!';
+        setTimeout(() => { btnPushCopy.textContent = '📋 Copiar Assinatura (JSON)'; }, 2000);
+      } catch {
+        pushSubTextarea.select();
+        document.execCommand('copy');
+      }
+    });
+
+    btnPushDisable.addEventListener('click', async () => {
+      await unsubscribeFromPush();
+      await refreshPushUI();
+    });
+
     initAccessGate(() => {
       document.getElementById('audit-wrap').classList.remove('hidden');
       loadAudit();
+      refreshPushUI();
     });
   </script>
 </body>
