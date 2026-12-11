@@ -1,5 +1,5 @@
 const ACCESS_STORAGE_KEY = 'mundo_do_teo_device_authorized_v1';
-const ACCESS_PIN = '2026';
+const ACCESS_PIN = '2018';
 const ACCESS_TOKEN = 'teo-tablet-2026';
 
 export function isDeviceAuthorized() {

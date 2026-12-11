@@ -2,7 +2,7 @@ import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=13';
 import { generateRandomChallenge } from './generator.js?v=13';
 import { sound } from './audio.js';
 import { recordAuditEvent } from './audit-store.js?v=11';
-import { initAccessGate } from './gate.js?v=11';
+import { initAccessGate } from './gate.js?v=14';
 
 const STORAGE_KEY = 'mundo_do_teo_v2';
 
