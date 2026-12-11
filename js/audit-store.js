@@ -1,4 +1,55 @@
 const AUDIT_STORAGE_KEY = 'mundo_do_teo_audit_v1';
+const CLOUD_URL_STORAGE_KEY = 'mundo_do_teo_cloud_url_v1';
+// Cole aqui a URL do Web App do Google Apps Script para fixar em todos os aparelhos:
+const DEFAULT_CLOUD_AUDIT_URL = '';
+
+function captureCloudUrlFromQuery() {
+  try {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const cloudParam = params.get('cloud');
+    if (cloudParam && cloudParam.startsWith('https://')) {
+      localStorage.setItem(CLOUD_URL_STORAGE_KEY, cloudParam.trim());
+    }
+  } catch {
+    // Ignore
+  }
+}
+
+captureCloudUrlFromQuery();
+
+export function getCloudAuditUrl() {
+  try {
+    const saved = localStorage.getItem(CLOUD_URL_STORAGE_KEY);
+    if (saved && saved.startsWith('https://')) return saved.trim();
+  } catch {
+    // Ignore
+  }
+  return DEFAULT_CLOUD_AUDIT_URL;
+}
+
+export function setCloudAuditUrl(url) {
+  const clean = String(url || '').trim();
+  try {
+    if (!clean) {
+      localStorage.removeItem(CLOUD_URL_STORAGE_KEY);
+    } else {
+      localStorage.setItem(CLOUD_URL_STORAGE_KEY, clean);
+    }
+  } catch {
+    // Ignore
+  }
+  return clean;
+}
+
+function postToCloud(cloudUrl, payload, keepalive = false) {
+  return fetch(cloudUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload),
+    keepalive
+  });
+}
 
 function getLocalISOTimestamp(date = new Date()) {
   const pad = (n) => String(n).padStart(2, '0');
@@ -8,6 +59,11 @@ function getLocalISOTimestamp(date = new Date()) {
 function getTodayDateString(date = new Date()) {
   const pad = (n) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function getMonthDateString(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}`;
 }
 
 export function loadLocalAuditEvents() {
@@ -80,7 +136,7 @@ export function buildAuditSummary(events, dateFilter = null) {
     uniqueCompleted: completedCount,
     totalHits,
     totalMisses,
-    screenTimeMinutes: totalHits * 5,
+    screenTimeMinutes: Math.floor(totalHits / 5) * 10,
     questions,
     recentEvents: [...filtered].reverse()
   };
@@ -108,6 +164,26 @@ export function recordAuditEvent(payload) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   }).catch(() => {});
+
+  // Also send to remote Google Apps Script cloud sync when configured
+  const cloudUrl = getCloudAuditUrl();
+  if (cloudUrl) {
+    postToCloud(cloudUrl, { action: 'record', event }, true).catch(() => {});
+  }
+}
+
+export async function syncLocalEventsToCloud() {
+  const cloudUrl = getCloudAuditUrl();
+  if (!cloudUrl) {
+    throw new Error('URL da nuvem não configurada.');
+  }
+  const events = loadLocalAuditEvents();
+  const res = await postToCloud(cloudUrl, { action: 'syncBatch', events });
+  const data = await res.json();
+  if (!data || !data.ok) {
+    throw new Error((data && data.error) || 'Falha ao sincronizar com a nuvem.');
+  }
+  return data;
 }
 
 export async function fetchAuditSummary() {
@@ -116,18 +192,45 @@ export async function fetchAuditSummary() {
     if (res.ok) {
       const contentType = res.headers.get('content-type') || '';
       if (contentType.includes('application/json')) {
-        return await res.json();
+        const data = await res.json();
+        return { ...data, source: 'server' };
       }
     }
   } catch {
-    // Fallback to localStorage on static hosting / offline
+    // Fallback to cloud / localStorage on static hosting / offline
+  }
+
+  const today = getTodayDateString();
+  const month = getMonthDateString();
+  const cloudUrl = getCloudAuditUrl();
+  if (cloudUrl) {
+    try {
+      const sep = cloudUrl.includes('?') ? '&' : '?';
+      const res = await fetch(`${cloudUrl}${sep}action=list`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.events)) {
+          return {
+            todayDate: today,
+            monthDate: month,
+            today: buildAuditSummary(data.events, today),
+            month: buildAuditSummary(data.events, month),
+            allTime: buildAuditSummary(data.events, null),
+            source: 'cloud'
+          };
+        }
+      }
+    } catch {
+      // Fallback to localStorage if offline or cloud unavailable
+    }
   }
 
   const events = loadLocalAuditEvents();
-  const today = getTodayDateString();
   return {
     todayDate: today,
+    monthDate: month,
     today: buildAuditSummary(events, today),
+    month: buildAuditSummary(events, month),
     allTime: buildAuditSummary(events, null),
     source: 'local'
   };
@@ -143,5 +246,13 @@ export async function clearAuditEvents() {
     await fetch('./api/audit', { method: 'DELETE' });
   } catch {
     // Ignore when running statically
+  }
+  const cloudUrl = getCloudAuditUrl();
+  if (cloudUrl) {
+    try {
+      await postToCloud(cloudUrl, { action: 'clear' });
+    } catch {
+      // Ignore
+    }
   }
 }

@@ -73,7 +73,7 @@ def build_summary(events, date_filter=None):
         "uniqueCompleted": len(completed_ids),
         "totalHits": total_hits,
         "totalMisses": total_misses,
-        "screenTimeMinutes": total_hits * 5,
+        "screenTimeMinutes": (total_hits // 5) * 10,
         "questions": list(by_question.values()),
         "recentEvents": list(reversed(filtered)),
     }
@@ -98,11 +98,14 @@ class AuditHTTPHandler(SimpleHTTPRequestHandler):
             with LOCK:
                 events = load_events()
             today = datetime.now().strftime("%Y-%m-%d")
+            month = datetime.now().strftime("%Y-%m")
             self._send_json(
                 200,
                 {
                     "todayDate": today,
+                    "monthDate": month,
                     "today": build_summary(events, today),
+                    "month": build_summary(events, month),
                     "allTime": build_summary(events, None),
                 },
             )

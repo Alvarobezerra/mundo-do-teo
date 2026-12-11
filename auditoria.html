@@ -123,8 +123,9 @@
         <div class="sub" id="date-info">Carregando...</div>
       </div>
       <div class="actions">
-        <button id="btn-today" class="active">Hoje</button>
-        <button id="btn-all">Tudo</button>
+        <button id="btn-today" class="active">Hoje (Diário)</button>
+        <button id="btn-month">Este Mês</button>
+        <button id="btn-all">Geral</button>
         <button id="btn-refresh">🔄 Atualizar</button>
         <button id="btn-clear">🗑️ Limpar</button>
         <a class="btn" href="./index.html">🎮 Ir para o Jogo</a>
@@ -151,8 +152,14 @@
       <div class="card" style="border-color:#c7d2fe;background:#eef2ff;">
         <div class="card-label">⏱️ Tempo de Tela Ganho</div>
         <div class="card-val" style="color:var(--primary);" id="stat-screentime">0 min</div>
-        <div class="sub">+5 min por acerto</div>
+        <div class="sub" id="stat-screentime-sub">+10 min a cada 5 acertos (zera todo dia)</div>
       </div>
+    </section>
+
+    <section class="panel" id="history-strip" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:12px 16px;">
+      <div><strong>📅 Hoje:</strong> <span id="hist-today">0 acertos (0 min)</span></div>
+      <div><strong>🗓️ Mês Atual:</strong> <span id="hist-month">0 acertos (0 min)</span></div>
+      <div><strong>🏛️ Geral:</strong> <span id="hist-all">0 acertos (0 min)</span></div>
     </section>
 
     <section class="panel">
@@ -202,11 +209,31 @@
         Copie o JSON acima e salve como secret <code>PUSH_SUBSCRIPTION</code> no repositório GitHub (ou me envie aqui no chat para eu salvar para você).
       </p>
     </section>
+
+    <section class="panel" id="cloud-panel">
+      <h2>☁️ Sincronização na Nuvem (Google Sheets)</h2>
+      <p class="sub" id="cloud-status-text" style="margin: 0 0 12px;">Verificando configuração...</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <input id="cloud-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:240px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;font-size:0.88rem;" />
+        <button id="btn-cloud-save">💾 Salvar URL</button>
+      </div>
+      <div class="actions">
+        <button id="btn-cloud-sync" class="hidden">☁️ Enviar Registros Locais</button>
+        <button id="btn-cloud-link" class="hidden">🔗 Copiar Link para Celular</button>
+        <button id="btn-cloud-clear" class="hidden">✖️ Desconectar</button>
+      </div>
+    </section>
   </div>
 
   <script type="module">
     import { initAccessGate } from './js/gate.js?v=14';
-    import { fetchAuditSummary, clearAuditEvents } from './js/audit-store.js?v=11';
+    import {
+      fetchAuditSummary,
+      clearAuditEvents,
+      getCloudAuditUrl,
+      setCloudAuditUrl,
+      syncLocalEventsToCloud
+    } from './js/audit-store.js?v=15';
     import { getPushStatus, subscribeToPush, unsubscribeFromPush } from './js/push.js?v=13';
 
     let mode = 'today';
@@ -234,20 +261,54 @@
       return m ? `${h}h ${m}min (${mins}m)` : `${h}h (${mins}m)`;
     }
 
+    function getSummaryForMode(targetMode) {
+      if (!auditData) return null;
+      if (targetMode === 'today') return auditData.today;
+      if (targetMode === 'month') return auditData.month || auditData.allTime;
+      return auditData.allTime;
+    }
+
+    function calcScreenTime(summary) {
+      const hits = summary ? summary.totalHits : 0;
+      return Math.floor(hits / 5) * 10;
+    }
+
     function render() {
       if (!auditData) return;
-      const summary = mode === 'today' ? auditData.today : auditData.allTime;
-      document.getElementById('date-info').textContent =
+      const summary = getSummaryForMode(mode);
+      const sourceLabel =
+        auditData.source === 'cloud'
+          ? '☁️ Nuvem (Google Sheets)'
+          : auditData.source === 'server'
+            ? '💻 Servidor local'
+            : '📱 Apenas local (este aparelho)';
+      const periodLabel =
         mode === 'today'
-          ? `Exibindo registros de hoje (${auditData.todayDate})`
-          : 'Exibindo histórico completo';
+          ? `Auditoria diária (${auditData.todayDate}) — zera à 00h`
+          : mode === 'month'
+            ? `Histórico mensal (${auditData.monthDate || String(auditData.todayDate).slice(0, 7)})`
+            : 'Histórico geral completo';
+      document.getElementById('date-info').textContent = `${periodLabel} • ${sourceLabel}`;
 
       document.getElementById('stat-completed').textContent = summary.uniqueCompleted;
       document.getElementById('stat-attempts').textContent = summary.totalAttempts;
       document.getElementById('stat-hits').textContent = summary.totalHits;
       document.getElementById('stat-misses').textContent = summary.totalMisses;
-      const mins = summary.screenTimeMinutes ?? (summary.totalHits * 5);
+      const mins = calcScreenTime(summary);
       document.getElementById('stat-screentime').textContent = fmtScreenTime(mins);
+      const rem = summary.totalHits % 5;
+      const missing = 5 - rem;
+      document.getElementById('stat-screentime-sub').textContent =
+        mode === 'today'
+          ? `10 min a cada 5 acertos • Faltam ${missing} para +10 min (zera à 00h)`
+          : `10 min a cada 5 acertos • Faltam ${missing} para +10 min`;
+
+      const tSum = auditData.today;
+      const mSum = auditData.month || auditData.allTime;
+      const aSum = auditData.allTime;
+      document.getElementById('hist-today').textContent = `${tSum.totalHits} acertos (${fmtScreenTime(calcScreenTime(tSum))})`;
+      document.getElementById('hist-month').textContent = `${mSum.totalHits} acertos (${fmtScreenTime(calcScreenTime(mSum))})`;
+      document.getElementById('hist-all').textContent = `${aSum.totalHits} acertos (${fmtScreenTime(calcScreenTime(aSum))})`;
 
       const qBody = document.getElementById('questions-body');
       const qEmpty = document.getElementById('questions-empty');
@@ -292,7 +353,7 @@
           tr.innerHTML = `
             <td>${fmtTime(ev.timestamp)}</td>
             <td>${ev.challengeId.toUpperCase()} — ${ev.title}</td>
-            <td><span class="pill ${isOk ? 'pill-ok' : 'pill-err'}">${isOk ? 'Acerto (+5 min)' : 'Erro'}</span></td>
+            <td><span class="pill ${isOk ? 'pill-ok' : 'pill-err'}">${isOk ? 'Acerto' : 'Erro'}</span></td>
             <td>${ev.chosenOption || '—'}</td>
           `;
           eBody.appendChild(tr);
@@ -305,19 +366,17 @@
       render();
     }
 
-    document.getElementById('btn-today').addEventListener('click', () => {
-      mode = 'today';
-      document.getElementById('btn-today').classList.add('active');
-      document.getElementById('btn-all').classList.remove('active');
+    function setMode(nextMode) {
+      mode = nextMode;
+      document.getElementById('btn-today').classList.toggle('active', mode === 'today');
+      document.getElementById('btn-month').classList.toggle('active', mode === 'month');
+      document.getElementById('btn-all').classList.toggle('active', mode === 'all');
       render();
-    });
+    }
 
-    document.getElementById('btn-all').addEventListener('click', () => {
-      mode = 'all';
-      document.getElementById('btn-all').classList.add('active');
-      document.getElementById('btn-today').classList.remove('active');
-      render();
-    });
+    document.getElementById('btn-today').addEventListener('click', () => setMode('today'));
+    document.getElementById('btn-month').addEventListener('click', () => setMode('month'));
+    document.getElementById('btn-all').addEventListener('click', () => setMode('all'));
 
     document.getElementById('btn-refresh').addEventListener('click', loadAudit);
 
@@ -391,10 +450,81 @@
       await refreshPushUI();
     });
 
+    const cloudStatusEl = document.getElementById('cloud-status-text');
+    const cloudUrlInput = document.getElementById('cloud-url-input');
+    const btnCloudSave = document.getElementById('btn-cloud-save');
+    const btnCloudSync = document.getElementById('btn-cloud-sync');
+    const btnCloudLink = document.getElementById('btn-cloud-link');
+    const btnCloudClear = document.getElementById('btn-cloud-clear');
+
+    function refreshCloudUI() {
+      const url = getCloudAuditUrl();
+      cloudUrlInput.value = url;
+      if (url) {
+        cloudStatusEl.textContent = '✅ Nuvem configurada. Os desafios são enviados automaticamente para o Google Sheets.';
+        btnCloudSync.classList.remove('hidden');
+        btnCloudLink.classList.remove('hidden');
+        btnCloudClear.classList.remove('hidden');
+      } else {
+        cloudStatusEl.textContent = 'Nuvem não configurada. Cole a URL do Google Apps Script (/exec) abaixo para sincronizar entre o tablet e seu celular.';
+        btnCloudSync.classList.add('hidden');
+        btnCloudLink.classList.add('hidden');
+        btnCloudClear.classList.add('hidden');
+      }
+    }
+
+    btnCloudSave.addEventListener('click', async () => {
+      const val = cloudUrlInput.value.trim();
+      if (val && !val.startsWith('https://')) {
+        alert('A URL precisa começar com https://');
+        return;
+      }
+      setCloudAuditUrl(val);
+      refreshCloudUI();
+      await loadAudit();
+    });
+
+    btnCloudSync.addEventListener('click', async () => {
+      btnCloudSync.disabled = true;
+      btnCloudSync.textContent = '⏳ Enviando...';
+      try {
+        const res = await syncLocalEventsToCloud();
+        alert(`Sincronização concluída! ${res.added || 0} registro(s) novo(s) enviado(s).`);
+        await loadAudit();
+      } catch (err) {
+        alert('Erro ao sincronizar: ' + (err.message || err));
+      } finally {
+        btnCloudSync.disabled = false;
+        btnCloudSync.textContent = '☁️ Enviar Registros Locais';
+      }
+    });
+
+    btnCloudLink.addEventListener('click', async () => {
+      const url = getCloudAuditUrl();
+      if (!url) return;
+      const base = window.location.origin + window.location.pathname;
+      const magicLink = `${base}?cloud=${encodeURIComponent(url)}`;
+      try {
+        await navigator.clipboard.writeText(magicLink);
+        btnCloudLink.textContent = '✅ Link copiado!';
+        setTimeout(() => { btnCloudLink.textContent = '🔗 Copiar Link para Celular'; }, 2000);
+      } catch {
+        prompt('Copie este link e abra no seu celular:', magicLink);
+      }
+    });
+
+    btnCloudClear.addEventListener('click', async () => {
+      if (!confirm('Desconectar a sincronização na nuvem neste aparelho?')) return;
+      setCloudAuditUrl('');
+      refreshCloudUI();
+      await loadAudit();
+    });
+
     initAccessGate(() => {
       document.getElementById('audit-wrap').classList.remove('hidden');
       loadAudit();
       refreshPushUI();
+      refreshCloudUI();
     });
   </script>
 </body>
