@@ -2,18 +2,18 @@ name: Enviar Notificação Push para o Tablet
 
 on:
   schedule:
-    # Todo dia às 18:00 UTC (15:00 horário de Brasília)
-    - cron: '0 18 * * *'
+    # 10:00, 16:00 e 20:00 no horário de Brasília (UTC-3 = 13:00, 19:00, 23:00 UTC)
+    - cron: '0 13,19,23 * * *'
   workflow_dispatch:
     inputs:
       title:
-        description: 'Título da notificação'
+        description: 'Título da notificação (deixe vazio para automático)'
         required: false
-        default: 'Mundo do Teo 🌟'
+        default: ''
       body:
-        description: 'Mensagem da notificação'
+        description: 'Mensagem da notificação (deixe vazio para automático)'
         required: false
-        default: 'Hora da aventura! Que tal completar um novo desafio hoje? 🚀'
+        default: ''
 
 jobs:
   send-push:
@@ -40,18 +40,43 @@ jobs:
         env:
           PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
-          PUSH_TITLE: ${{ github.event.inputs.title || 'Mundo do Teo 🌟' }}
-          PUSH_BODY: ${{ github.event.inputs.body || 'Hora da aventura! Que tal completar um novo desafio hoje? 🚀' }}
+          INPUT_TITLE: ${{ github.event.inputs.title }}
+          INPUT_BODY: ${{ github.event.inputs.body }}
         run: |
           python - << 'EOF'
           import json
           import os
+          import random
           from pywebpush import webpush
+
+          MESSAGES = [
+              # Corinthians / Timão (maior peso!)
+              ("Vai, Corinthians! 🖤🤍", "Teo, o Timão te espera em um novo desafio de campeão! Bora jogar? ⚽"),
+              ("Bando de Loucos! 🦅", "Qual foi o golaço histórico do Timão no Século XXI? Vem descobrir no Mundo do Teo!"),
+              ("Fiel em Campo! 🏆", "O Cleiton preparou uma missão especial do Corinthians para você conquistar +5 min! ⭐"),
+              ("Arena do Timão! ⚽🖤", "Topa mostrar que você sabe tudo sobre o Corinthians hoje, Teo?"),
+              ("Vai, Teo! Vai, Timão! 🦅", "Tem desafio novo do Coringão esperando por você na trilha. Bora resolver!"),
+              # Outras áreas
+              ("Missão Espacial! 🚀🛸", "O Clebisvaldo avistou um planeta misterioso! Vem explorar na Estação das Estrelas!"),
+              ("Oficina do Robô Bit! 🤖", "O Robô Bit precisa da sua ajuda para programar o caminho certo. Topa o desafio?"),
+              ("Vale dos Enigmas! 🧩🦉", "A Lumi guardou um enigma super divertido para você desvendar hoje!"),
+              ("Laboratório Maluco! 🧪⚡", "Experimentos incríveis e desafios de lógica te esperam no Laboratório Maluco!"),
+              ("Ilha dos Padrões! 🌴⭐", "Cada acerto vale +5 min e mais estrelas pro seu álbum! Vem jogar, Teo!")
+          ]
+
+          custom_title = os.environ.get("INPUT_TITLE", "").strip()
+          custom_body = os.environ.get("INPUT_BODY", "").strip()
+
+          if custom_title or custom_body:
+              title = custom_title or "Mundo do Teo 🌟"
+              body = custom_body or "Hora da aventura! Que tal completar um novo desafio hoje? 🚀"
+          else:
+              title, body = random.choice(MESSAGES)
 
           subscription = json.loads(os.environ["PUSH_SUBSCRIPTION"])
           payload = json.dumps({
-              "title": os.environ["PUSH_TITLE"],
-              "body": os.environ["PUSH_BODY"],
+              "title": title,
+              "body": body,
               "url": "./index.html",
           }, ensure_ascii=False)
 
@@ -61,5 +86,5 @@ jobs:
               vapid_private_key=os.environ["VAPID_PRIVATE_KEY"],
               vapid_claims={"sub": "mailto:alvarobezerra@users.noreply.github.com"},
           )
-          print(f"Push enviado com status: {resp.status_code}")
+          print(f"Push enviado ({title}): status {resp.status_code}")
           EOF
