@@ -1,4 +1,5 @@
 import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=10';
+import { generateRandomChallenge } from './generator.js?v=12';
 import { sound } from './audio.js';
 import { recordAuditEvent } from './audit-store.js?v=11';
 import { initAccessGate } from './gate.js?v=11';
@@ -29,6 +30,7 @@ const btnHome = document.getElementById('btn-home');
 const btnAlbum = document.getElementById('btn-album');
 const btnSound = document.getElementById('btn-sound');
 const btnPlayNext = document.getElementById('btn-play-next');
+const btnInfinite = document.getElementById('btn-infinite');
 const btnUnlockAll = document.getElementById('btn-unlock-all');
 const hudStars = document.getElementById('hud-stars');
 const worldsContainer = document.getElementById('worlds-container');
@@ -236,6 +238,25 @@ function openChallenge(challengeId) {
   showView('challenge');
 }
 
+function openInfiniteChallenge() {
+  clearPendingSkip();
+  currentChallenge = generateRandomChallenge();
+  attempts = 0;
+
+  challengeWorldBadge.textContent = '⚡ Missão Infinita';
+  challengeNumber.textContent = 'Gerado na Hora';
+  challengeTypeTag.textContent = currentChallenge.tag;
+  challengeTitle.textContent = `${currentChallenge.icon} ${currentChallenge.title}`;
+  challengeVisual.innerHTML = currentChallenge.visualSvg();
+  challengePrompt.textContent = currentChallenge.prompt;
+
+  feedbackBox.classList.add('hidden');
+  feedbackText.textContent = '';
+
+  renderInteraction(currentChallenge);
+  showView('challenge');
+}
+
 function showHint(text) {
   feedbackText.textContent = text;
   feedbackBox.classList.remove('hidden');
@@ -300,21 +321,29 @@ function renderChoiceInteraction(ch) {
           b.disabled = true;
         });
 
-        state.missed[ch.id] = (state.missed[ch.id] || 0) + 1;
-        saveState();
         sendAuditEvent(ch, 'wrong', choice.label, 0);
 
-        showHint(`Ops! Esse ficou para depois na trilha! Vamos para o próximo desafio agora... 🔄`);
+        if (ch.worldId === 'infinito') {
+          showHint('Ops! Vamos tentar outro desafio novinho em folha! ⚡');
+          pendingSkipTimer = setTimeout(() => {
+            pendingSkipTimer = null;
+            openInfiniteChallenge();
+          }, 1900);
+        } else {
+          state.missed[ch.id] = (state.missed[ch.id] || 0) + 1;
+          saveState();
+          showHint(`Ops! Esse ficou para depois na trilha! Vamos para o próximo desafio agora... 🔄`);
 
-        const nextId = getNextChallengeAfter(ch.id);
-        pendingSkipTimer = setTimeout(() => {
-          pendingSkipTimer = null;
-          if (nextId) {
-            openChallenge(nextId);
-          } else {
-            showView('map');
-          }
-        }, 1900);
+          const nextId = getNextChallengeAfter(ch.id);
+          pendingSkipTimer = setTimeout(() => {
+            pendingSkipTimer = null;
+            if (nextId) {
+              openChallenge(nextId);
+            } else {
+              showView('map');
+            }
+          }, 1900);
+        }
       }
     });
     grid.appendChild(btn);
@@ -555,9 +584,14 @@ function completeCurrentChallenge(chosenOption = '') {
       : 'Muito bem! Você voltou e conseguiu!';
   victoryCuriosity.textContent = currentChallenge.curiosity;
 
-  const nextId = getNextChallengeAfter(currentChallenge.id);
-  btnModalNext.classList.toggle('hidden', !nextId);
-  btnModalNext.dataset.nextId = nextId || '';
+  if (currentChallenge.worldId === 'infinito') {
+    btnModalNext.classList.remove('hidden');
+    btnModalNext.dataset.nextId = '__infinite__';
+  } else {
+    const nextId = getNextChallengeAfter(currentChallenge.id);
+    btnModalNext.classList.toggle('hidden', !nextId);
+    btnModalNext.dataset.nextId = nextId || '';
+  }
 
   launchConfetti();
   victoryModal.classList.remove('hidden');
@@ -586,6 +620,13 @@ btnPlayNext.addEventListener('click', () => {
   openChallenge(CHALLENGES[nextIdx].id);
 });
 
+if (btnInfinite) {
+  btnInfinite.addEventListener('click', () => {
+    sound.pop();
+    openInfiniteChallenge();
+  });
+}
+
 btnUnlockAll.addEventListener('click', () => {
   sound.pop();
   state.freeMode = !state.freeMode;
@@ -608,7 +649,9 @@ btnModalNext.addEventListener('click', () => {
   sound.pop();
   victoryModal.classList.add('hidden');
   const nextId = btnModalNext.dataset.nextId;
-  if (nextId) {
+  if (nextId === '__infinite__') {
+    openInfiniteChallenge();
+  } else if (nextId) {
     openChallenge(nextId);
   } else {
     showView('map');
@@ -618,7 +661,7 @@ btnModalNext.addEventListener('click', () => {
 // Register Service Worker for PWA offline support
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=11').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=12').catch(() => {});
   });
 }
 

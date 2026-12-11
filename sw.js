@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-do-teo-v11';
+const CACHE_NAME = 'mundo-do-teo-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './js/audit-store.js',
   './js/gate.js',
   './js/challenges.js',
+  './js/generator.js',
   './js/app.js',
   './icons/icon.svg',
   './icons/icon-192.png',
