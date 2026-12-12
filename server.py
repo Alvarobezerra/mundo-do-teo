@@ -8,23 +8,40 @@ from urllib.parse import urlparse
 PORT = 8123
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 AUDIT_FILE = os.path.join(BASE_DIR, "audit_log.json")
+WITHDRAWALS_FILE = os.path.join(BASE_DIR, "withdrawals.json")
 LOCK = threading.Lock()
 
 
-def load_events():
-    if not os.path.exists(AUDIT_FILE):
+def load_json_list(path):
+    if not os.path.exists(path):
         return []
     try:
-        with open(AUDIT_FILE, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
             return data if isinstance(data, list) else []
     except Exception:
         return []
 
 
+def save_json_list(path, items):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(items, f, ensure_ascii=False, indent=2)
+
+
+def load_events():
+    return load_json_list(AUDIT_FILE)
+
+
 def save_events(events):
-    with open(AUDIT_FILE, "w", encoding="utf-8") as f:
-        json.dump(events, f, ensure_ascii=False, indent=2)
+    save_json_list(AUDIT_FILE, events)
+
+
+def load_withdrawals():
+    return load_json_list(WITHDRAWALS_FILE)
+
+
+def save_withdrawals(withdrawals):
+    save_json_list(WITHDRAWALS_FILE, withdrawals)
 
 
 def build_summary(events, date_filter=None):
@@ -73,7 +90,8 @@ def build_summary(events, date_filter=None):
         "uniqueCompleted": len(completed_ids),
         "totalHits": total_hits,
         "totalMisses": total_misses,
-        "screenTimeMinutes": (total_hits // 5) * 10,
+        "screenTimeMinutes": (total_hits // 10) * 30,
+        "hitsTowardsNext": total_hits % 10,
         "questions": list(by_question.values()),
         "recentEvents": list(reversed(filtered)),
     }
@@ -97,6 +115,7 @@ class AuditHTTPHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/audit":
             with LOCK:
                 events = load_events()
+                withdrawals = load_withdrawals()
             today = datetime.now().strftime("%Y-%m-%d")
             month = datetime.now().strftime("%Y-%m")
             self._send_json(
@@ -107,16 +126,17 @@ class AuditHTTPHandler(SimpleHTTPRequestHandler):
                     "today": build_summary(events, today),
                     "month": build_summary(events, month),
                     "allTime": build_summary(events, None),
+                    "withdrawals": list(reversed(withdrawals)),
                 },
             )
             return
-        if parsed.path == "/auditoria":
+        if parsed.path in ("/auditoria", "/banco-de-tempo"):
             self.path = "/auditoria.html"
         super().do_GET()
 
     def do_POST(self):
         parsed = urlparse(self.path)
-        if parsed.path != "/api/audit":
+        if parsed.path not in ("/api/audit", "/api/withdrawals"):
             self._send_json(404, {"error": "Not found"})
             return
 
@@ -128,11 +148,27 @@ class AuditHTTPHandler(SimpleHTTPRequestHandler):
             self._send_json(400, {"error": "Invalid JSON"})
             return
 
+        if parsed.path == "/api/withdrawals":
+            minutes = int(payload.get("minutes", 0) or 0)
+            if minutes <= 0:
+                self._send_json(400, {"error": "Minutes must be positive"})
+                return
+            withdrawal = {
+                "timestamp": datetime.now().isoformat(timespec="seconds"),
+                "minutes": minutes,
+                "note": str(payload.get("note", "")),
+            }
+            with LOCK:
+                withdrawals = load_withdrawals()
+                withdrawals.append(withdrawal)
+                save_withdrawals(withdrawals)
+            self._send_json(201, {"ok": True, "withdrawal": withdrawal})
+            return
+
         serial_num = int(payload.get("serialNumber", 0) or 0)
         with LOCK:
             events = load_events()
-            if event_result := ("correct" if payload.get("result") == "correct" else "wrong"):
-                pass
+            event_result = "correct" if payload.get("result") == "correct" else "wrong"
             if not serial_num and event_result == "correct":
                 serial_num = sum(1 for e in events if e.get("result") == "correct") + 1
             event = {
@@ -156,6 +192,7 @@ class AuditHTTPHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/audit":
             with LOCK:
                 save_events([])
+                save_withdrawals([])
             self._send_json(200, {"ok": True})
             return
         self._send_json(404, {"error": "Not found"})
@@ -163,5 +200,5 @@ class AuditHTTPHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("0.0.0.0", PORT), AuditHTTPHandler)
-    print(f"Mundo do Teo rodando com auditoria em http://0.0.0.0:{PORT}")
+    print(f"Mundo do Teo rodando com Banco de Tempo em http://0.0.0.0:{PORT}")
     server.serve_forever()

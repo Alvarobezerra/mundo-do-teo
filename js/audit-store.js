@@ -1,7 +1,27 @@
 const AUDIT_STORAGE_KEY = 'mundo_do_teo_audit_v1';
+const WITHDRAWALS_STORAGE_KEY = 'mundo_do_teo_withdrawals_v1';
 const CLOUD_URL_STORAGE_KEY = 'mundo_do_teo_cloud_url_v1';
 // Cole aqui a URL do Web App do Google Apps Script para fixar em todos os aparelhos:
 const DEFAULT_CLOUD_AUDIT_URL = '';
+
+function loadLocalWithdrawals() {
+  try {
+    const raw = localStorage.getItem(WITHDRAWALS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalWithdrawals(withdrawals) {
+  try {
+    localStorage.setItem(WITHDRAWALS_STORAGE_KEY, JSON.stringify(withdrawals));
+  } catch {
+    // Ignore
+  }
+}
 
 function captureCloudUrlFromQuery() {
   try {
@@ -136,7 +156,8 @@ export function buildAuditSummary(events, dateFilter = null) {
     uniqueCompleted: completedCount,
     totalHits,
     totalMisses,
-    screenTimeMinutes: Math.floor(totalHits / 5) * 10,
+    screenTimeMinutes: Math.floor(totalHits / 10) * 30,
+    hitsTowardsNext: totalHits % 10,
     questions,
     recentEvents: [...filtered].reverse()
   };
@@ -173,13 +194,52 @@ export function recordAuditEvent(payload) {
   }
 }
 
+export async function recordWithdrawal({ minutes, note = '' }) {
+  const mins = Math.max(0, Math.floor(Number(minutes) || 0));
+  if (!mins) {
+    throw new Error('Informe uma quantidade válida de minutos.');
+  }
+
+  const withdrawal = {
+    timestamp: getLocalISOTimestamp(),
+    minutes: mins,
+    note: String(note || '').trim()
+  };
+
+  const withdrawals = loadLocalWithdrawals();
+  withdrawals.push(withdrawal);
+  saveLocalWithdrawals(withdrawals);
+
+  try {
+    await fetch('./api/withdrawals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(withdrawal)
+    });
+  } catch {
+    // Ignore when running statically
+  }
+
+  const cloudUrl = getCloudAuditUrl();
+  if (cloudUrl) {
+    try {
+      await postToCloud(cloudUrl, { action: 'withdraw', withdrawal }, true);
+    } catch {
+      // Ignore offline error
+    }
+  }
+
+  return withdrawal;
+}
+
 export async function syncLocalEventsToCloud() {
   const cloudUrl = getCloudAuditUrl();
   if (!cloudUrl) {
     throw new Error('URL da nuvem não configurada.');
   }
   const events = loadLocalAuditEvents();
-  const res = await postToCloud(cloudUrl, { action: 'syncBatch', events });
+  const withdrawals = loadLocalWithdrawals();
+  const res = await postToCloud(cloudUrl, { action: 'syncBatch', events, withdrawals });
   const data = await res.json();
   if (!data || !data.ok) {
     throw new Error((data && data.error) || 'Falha ao sincronizar com a nuvem.');
@@ -194,7 +254,11 @@ export async function fetchAuditSummary() {
       const contentType = res.headers.get('content-type') || '';
       if (contentType.includes('application/json')) {
         const data = await res.json();
-        return { ...data, source: 'server' };
+        return {
+          ...data,
+          withdrawals: Array.isArray(data.withdrawals) ? data.withdrawals : [],
+          source: 'server'
+        };
       }
     }
   } catch {
@@ -217,6 +281,7 @@ export async function fetchAuditSummary() {
             today: buildAuditSummary(data.events, today),
             month: buildAuditSummary(data.events, month),
             allTime: buildAuditSummary(data.events, null),
+            withdrawals: Array.isArray(data.withdrawals) ? data.withdrawals : [],
             source: 'cloud'
           };
         }
@@ -227,12 +292,14 @@ export async function fetchAuditSummary() {
   }
 
   const events = loadLocalAuditEvents();
+  const withdrawals = [...loadLocalWithdrawals()].reverse();
   return {
     todayDate: today,
     monthDate: month,
     today: buildAuditSummary(events, today),
     month: buildAuditSummary(events, month),
     allTime: buildAuditSummary(events, null),
+    withdrawals,
     source: 'local'
   };
 }
@@ -240,6 +307,7 @@ export async function fetchAuditSummary() {
 export async function clearAuditEvents() {
   try {
     localStorage.removeItem(AUDIT_STORAGE_KEY);
+    localStorage.removeItem(WITHDRAWALS_STORAGE_KEY);
   } catch {
     // Ignore
   }

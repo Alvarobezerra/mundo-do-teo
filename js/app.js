@@ -1,7 +1,7 @@
 import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=17';
 import { generateRandomChallenge } from './generator.js?v=17';
 import { sound } from './audio.js';
-import { recordAuditEvent, loadLocalAuditEvents } from './audit-store.js?v=16';
+import { recordAuditEvent, loadLocalAuditEvents } from './audit-store.js?v=18';
 import { initAccessGate } from './gate.js?v=14';
 
 const STORAGE_KEY = 'mundo_do_teo_v2';

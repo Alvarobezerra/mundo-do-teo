@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auditoria — Mundo do Teo</title>
+  <title>Banco de Tempo — Mundo do Teo</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -119,7 +119,7 @@
   <div id="audit-wrap" class="wrap hidden">
     <header>
       <div>
-        <h1>📊 Auditoria — Mundo do Teo</h1>
+        <h1>🏦 Banco de Tempo — Mundo do Teo</h1>
         <div class="sub" id="date-info">Carregando...</div>
       </div>
       <div class="actions">
@@ -150,9 +150,9 @@
         <div class="card-val err" id="stat-misses">0</div>
       </div>
       <div class="card" style="border-color:#c7d2fe;background:#eef2ff;">
-        <div class="card-label">⏱️ Tempo de Tela Ganho</div>
+        <div class="card-label">🏦 Saldo Disponível</div>
         <div class="card-val" style="color:var(--primary);" id="stat-screentime">0 min</div>
-        <div class="sub" id="stat-screentime-sub">+10 min a cada 5 acertos (zera todo dia)</div>
+        <div class="sub" id="stat-screentime-sub">+30 min a cada 10 acertos</div>
       </div>
     </section>
 
@@ -160,6 +160,33 @@
       <div><strong>📅 Hoje:</strong> <span id="hist-today">0 acertos (0 min)</span></div>
       <div><strong>🗓️ Mês Atual:</strong> <span id="hist-month">0 acertos (0 min)</span></div>
       <div><strong>🏛️ Geral:</strong> <span id="hist-all">0 acertos (0 min)</span></div>
+      <div><strong>💸 Sacado:</strong> <span id="hist-withdrawn">0 min</span></div>
+    </section>
+
+    <section class="panel" id="withdraw-panel">
+      <h2>💸 Sacar Créditos de Tempo</h2>
+      <p class="sub" id="withdraw-balance-info" style="margin:0 0 12px;">Saldo disponível para saque: <strong>0 min</strong></p>
+      <div class="actions" style="margin-bottom:12px;">
+        <button type="button" class="btn-quick-withdraw" data-mins="15">-15 min</button>
+        <button type="button" class="btn-quick-withdraw" data-mins="30">-30 min</button>
+        <button type="button" class="btn-quick-withdraw" data-mins="60">-60 min</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <input id="withdraw-mins" type="number" min="1" step="5" placeholder="Minutos (ex: 30)" style="width:150px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;font-size:0.9rem;" />
+        <input id="withdraw-note" type="text" placeholder="Motivo (ex: TV, Roblox, YouTube)" style="flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;font-size:0.9rem;" />
+        <button id="btn-withdraw" type="button" style="background:var(--primary);color:#fff;border-color:var(--primary);">💸 Sacar Tempo</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Data / Horário</th>
+            <th>Tempo Sacado</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody id="withdrawals-body"></tbody>
+      </table>
+      <div id="withdrawals-empty" class="empty hidden">Nenhum saque registrado ainda.</div>
     </section>
 
     <section class="panel">
@@ -230,10 +257,11 @@
     import {
       fetchAuditSummary,
       clearAuditEvents,
+      recordWithdrawal,
       getCloudAuditUrl,
       setCloudAuditUrl,
       syncLocalEventsToCloud
-    } from './js/audit-store.js?v=15';
+    } from './js/audit-store.js?v=18';
     import { getPushStatus, subscribeToPush, unsubscribeFromPush } from './js/push.js?v=13';
 
     let mode = 'today';
@@ -270,7 +298,18 @@
 
     function calcScreenTime(summary) {
       const hits = summary ? summary.totalHits : 0;
-      return Math.floor(hits / 5) * 10;
+      return Math.floor(hits / 10) * 30;
+    }
+
+    function getTotalWithdrawn() {
+      const list = (auditData && Array.isArray(auditData.withdrawals)) ? auditData.withdrawals : [];
+      return list.reduce((sum, w) => sum + (Number(w.minutes) || 0), 0);
+    }
+
+    function getAvailableBalance() {
+      const aSum = auditData ? auditData.allTime : null;
+      const earned = calcScreenTime(aSum);
+      return Math.max(0, earned - getTotalWithdrawn());
     }
 
     function render() {
@@ -284,7 +323,7 @@
             : '📱 Apenas local (este aparelho)';
       const periodLabel =
         mode === 'today'
-          ? `Auditoria diária (${auditData.todayDate}) — zera à 00h`
+          ? `Registros de hoje (${auditData.todayDate}) • Saldo acumula entre os dias`
           : mode === 'month'
             ? `Histórico mensal (${auditData.monthDate || String(auditData.todayDate).slice(0, 7)})`
             : 'Histórico geral completo';
@@ -294,21 +333,43 @@
       document.getElementById('stat-attempts').textContent = summary.totalAttempts;
       document.getElementById('stat-hits').textContent = summary.totalHits;
       document.getElementById('stat-misses').textContent = summary.totalMisses;
-      const mins = calcScreenTime(summary);
-      document.getElementById('stat-screentime').textContent = fmtScreenTime(mins);
-      const rem = summary.totalHits % 5;
-      const missing = 5 - rem;
+
+      const aSum = auditData.allTime;
+      const availableMins = getAvailableBalance();
+      const totalWithdrawn = getTotalWithdrawn();
+      document.getElementById('stat-screentime').textContent = fmtScreenTime(availableMins);
+      const rem = aSum.totalHits % 10;
+      const missing = 10 - rem;
       document.getElementById('stat-screentime-sub').textContent =
-        mode === 'today'
-          ? `10 min a cada 5 acertos • Faltam ${missing} para +10 min (zera à 00h)`
-          : `10 min a cada 5 acertos • Faltam ${missing} para +10 min`;
+        `30 min a cada 10 acertos • Faltam ${missing} para +30 min`;
 
       const tSum = auditData.today;
       const mSum = auditData.month || auditData.allTime;
-      const aSum = auditData.allTime;
       document.getElementById('hist-today').textContent = `${tSum.totalHits} acertos (${fmtScreenTime(calcScreenTime(tSum))})`;
       document.getElementById('hist-month').textContent = `${mSum.totalHits} acertos (${fmtScreenTime(calcScreenTime(mSum))})`;
       document.getElementById('hist-all').textContent = `${aSum.totalHits} acertos (${fmtScreenTime(calcScreenTime(aSum))})`;
+      document.getElementById('hist-withdrawn').textContent = fmtScreenTime(totalWithdrawn);
+      document.getElementById('withdraw-balance-info').innerHTML =
+        `Saldo disponível para saque: <strong>${fmtScreenTime(availableMins)}</strong> (ganho total: ${fmtScreenTime(calcScreenTime(aSum))} • sacado: ${fmtScreenTime(totalWithdrawn)})`;
+
+      const wBody = document.getElementById('withdrawals-body');
+      const wEmpty = document.getElementById('withdrawals-empty');
+      const withdrawals = Array.isArray(auditData.withdrawals) ? auditData.withdrawals : [];
+      wBody.innerHTML = '';
+      if (!withdrawals.length) {
+        wEmpty.classList.remove('hidden');
+      } else {
+        wEmpty.classList.add('hidden');
+        withdrawals.forEach((w) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${fmtTime(w.timestamp)}</td>
+            <td><span class="pill pill-err">-${w.minutes} min</span></td>
+            <td>${w.note || '—'}</td>
+          `;
+          wBody.appendChild(tr);
+        });
+      }
 
       const qBody = document.getElementById('questions-body');
       const qEmpty = document.getElementById('questions-empty');
@@ -382,9 +443,44 @@
     document.getElementById('btn-refresh').addEventListener('click', loadAudit);
 
     document.getElementById('btn-clear').addEventListener('click', async () => {
-      if (!confirm('Limpar todo o histórico de auditoria?')) return;
+      if (!confirm('Limpar todo o histórico do Banco de Tempo (acertos e saques)?')) return;
       await clearAuditEvents();
       loadAudit();
+    });
+
+    async function handleWithdraw(mins, note) {
+      const amount = Math.floor(Number(mins) || 0);
+      if (amount <= 0) {
+        alert('Informe quantos minutos deseja sacar.');
+        return;
+      }
+      const available = getAvailableBalance();
+      if (amount > available) {
+        alert(`Saldo insuficiente! Disponível no Banco de Tempo: ${fmtScreenTime(available)}.`);
+        return;
+      }
+      try {
+        await recordWithdrawal({ minutes: amount, note });
+        document.getElementById('withdraw-mins').value = '';
+        document.getElementById('withdraw-note').value = '';
+        await loadAudit();
+      } catch (err) {
+        alert('Erro ao registrar saque: ' + (err.message || err));
+      }
+    }
+
+    document.querySelectorAll('.btn-quick-withdraw').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mins = Number(btn.dataset.mins || 0);
+        const note = document.getElementById('withdraw-note').value.trim();
+        handleWithdraw(mins, note);
+      });
+    });
+
+    document.getElementById('btn-withdraw').addEventListener('click', () => {
+      const mins = document.getElementById('withdraw-mins').value;
+      const note = document.getElementById('withdraw-note').value.trim();
+      handleWithdraw(mins, note);
     });
 
     const pushStatusEl = document.getElementById('push-status-text');
