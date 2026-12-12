@@ -1,7 +1,7 @@
-import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=16';
-import { generateRandomChallenge } from './generator.js?v=16';
+import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=17';
+import { generateRandomChallenge } from './generator.js?v=17';
 import { sound } from './audio.js';
-import { recordAuditEvent, loadLocalAuditEvents } from './audit-store.js?v=15';
+import { recordAuditEvent, loadLocalAuditEvents } from './audit-store.js?v=16';
 import { initAccessGate } from './gate.js?v=14';
 
 const STORAGE_KEY = 'mundo_do_teo_v2';
@@ -10,6 +10,7 @@ const BASE_HISTORICAL_DONE = 22;
 const defaultState = {
   completed: {}, // { challengeId: stars (1..3) }
   missed: {}, // { challengeId: missCount }
+  lastShown: {}, // { challengeId: { answerPos: number, wrongIds: string[] } }
   totalStars: 0,
   solvedCount: null,
   freeMode: true,
@@ -305,14 +306,38 @@ function shuffleArray(arr) {
 
 function buildChoicesForChallenge(ch) {
   const correct = ch.choices.find((c) => c.id === ch.answer);
+  if (!state.lastShown) state.lastShown = {};
+  const prev = state.lastShown[ch.id] || null;
+
   let wrongList;
   if (Array.isArray(ch.distractorPool) && ch.distractorPool.length >= 3) {
     const pool = ch.distractorPool.filter((c) => c.id !== ch.answer);
-    wrongList = shuffleArray(pool).slice(0, 3);
+    const fresh = prev ? pool.filter((c) => !prev.wrongIds.includes(c.id)) : pool;
+    const picked = shuffleArray(fresh).slice(0, 3);
+    if (picked.length < 3) {
+      const pickedIds = new Set(picked.map((c) => c.id));
+      const rest = shuffleArray(pool.filter((c) => !pickedIds.has(c.id)));
+      picked.push(...rest.slice(0, 3 - picked.length));
+    }
+    wrongList = picked;
   } else {
-    wrongList = ch.choices.filter((c) => c.id !== ch.answer);
+    wrongList = shuffleArray(ch.choices.filter((c) => c.id !== ch.answer));
   }
-  return shuffleArray([correct, ...wrongList]);
+
+  const shuffledWrongs = shuffleArray(wrongList);
+  const validPositions = [0, 1, 2, 3].filter((p) => !prev || p !== prev.answerPos);
+  const targetPos = validPositions[Math.floor(Math.random() * validPositions.length)];
+
+  const result = [...shuffledWrongs];
+  result.splice(targetPos, 0, correct);
+
+  state.lastShown[ch.id] = {
+    answerPos: targetPos,
+    wrongIds: wrongList.map((c) => c.id)
+  };
+  saveState();
+
+  return result;
 }
 
 function renderChoiceInteraction(ch) {
@@ -591,6 +616,7 @@ function completeCurrentChallenge(chosenOption = '') {
   sound.win();
   const missCount = state.missed[currentChallenge.id] || 0;
   delete state.missed[currentChallenge.id];
+  if (state.lastShown) delete state.lastShown[currentChallenge.id];
   const totalTries = attempts + missCount;
   const earnedStars = totalTries === 0 ? 3 : totalTries === 1 ? 2 : 1;
   const prevStars = state.completed[currentChallenge.id] || 0;
@@ -684,7 +710,7 @@ btnModalNext.addEventListener('click', () => {
 // Register Service Worker for PWA offline support
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=16').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=17').catch(() => {});
   });
 }
 
