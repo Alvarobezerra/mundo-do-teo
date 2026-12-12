@@ -3,6 +3,7 @@ import { generateRandomChallenge } from './generator.js?v=17';
 import { sound } from './audio.js';
 import { recordAuditEvent, loadLocalAuditEvents } from './audit-store.js?v=18';
 import { initAccessGate } from './gate.js?v=14';
+import { registerAutoUpdateSW } from './push.js?v=19';
 
 const STORAGE_KEY = 'mundo_do_teo_v2';
 const BASE_HISTORICAL_DONE = 22;
@@ -707,12 +708,8 @@ btnModalNext.addEventListener('click', () => {
   }
 });
 
-// Register Service Worker for PWA offline support
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=17').catch(() => {});
-  });
-}
+// Register Service Worker with auto-update on open / resume
+registerAutoUpdateSW();
 
 // Init with tablet access gate
 const appShell = document.getElementById('app');

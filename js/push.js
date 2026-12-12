@@ -13,8 +13,41 @@ function urlBase64ToUint8Array(base64String) {
 
 export async function ensureServiceWorker() {
   if (!('serviceWorker' in navigator)) return null;
-  await navigator.serviceWorker.register('./sw.js?v=13');
+  await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
   return navigator.serviceWorker.ready;
+}
+
+export function registerAutoUpdateSW() {
+  if (!('serviceWorker' in navigator)) return;
+
+  let refreshing = false;
+  const hadController = Boolean(navigator.serviceWorker.controller);
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+
+  const registerAndCheck = () => {
+    navigator.serviceWorker
+      .register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => {
+        reg.update().catch(() => {});
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            reg.update().catch(() => {});
+          }
+        });
+      })
+      .catch(() => {});
+  };
+
+  if (document.readyState === 'complete') {
+    registerAndCheck();
+  } else {
+    window.addEventListener('load', registerAndCheck);
+  }
 }
 
 export async function getPushStatus() {

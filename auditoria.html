@@ -262,7 +262,14 @@
       setCloudAuditUrl,
       syncLocalEventsToCloud
     } from './js/audit-store.js?v=18';
-    import { getPushStatus, subscribeToPush, unsubscribeFromPush } from './js/push.js?v=13';
+    import {
+      getPushStatus,
+      subscribeToPush,
+      unsubscribeFromPush,
+      registerAutoUpdateSW
+    } from './js/push.js?v=19';
+
+    registerAutoUpdateSW();
 
     let mode = 'today';
     let auditData = null;
