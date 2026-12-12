@@ -3,7 +3,7 @@ const AUDIT_CLEARED_KEY = 'mundo_do_teo_audit_cleared_v1';
 const WITHDRAWALS_STORAGE_KEY = 'mundo_do_teo_withdrawals_v1';
 const CLOUD_URL_STORAGE_KEY = 'mundo_do_teo_cloud_url_v1';
 // Cole aqui a URL do Web App do Google Apps Script para fixar em todos os aparelhos:
-const DEFAULT_CLOUD_AUDIT_URL = '';
+const DEFAULT_CLOUD_AUDIT_URL = 'https://script.google.com/macros/s/AKfycbw-fyeWpEezmf7HdQg9JlrKfxTZkkaJcrdyIjJA0CueVygn7_G-T7nxIUtIja3g-zmOQA/exec';
 
 function loadLocalWithdrawals() {
   try {
