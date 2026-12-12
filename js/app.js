@@ -1,7 +1,7 @@
 import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=17';
 import { generateRandomChallenge } from './generator.js?v=17';
 import { sound } from './audio.js';
-import { recordAuditEvent, loadLocalAuditEvents } from './audit-store.js?v=20';
+import { recordAuditEvent, loadLocalAuditEvents, fetchAuditSummary } from './audit-store.js?v=22';
 import { initAccessGate } from './gate.js?v=14';
 import { registerAutoUpdateSW } from './push.js?v=19';
 
@@ -721,4 +721,23 @@ initAccessGate(() => {
   if (appShell) appShell.classList.remove('hidden');
   updateHud();
   renderMap();
+
+  fetchAuditSummary()
+    .then((summary) => {
+      const questions = (summary && summary.allTime && summary.allTime.questions) || [];
+      let changed = false;
+      questions.forEach((q) => {
+        if (q.hits > 0 && q.challengeId && !state.completed[q.challengeId]) {
+          state.completed[q.challengeId] = 3;
+          if (state.missed[q.challengeId]) delete state.missed[q.challengeId];
+          changed = true;
+        }
+      });
+      if (changed) {
+        saveState();
+        updateHud();
+        renderMap();
+      }
+    })
+    .catch(() => {});
 });
