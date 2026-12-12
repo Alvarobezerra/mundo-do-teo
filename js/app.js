@@ -1,7 +1,7 @@
 import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=17';
 import { generateRandomChallenge } from './generator.js?v=17';
 import { sound } from './audio.js';
-import { recordAuditEvent, loadLocalAuditEvents } from './audit-store.js?v=18';
+import { recordAuditEvent, loadLocalAuditEvents } from './audit-store.js?v=20';
 import { initAccessGate } from './gate.js?v=14';
 import { registerAutoUpdateSW } from './push.js?v=19';
 

@@ -1,4 +1,5 @@
 const AUDIT_STORAGE_KEY = 'mundo_do_teo_audit_v1';
+const AUDIT_CLEARED_KEY = 'mundo_do_teo_audit_cleared_v1';
 const WITHDRAWALS_STORAGE_KEY = 'mundo_do_teo_withdrawals_v1';
 const CLOUD_URL_STORAGE_KEY = 'mundo_do_teo_cloud_url_v1';
 // Cole aqui a URL do Web App do Google Apps Script para fixar em todos os aparelhos:
@@ -232,12 +233,39 @@ export async function recordWithdrawal({ minutes, note = '' }) {
   return withdrawal;
 }
 
+async function loadBaselineAuditEvents() {
+  try {
+    if (localStorage.getItem(AUDIT_CLEARED_KEY) === '1') return [];
+  } catch {
+    // Ignore
+  }
+  try {
+    const res = await fetch('./audit_log.json', { cache: 'no-cache' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+async function getMergedLocalEvents() {
+  const local = loadLocalAuditEvents();
+  const baseline = await loadBaselineAuditEvents();
+  if (!baseline.length) return local;
+
+  const seen = new Set(local.map((ev) => `${ev.timestamp || ''}|${ev.challengeId || ''}`));
+  const merged = [...baseline.filter((ev) => ev && !seen.has(`${ev.timestamp || ''}|${ev.challengeId || ''}`)), ...local];
+  merged.sort((a, b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+  return merged;
+}
+
 export async function syncLocalEventsToCloud() {
   const cloudUrl = getCloudAuditUrl();
   if (!cloudUrl) {
     throw new Error('URL da nuvem não configurada.');
   }
-  const events = loadLocalAuditEvents();
+  const events = await getMergedLocalEvents();
   const withdrawals = loadLocalWithdrawals();
   const res = await postToCloud(cloudUrl, { action: 'syncBatch', events, withdrawals });
   const data = await res.json();
@@ -291,7 +319,7 @@ export async function fetchAuditSummary() {
     }
   }
 
-  const events = loadLocalAuditEvents();
+  const events = await getMergedLocalEvents();
   const withdrawals = [...loadLocalWithdrawals()].reverse();
   return {
     todayDate: today,
@@ -308,6 +336,7 @@ export async function clearAuditEvents() {
   try {
     localStorage.removeItem(AUDIT_STORAGE_KEY);
     localStorage.removeItem(WITHDRAWALS_STORAGE_KEY);
+    localStorage.setItem(AUDIT_CLEARED_KEY, '1');
   } catch {
     // Ignore
   }
