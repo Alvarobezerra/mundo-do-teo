@@ -2264,5 +2264,272 @@ export const CHALLENGES = [
     answer: '9',
     hint: 'Some os três jogos: 3 + 2 = 5, e 5 + 4 = ?',
     curiosity: 'Somar os pontos ou gols de vários jogos é assim que os campeonatos montam a tabela!'
+  },
+
+  // --- REFORÇO AUTOMÁTICO (12h): +3 em copa, espaco e corinthians21 (c65 a c73) ---
+  {
+    id: 'c65',
+    worldId: 'copa',
+    title: 'Lanches do Cleiton',
+    icon: '🥪',
+    tag: 'Combinações (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+        <text x="90" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#9a3412">2 Pães</text>
+        <text x="90" y="84" text-anchor="middle" font-size="34">🥖  🍞</text>
+        <text x="260" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#9a3412">4 Recheios</text>
+        <text x="260" y="84" text-anchor="middle" font-size="28">🍅 🥚 🧀 🌾</text>
+      </svg>
+    `,
+    prompt: 'O Cleiton tem 2 tipos de pão e 4 recheios (ketchup, ovo, queijo e farinha). Quantos lanches diferentes ele pode montar com 1 pão e 1 recheio?',
+    choices: [
+      { id: '6', label: '6 lanches', emoji: '🥪' },
+      { id: '8', label: '8 lanches', emoji: '🍅' },
+      { id: '9', label: '9 lanches', emoji: '🥪' },
+      { id: '10', label: '10 lanches', emoji: '🥪' }
+    ],
+    distractorPool: [
+      { id: '4', label: '4 lanches', emoji: '🥪' },
+      { id: '6', label: '6 lanches', emoji: '🥪' },
+      { id: '7', label: '7 lanches', emoji: '🥪' },
+      { id: '9', label: '9 lanches', emoji: '🥪' },
+      { id: '10', label: '10 lanches', emoji: '🥪' }
+    ],
+    answer: '8',
+    hint: 'Com o primeiro pão dá para fazer 4 lanches. Com o segundo pão também dá para fazer 4! Quanto é 4 + 4?',
+    curiosity: 'Multiplicar opções (2 × 4 = 8) é o jeito mais rápido de contar combinações!'
+  },
+  {
+    id: 'c66',
+    worldId: 'copa',
+    title: 'Dúzia de Ovos',
+    icon: '🥚',
+    tag: 'Frações (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-size="16" font-weight="900" fill="#854d0e">1 dúzia = 12 ovos 🥚</text>
+        <text x="180" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">Usou meia dúzia para o bolo de farinha!</text>
+      </svg>
+    `,
+    prompt: 'Uma caixa tem 1 dúzia (12 ovos). O Clebisvaldo usou meia dúzia para fazer um bolo de farinha. Quantos ovos sobraram na caixa?',
+    choices: [
+      { id: '4', label: '4 ovos', emoji: '🥚' },
+      { id: '5', label: '5 ovos', emoji: '🥚' },
+      { id: '6', label: '6 ovos', emoji: '🥚' },
+      { id: '8', label: '8 ovos', emoji: '🥚' }
+    ],
+    distractorPool: [
+      { id: '3', label: '3 ovos', emoji: '🥚' },
+      { id: '4', label: '4 ovos', emoji: '🥚' },
+      { id: '5', label: '5 ovos', emoji: '🥚' },
+      { id: '7', label: '7 ovos', emoji: '🥚' },
+      { id: '8', label: '8 ovos', emoji: '🥚' }
+    ],
+    answer: '6',
+    hint: 'Meia dúzia é a metade de 12! Quanto é 12 dividido por 2?',
+    curiosity: 'Até hoje compramos ovos em dúzias (12) e meias dúzias (6) — um costume bem antigo!'
+  },
+  {
+    id: 'c67',
+    worldId: 'copa',
+    title: 'Pontos do Torneio',
+    icon: '⚽',
+    tag: 'Soma (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+        <text x="180" y="42" text-anchor="middle" font-size="15" font-weight="900" fill="#065f46">Vitória = 3 pts  •  Empate = 1 pt</text>
+        <text x="180" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#1e293b">🏆 2 Vitórias  +  🤝 2 Empates = ?</text>
+      </svg>
+    `,
+    prompt: 'No campeonato do bairro, cada vitória vale 3 pontos e cada empate vale 1 ponto. O time do Cleiton teve 2 vitórias e 2 empates. Quantos pontos ele fez?',
+    choices: [
+      { id: '6', label: '6 pontos', emoji: '⚽' },
+      { id: '7', label: '7 pontos', emoji: '⚽' },
+      { id: '8', label: '8 pontos', emoji: '🦅' },
+      { id: '10', label: '10 pontos', emoji: '⚽' }
+    ],
+    distractorPool: [
+      { id: '4', label: '4 pontos', emoji: '⚽' },
+      { id: '5', label: '5 pontos', emoji: '⚽' },
+      { id: '6', label: '6 pontos', emoji: '⚽' },
+      { id: '7', label: '7 pontos', emoji: '⚽' },
+      { id: '9', label: '9 pontos', emoji: '⚽' },
+      { id: '10', label: '10 pontos', emoji: '⚽' }
+    ],
+    answer: '8',
+    hint: '2 vitórias valem 3 + 3 = 6 pontos. 2 empates valem 1 + 1 = 2 pontos. Agora some 6 + 2!',
+    curiosity: 'É exatamente assim que funciona a tabela do Brasileirão!'
+  },
+  {
+    id: 'c68',
+    worldId: 'espaco',
+    title: 'O Lado Oculto da Lua',
+    icon: '🌕',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="10" y="10" width="340" height="110" rx="16" fill="#0f172a"/>
+        <circle cx="70" cy="65" r="24" fill="#facc15"/>
+        <circle cx="200" cy="65" r="26" fill="#e2e8f0"/>
+        <path d="M 200 39 A 26 26 0 0 1 200 91 Z" fill="#475569"/>
+        <circle cx="290" cy="65" r="18" fill="#38bdf8"/>
+        <text x="290" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Terra</text>
+      </svg>
+    `,
+    prompt: 'Da Terra nós sempre vemos o mesmo lado da Lua. O outro lado (que fica escondido) nunca recebe luz do Sol?',
+    choices: [
+      { id: 'falso', label: 'Falso! Ele também recebe luz do Sol', emoji: '☀️' },
+      { id: 'escuro', label: 'Verdadeiro, lá é sempre breu total', emoji: '🌑' },
+      { id: 'lampada', label: 'Só é iluminado por lanternas', emoji: '🔦' },
+      { id: 'gelo', label: 'Não existe o outro lado da Lua', emoji: '❓' }
+    ],
+    answer: 'falso',
+    hint: 'Quando é Lua Nova aqui na Terra, o Sol está iluminando todinho o outro lado da Lua!',
+    curiosity: 'Questão da OBA 2025: o "lado oculto" não é escuro — ele recebe tanto Sol quanto o lado que vemos!'
+  },
+  {
+    id: 'c69',
+    worldId: 'espaco',
+    title: 'Base Firme do Foguete',
+    icon: '🚀',
+    tag: 'Astronáutica (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 340 130" width="340" height="130">
+        <rect x="10" y="10" width="320" height="110" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <line x1="30" y1="102" x2="310" y2="102" stroke="#16a34a" stroke-width="6"/>
+        <rect x="130" y="84" width="80" height="18" rx="4" fill="#475569"/>
+        <text x="170" y="76" text-anchor="middle" font-size="32">🚀</text>
+      </svg>
+    `,
+    prompt: 'Na base de foguetes da OBAFOG, como a base de lançamento deve ficar antes de encher de ar com a bomba?',
+    choices: [
+      { id: 'presa', label: 'Bem presa e firme no chão', emoji: '⚓' },
+      { id: 'solta', label: 'Solta balançando no vento', emoji: '🍃' },
+      { id: 'agua', label: 'Boiando numa piscina', emoji: '🏊' },
+      { id: 'cabeca', label: 'De cabeça para baixo', emoji: '🙃' }
+    ],
+    answer: 'presa',
+    hint: 'Se a base ficar solta, ela entorta na hora de bombear ar e o foguete vai para o lado errado!',
+    curiosity: 'Até os foguetes reais da NASA têm torres gigantes segurando firme antes da contagem regressiva!'
+  },
+  {
+    id: 'c70',
+    worldId: 'espaco',
+    title: 'Luz nos Planetas',
+    icon: '☀️',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#0f172a"/>
+        <circle cx="52" cy="60" r="24" fill="#facc15"/>
+        <line x1="82" y1="45" x2="320" y2="35" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="82" y1="60" x2="320" y2="60" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="82" y1="75" x2="320" y2="85" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="150" cy="60" r="10" fill="#38bdf8"/>
+        <circle cx="225" cy="60" r="16" fill="#fdba74"/>
+        <circle cx="305" cy="60" r="12" fill="#3b82f6"/>
+      </svg>
+    `,
+    prompt: 'A luz do Sol viaja pelo espaço! Ela chega apenas na Terra ou em todos os planetas do Sistema Solar?',
+    choices: [
+      { id: 'todos', label: 'Chega em todos os planetas do Sistema Solar', emoji: '☀️' },
+      { id: 'terra', label: 'Só chega na Terra', emoji: '🌍' },
+      { id: 'perto', label: 'Só chega nos 2 primeiros planetas', emoji: '⚪' },
+      { id: 'nenhum', label: 'Não chega em nenhum planeta', emoji: '🌑' }
+    ],
+    answer: 'todos',
+    hint: 'Nos planetas mais distantes a luz chega mais fraquinha, mas ainda chega em todos eles!',
+    curiosity: 'É por causa da luz do Sol batendo neles que conseguimos ver Júpiter, Saturno e Vênus brilhando no céu à noite!'
+  },
+  {
+    id: 'c71',
+    worldId: 'corinthians21',
+    title: 'Taça da Recopa',
+    icon: '🏆',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="44" text-anchor="middle" font-size="14" font-weight="900" fill="#facc15">2013 • CAMPEÃO SUL-AMERICANO</text>
+        <text x="180" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">🦅 Corinthians Campeão!</text>
+      </svg>
+    `,
+    prompt: 'Depois de vencer a Libertadores de 2012, em 2013 o Corinthians venceu o São Paulo na final para levantar qual taça?',
+    choices: [
+      { id: 'recopa', label: 'Recopa Sul-Americana', emoji: '🏆' },
+      { id: 'champions', label: 'Liga dos Campeões da Europa', emoji: '🇪🇺' },
+      { id: 'volei', label: 'Superliga de Vôlei', emoji: '🏐' },
+      { id: 'tenis', label: 'Torneio de Tênis', emoji: '🎾' }
+    ],
+    answer: 'recopa',
+    hint: 'Ela junta o campeão da Libertadores contra o campeão da Copa Sul-Americana!',
+    curiosity: 'Os gols do título da Recopa de 2013 tiveram participações de Guerrero, Danilo e Renato Augusto!'
+  },
+  {
+    id: 'c72',
+    worldId: 'corinthians21',
+    title: 'O Mestre do Banco',
+    icon: '📋',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 340 120" width="340" height="120">
+        <rect x="10" y="10" width="320" height="100" rx="16" fill="#f8fafc" stroke="#18181b" stroke-width="3"/>
+        <text x="170" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#18181b">📋 2011 • 2012 • 2015</text>
+        <text x="170" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">Técnico multicampeão pelo Timão!</text>
+      </svg>
+    `,
+    prompt: 'Quem foi o famoso técnico que comandou o Corinthians nos títulos da Libertadores (2012), Mundial (2012) e nos Brasileirões de 2011 e 2015?',
+    choices: [
+      { id: 'tite', label: 'Tite', emoji: '🦅' },
+      { id: 'cassio', label: 'Cássio', emoji: '🧤' },
+      { id: 'cleiton', label: 'Cleiton', emoji: '🍅' },
+      { id: 'guerrero', label: 'Guerrero', emoji: '⚽' }
+    ],
+    answer: 'tite',
+    hint: 'Depois de fazer história no Corinthians, ele também virou técnico da Seleção Brasileira!',
+    curiosity: 'Com Tite no comando, o Corinthians ficou famoso por ter uma das defesas mais fortes do mundo!'
+  },
+  {
+    id: 'c73',
+    worldId: 'corinthians21',
+    title: 'Coleção de Taças',
+    icon: '🖤',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="46" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">4 Brasileirões + 1 Libertadores + 1 Mundial</text>
+        <text x="180" y="82" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff">🏆🏆🏆🏆 + 🏆 + 🏆 = ?</text>
+      </svg>
+    `,
+    prompt: 'Somando os 4 Brasileirões deste século (2005, 2011, 2015, 2017) com a 1 Libertadores (2012) e o 1 Mundial (2012), quantas grandes taças são ao todo?',
+    choices: [
+      { id: '5', label: '5 taças', emoji: '🏆' },
+      { id: '6', label: '6 taças', emoji: '🦅' },
+      { id: '7', label: '7 taças', emoji: '🏆' },
+      { id: '8', label: '8 taças', emoji: '🏆' }
+    ],
+    distractorPool: [
+      { id: '4', label: '4 taças', emoji: '🏆' },
+      { id: '5', label: '5 taças', emoji: '🏆' },
+      { id: '7', label: '7 taças', emoji: '🏆' },
+      { id: '8', label: '8 taças', emoji: '🏆' },
+      { id: '9', label: '9 taças', emoji: '🏆' }
+    ],
+    answer: '6',
+    hint: 'Faça a soma: 4 + 1 + 1 = ?',
+    curiosity: 'Essas 6 taças são algumas das mais importantes da história recente do Corinthians!'
   }
 ];
