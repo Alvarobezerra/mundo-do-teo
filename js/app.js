@@ -170,7 +170,9 @@ function renderMap() {
 
   WORLDS.forEach((world) => {
     const worldChallenges = CHALLENGES.filter((c) => c.worldId === world.id);
-    const doneCount = worldChallenges.filter((c) => state.completed[c.id]).length;
+    const pendingChallenges = worldChallenges.filter((c) => !state.completed[c.id]);
+    const doneCount = worldChallenges.length - pendingChallenges.length;
+    const allDone = pendingChallenges.length === 0;
 
     const card = document.createElement('section');
     card.className = 'world-card';
@@ -180,43 +182,41 @@ function renderMap() {
           <span>${world.icon}</span>
           <span>${world.name}</span>
         </div>
-        <span class="world-progress">${doneCount}/${worldChallenges.length} completos</span>
+        <span class="world-progress">${allDone ? `🏆 Concluído (${doneCount}/${worldChallenges.length})` : `${doneCount}/${worldChallenges.length} completos`}</span>
       </div>
-      <div class="nodes-grid"></div>
+      ${allDone ? '<p style="margin:8px 0 0;color:var(--muted,#64748b);font-size:0.9rem;">✅ Todas as fases deste mundo já foram concluídas!</p>' : '<div class="nodes-grid"></div>'}
     `;
 
     const grid = card.querySelector('.nodes-grid');
-    worldChallenges.forEach((ch) => {
-      const globalIdx = CHALLENGES.findIndex((item) => item.id === ch.id);
-      const unlocked = isChallengeUnlocked(globalIdx);
-      const stars = state.completed[ch.id] || 0;
-      const isMissed = !stars && Boolean(state.missed[ch.id]);
+    if (grid) {
+      pendingChallenges.forEach((ch) => {
+        const globalIdx = CHALLENGES.findIndex((item) => item.id === ch.id);
+        const unlocked = isChallengeUnlocked(globalIdx);
+        const isMissed = Boolean(state.missed[ch.id]);
 
-      const btn = document.createElement('button');
-      btn.className = 'node-btn';
-      if (stars > 0) btn.classList.add('completed');
-      else if (isMissed) btn.classList.add('missed');
-      else if (unlocked) btn.classList.add('unlocked');
-      btn.disabled = !unlocked;
+        const btn = document.createElement('button');
+        btn.className = 'node-btn';
+        if (isMissed) btn.classList.add('missed');
+        else if (unlocked) btn.classList.add('unlocked');
+        btn.disabled = !unlocked;
 
-      const starsText = stars > 0
-        ? '⭐'.repeat(stars)
-        : isMissed
-        ? '🔄 Retomar'
-        : unlocked
-        ? 'Jogar!'
-        : '🔒';
-      btn.innerHTML = `
-        <span class="node-icon">${ch.icon}</span>
-        <span class="node-name">${globalIdx + 1}. ${ch.title}</span>
-        <span class="node-stars">${starsText}</span>
-      `;
-      btn.addEventListener('click', () => {
-        sound.pop();
-        openChallenge(ch.id);
+        const starsText = isMissed
+          ? '🔄 Retomar'
+          : unlocked
+          ? 'Jogar!'
+          : '🔒';
+        btn.innerHTML = `
+          <span class="node-icon">${ch.icon}</span>
+          <span class="node-name">${globalIdx + 1}. ${ch.title}</span>
+          <span class="node-stars">${starsText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          sound.pop();
+          openChallenge(ch.id);
+        });
+        grid.appendChild(btn);
       });
-      grid.appendChild(btn);
-    });
+    }
 
     worldsContainer.appendChild(card);
   });
@@ -238,6 +238,10 @@ function renderAlbum() {
 }
 
 function openChallenge(challengeId) {
+  if (state.completed[challengeId]) {
+    showView('map');
+    return;
+  }
   clearPendingSkip();
   const idx = CHALLENGES.findIndex((c) => c.id === challengeId);
   if (idx === -1) return;
