@@ -1,5 +1,5 @@
-import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=17';
-import { generateRandomChallenge } from './generator.js?v=17';
+import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=24';
+import { generateRandomChallenge } from './generator.js?v=24';
 import { sound } from './audio.js';
 import { recordAuditEvent, loadLocalAuditEvents, fetchAuditSummary } from './audit-store.js?v=23';
 import { initAccessGate } from './gate.js?v=14';

@@ -61,6 +61,24 @@ export const WORLDS = [
     name: 'Timão no Século XXI',
     icon: '🖤',
     color: '#18181b'
+  },
+  {
+    id: 'espelhos',
+    name: 'Arena dos Espelhos',
+    icon: '🪞',
+    color: '#8b5cf6'
+  },
+  {
+    id: 'circuito_bit',
+    name: 'Circuito do Robô Bit',
+    icon: '🤖',
+    color: '#4f46e5'
+  },
+  {
+    id: 'super_olimpiada',
+    name: 'Super Olimpíada do Teo',
+    icon: '🏆',
+    color: '#f59e0b'
   }
 ];
 
@@ -2531,5 +2549,2163 @@ export const CHALLENGES = [
     answer: '6',
     hint: 'Faça a soma: 4 + 1 + 1 = ?',
     curiosity: 'Essas 6 taças são algumas das mais importantes da história recente do Corinthians!'
+  },
+  {
+    id: 'c74',
+    worldId: 'espelhos',
+    title: 'Escudo do Timão',
+    icon: '🦅',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🦅 Escudo do Timão (1/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Desenhe a outra metade do escudo alvinegro!',
+    leftPattern: [[1, 1], [1, 0], [1, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'O escudo do Corinthians tem detalhes perfeitos dos dois lados!'
+  },
+  {
+    id: 'c75',
+    worldId: 'espelhos',
+    title: 'Foguete Espacial',
+    icon: '🚀',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🚀 Foguete Espacial (2/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe as asas do foguete antes do lançamento!',
+    leftPattern: [[0, 1], [1, 1], [1, 1], [1, 0]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Foguetes precisam de asas simétricas para voar reto no espaço!'
+  },
+  {
+    id: 'c76',
+    worldId: 'espelhos',
+    title: 'Coração Pixelado',
+    icon: '❤️',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          ❤️ Coração Pixelado (3/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete o coração pixelado no espelho!',
+    leftPattern: [[1, 0], [1, 1], [0, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Muitos desenhos em pixel art são feitos espelhando metade da imagem!'
+  },
+  {
+    id: 'c77',
+    worldId: 'espelhos',
+    title: 'Coroa de Campeão',
+    icon: '👑',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          👑 Coroa de Campeão (4/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe a coroa de campeão do Teo!',
+    leftPattern: [[1, 0], [1, 1], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Coroas reais costumam ser simétricas para distribuir o peso igualmente!'
+  },
+  {
+    id: 'c78',
+    worldId: 'espelhos',
+    title: 'Borboleta Azul',
+    icon: '🦋',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🦋 Borboleta Azul (5/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Pinte a asa direita igualzinha à asa esquerda!',
+    leftPattern: [[1, 1], [0, 1], [1, 1], [1, 0]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Na natureza, as borboletas têm asas com desenhos espelhados!'
+  },
+  {
+    id: 'c79',
+    worldId: 'espelhos',
+    title: 'Troféu Dourado',
+    icon: '🏆',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🏆 Troféu Dourado (6/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete as alças do troféu no espelho!',
+    leftPattern: [[1, 1], [0, 1], [0, 1], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'A taça da Libertadores também tem duas alças iguaizinhas!'
+  },
+  {
+    id: 'c80',
+    worldId: 'espelhos',
+    title: 'Árvore de Natal',
+    icon: '🎄',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🎄 Árvore de Natal (7/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe os galhos da árvore festiva!',
+    leftPattern: [[0, 1], [1, 1], [0, 1], [1, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Pinheiros crescem em formato de cone bem equilibrado!'
+  },
+  {
+    id: 'c81',
+    worldId: 'espelhos',
+    title: 'Robô Bit Pixel',
+    icon: '🤖',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Robô Bit Pixel (8/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete o rostinho do Robô Bit no espelho!',
+    leftPattern: [[1, 1], [1, 0], [1, 1], [0, 1], [1, 0]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Os sensores do Robô Bit ficam alinhados dos dois lados!'
+  },
+  {
+    id: 'c82',
+    worldId: 'espelhos',
+    title: 'Castelo Medieval',
+    icon: '🏰',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🏰 Castelo Medieval (9/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe as torres do castelo mágico!',
+    leftPattern: [[1, 0], [1, 1], [1, 1], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Castelos antigos usavam torres simétricas para vigiar todos os lados!'
+  },
+  {
+    id: 'c83',
+    worldId: 'espelhos',
+    title: 'Diamante Brilhante',
+    icon: '💎',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          💎 Diamante Brilhante (10/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Reflita as pontas do diamante no espelho!',
+    leftPattern: [[0, 1], [1, 1], [1, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Cristais e diamantes formam padrões geométricos simétricos!'
+  },
+  {
+    id: 'c84',
+    worldId: 'espelhos',
+    title: 'Peixinho do Lago',
+    icon: '🐟',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🐟 Peixinho do Lago (11/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete o formato do peixinho no espelho!',
+    leftPattern: [[0, 1], [1, 1], [1, 0], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'A simetria ajuda os peixes a nadar em linha reta com facilidade!'
+  },
+  {
+    id: 'c85',
+    worldId: 'espelhos',
+    title: 'Estrela Cadente',
+    icon: '🌟',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🌟 Estrela Cadente (12/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe os raios da estrela brilhante!',
+    leftPattern: [[0, 1], [1, 1], [0, 1], [1, 0]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Estrelas desenhadas com 5 ou 4 pontas têm vários eixos de simetria!'
+  },
+  {
+    id: 'c86',
+    worldId: 'espelhos',
+    title: 'Camisa 10 do Teo',
+    icon: '👕',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          👕 Camisa 10 do Teo (13/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete as mangas da camisa do time!',
+    leftPattern: [[1, 1], [1, 1], [0, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'As duas mangas de uma camisa de futebol são espelhadas!'
+  },
+  {
+    id: 'c87',
+    worldId: 'espelhos',
+    title: 'Nave Alienígena',
+    icon: '🛸',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🛸 Nave Alienígena (14/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'O Clebisvaldo desenhou metade do disco voador. Complete!',
+    leftPattern: [[0, 1], [1, 1], [1, 1], [1, 0], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Discos voadores nos desenhos são sempre redondos e simétricos!'
+  },
+  {
+    id: 'c88',
+    worldId: 'espelhos',
+    title: 'Casa na Montanha',
+    icon: '🏠',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🏠 Casa na Montanha (15/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe o telhado e a parede da casinha!',
+    leftPattern: [[0, 1], [1, 1], [1, 0], [1, 0]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Telhados com duas águas iguais escorrem a chuva para os dois lados!'
+  },
+  {
+    id: 'c89',
+    worldId: 'espelhos',
+    title: 'Óculos do Cientista',
+    icon: '🥽',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🥽 Óculos do Cientista (16/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete a outra lente dos óculos do laboratório!',
+    leftPattern: [[1, 1], [1, 0], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Nossos olhos e óculos formam um par simétrico!'
+  },
+  {
+    id: 'c90',
+    worldId: 'espelhos',
+    title: 'Pinguim Gelado',
+    icon: '🐧',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🐧 Pinguim Gelado (17/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe as asinhas do pinguim!',
+    leftPattern: [[0, 1], [1, 1], [1, 1], [0, 1], [1, 0]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Pinguins usam as duas nadadeiras iguais para deslizar na água!'
+  },
+  {
+    id: 'c91',
+    worldId: 'espelhos',
+    title: 'Bandeira do Gol',
+    icon: '⛳',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          ⛳ Bandeira do Gol (18/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Reflita o desenho da bandeira de escanteio!',
+    leftPattern: [[1, 1], [1, 0], [0, 1], [0, 1], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'O campo de futebol inteiro é simétrico de um lado ao outro!'
+  },
+  {
+    id: 'c92',
+    worldId: 'espelhos',
+    title: 'Vaso de Flores',
+    icon: '🏺',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🏺 Vaso de Flores (19/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete o vaso simétrico de cerâmica!',
+    leftPattern: [[1, 1], [0, 1], [1, 1], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Oleiros giram o barro no torno para que o vaso fique perfeitamente simétrico!'
+  },
+  {
+    id: 'c93',
+    worldId: 'espelhos',
+    title: 'Mochila Escolar',
+    icon: '🎒',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🎒 Mochila Escolar (20/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe os bolsos da mochila do Teo!',
+    leftPattern: [[0, 1], [1, 1], [1, 1], [1, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Dividir o peso nos dois lados da mochila faz bem para a coluna!'
+  },
+  {
+    id: 'c94',
+    worldId: 'espelhos',
+    title: 'Chave Secreta',
+    icon: '🗝️',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🗝️ Chave Secreta (21/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete o formato mágico da chave dupla!',
+    leftPattern: [[1, 0], [0, 1], [1, 1], [0, 1], [1, 0]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Algumas chaves especiais têm dentes iguais dos dois lados!'
+  },
+  {
+    id: 'c95',
+    worldId: 'espelhos',
+    title: 'Sino da Vitória',
+    icon: '🔔',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🔔 Sino da Vitória (22/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe a boca do sino dourado!',
+    leftPattern: [[0, 1], [0, 1], [1, 1], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'O formato simétrico do sino faz o som vibrar bem bonito!'
+  },
+  {
+    id: 'c96',
+    worldId: 'espelhos',
+    title: 'Escada Dupla',
+    icon: '🪜',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🪜 Escada Dupla (23/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Reflita os degraus da escada no espelho!',
+    leftPattern: [[1, 0], [1, 1], [0, 1], [1, 1], [1, 0]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Os degraus precisam ter a mesma altura dos dois lados!'
+  },
+  {
+    id: 'c97',
+    worldId: 'espelhos',
+    title: 'Máscara de Carnaval',
+    icon: '🎭',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🎭 Máscara de Carnaval (24/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete o outro lado da máscara!',
+    leftPattern: [[1, 1], [1, 0], [1, 1], [0, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Máscaras costumam copiar exatamente o lado esquerdo no direito!'
+  },
+  {
+    id: 'c98',
+    worldId: 'espelhos',
+    title: 'Lua Cheia Pixel',
+    icon: '🌕',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🌕 Lua Cheia Pixel (25/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe o contorno redondo da Lua!',
+    leftPattern: [[0, 1], [1, 1], [1, 1], [1, 1], [0, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'A Lua parece um círculo perfeito quando está cheia!'
+  },
+  {
+    id: 'c99',
+    worldId: 'espelhos',
+    title: 'Relógio Antigo',
+    icon: '🕰️',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🕰️ Relógio Antigo (26/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete a moldura do relógio da torre!',
+    leftPattern: [[1, 1], [1, 0], [1, 0], [1, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'O mostrador do relógio é simétrico para marcar as horas certinho!'
+  },
+  {
+    id: 'c100',
+    worldId: 'espelhos',
+    title: 'Farois do Carro',
+    icon: '🚗',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🚗 Farois do Carro (27/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe os dois faróis do carro de corrida!',
+    leftPattern: [[0, 1], [1, 1], [1, 0], [1, 1], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Carros têm faróis simétricos para iluminar a pista toda!'
+  },
+  {
+    id: 'c101',
+    worldId: 'espelhos',
+    title: 'Bolo de Aniversário',
+    icon: '🎂',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🎂 Bolo de Aniversário (28/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete as camadas do bolo do Cleiton!',
+    leftPattern: [[0, 1], [0, 1], [1, 1], [1, 1], [1, 1], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'As velinhas e camadas ficam lindas quando estão equilibradas!'
+  },
+  {
+    id: 'c102',
+    worldId: 'espelhos',
+    title: 'Portal Galáctico',
+    icon: '🌀',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🌀 Portal Galáctico (29/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe o portal secreto das estrelas!',
+    leftPattern: [[1, 1], [0, 1], [1, 0], [0, 1], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Na matemática, figuras simétricas economizam espaço na memória!'
+  },
+  {
+    id: 'c103',
+    worldId: 'espelhos',
+    title: 'Símbolo Secreto',
+    icon: '🔮',
+    tag: 'Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🔮 Símbolo Secreto (30/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Desvende e espelhe o último símbolo da Arena!',
+    leftPattern: [[1, 0], [0, 1], [1, 0], [0, 1], [1, 0], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Parabéns! Você dominou a simetria como um verdadeiro mestre!'
+  },
+  {
+    id: 'c104',
+    worldId: 'circuito_bit',
+    title: 'Aquecimento do Bit',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Aquecimento do Bit (1/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [0, 0],
+    goal: [3, 1],
+    walls: [[3, 3], [2, 1], [3, 2], [0, 1], [1, 1], [1, 2], [0, 2]],
+    hint: 'Dá para chegar na estrela em 4 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c105',
+    worldId: 'circuito_bit',
+    title: 'Desvio de Cones',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Desvio de Cones (2/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [3, 3],
+    goal: [0, 0],
+    walls: [[2, 0], [1, 0], [2, 2]],
+    hint: 'Dá para chegar na estrela em 6 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c106',
+    worldId: 'circuito_bit',
+    title: 'Passeio na Quadra',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Passeio na Quadra (3/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [3, 0],
+    goal: [2, 3],
+    walls: [[3, 2], [1, 0], [3, 1], [2, 2], [3, 3], [0, 1]],
+    hint: 'Dá para chegar na estrela em 6 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c107',
+    worldId: 'circuito_bit',
+    title: 'Rota do Ketchup',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Rota do Ketchup (4/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [0, 3],
+    goal: [2, 1],
+    walls: [[2, 3], [3, 2], [2, 0], [3, 0], [0, 2]],
+    hint: 'Dá para chegar na estrela em 4 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c108',
+    worldId: 'circuito_bit',
+    title: 'Atalho no Jardim',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Atalho no Jardim (5/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [0, 3],
+    goal: [3, 2],
+    walls: [[3, 0], [0, 0], [3, 3]],
+    hint: 'Dá para chegar na estrela em 4 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c109',
+    worldId: 'circuito_bit',
+    title: 'Ponte de Pedras',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Ponte de Pedras (6/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [0, 3],
+    goal: [3, 0],
+    walls: [[1, 0], [0, 2], [2, 1], [2, 3]],
+    hint: 'Dá para chegar na estrela em 6 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c110',
+    worldId: 'circuito_bit',
+    title: 'Zig-Zag Rápido',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Zig-Zag Rápido (7/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [0, 3],
+    goal: [3, 2],
+    walls: [[0, 0], [3, 1], [3, 3]],
+    hint: 'Dá para chegar na estrela em 4 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c111',
+    worldId: 'circuito_bit',
+    title: 'Missão Estrela',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Missão Estrela (8/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [3, 3],
+    goal: [0, 2],
+    walls: [[3, 0], [0, 3], [3, 2]],
+    hint: 'Dá para chegar na estrela em 4 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c112',
+    worldId: 'circuito_bit',
+    title: 'Curva Fechada',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Curva Fechada (9/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [3, 0],
+    goal: [0, 1],
+    walls: [[0, 0], [1, 1], [3, 3], [2, 3], [1, 0]],
+    hint: 'Dá para chegar na estrela em 6 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c113',
+    worldId: 'circuito_bit',
+    title: 'Treino no CT',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Treino no CT (10/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 4,
+    start: [3, 0],
+    goal: [0, 2],
+    walls: [[3, 2], [2, 0], [1, 3]],
+    hint: 'Dá para chegar na estrela em 5 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c114',
+    worldId: 'circuito_bit',
+    title: 'Campo Minado',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Campo Minado (11/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [4, 0],
+    goal: [0, 1],
+    walls: [[2, 4], [4, 3], [4, 2], [0, 0], [2, 2], [2, 3], [0, 4], [2, 0], [3, 4]],
+    hint: 'Dá para chegar na estrela em 5 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c115',
+    worldId: 'circuito_bit',
+    title: 'Labirinto da Lua',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Labirinto da Lua (12/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [4, 4],
+    goal: [0, 3],
+    walls: [[2, 0], [1, 3], [0, 2], [3, 3]],
+    hint: 'Dá para chegar na estrela em 5 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c116',
+    worldId: 'circuito_bit',
+    title: 'Desvio de Meteoros',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Desvio de Meteoros (13/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [4, 0],
+    goal: [0, 4],
+    walls: [[3, 3], [2, 3], [2, 0], [3, 4], [1, 2]],
+    hint: 'Dá para chegar na estrela em 8 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c117',
+    worldId: 'circuito_bit',
+    title: 'Caminho da Taça',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Caminho da Taça (14/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [0, 0],
+    goal: [3, 2],
+    walls: [[3, 4], [1, 2], [1, 4], [2, 0], [0, 2], [0, 3]],
+    hint: 'Dá para chegar na estrela em 5 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c118',
+    worldId: 'circuito_bit',
+    title: 'Sinal Verde',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Sinal Verde (15/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [4, 4],
+    goal: [0, 0],
+    walls: [[4, 0], [2, 1], [1, 4], [0, 2]],
+    hint: 'Dá para chegar na estrela em 8 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c119',
+    worldId: 'circuito_bit',
+    title: 'Expedição Marte',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Expedição Marte (16/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [4, 4],
+    goal: [0, 3],
+    walls: [[4, 2], [0, 1], [1, 2], [2, 4], [0, 2], [2, 1], [1, 4]],
+    hint: 'Dá para chegar na estrela em 5 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c120',
+    worldId: 'circuito_bit',
+    title: 'Corrida na Arena',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Corrida na Arena (17/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [4, 0],
+    goal: [0, 2],
+    walls: [[0, 3], [4, 1], [1, 0], [1, 4], [4, 4], [2, 0], [0, 0], [1, 1]],
+    hint: 'Dá para chegar na estrela em 6 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c121',
+    worldId: 'circuito_bit',
+    title: 'Fuga do Clebisvaldo',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Fuga do Clebisvaldo (18/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [0, 0],
+    goal: [1, 4],
+    walls: [[2, 1], [1, 3], [1, 1], [3, 0], [0, 3], [4, 0], [2, 0], [3, 4]],
+    hint: 'Dá para chegar na estrela em 7 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c122',
+    worldId: 'circuito_bit',
+    title: 'Túnel Secreto',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Túnel Secreto (19/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [0, 4],
+    goal: [4, 3],
+    walls: [[1, 3], [2, 0], [0, 1], [1, 2], [3, 1]],
+    hint: 'Dá para chegar na estrela em 5 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c123',
+    worldId: 'circuito_bit',
+    title: 'Bússola Maluca',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Bússola Maluca (20/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 5,
+    start: [4, 0],
+    goal: [0, 3],
+    walls: [[1, 0], [1, 1], [2, 3], [2, 0], [0, 4], [2, 1]],
+    hint: 'Dá para chegar na estrela em 7 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c124',
+    worldId: 'circuito_bit',
+    title: 'Super Labirinto',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Super Labirinto (21/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [5, 5],
+    goal: [1, 0],
+    walls: [[2, 5], [3, 2], [0, 3], [1, 5], [3, 3], [3, 0]],
+    hint: 'Dá para chegar na estrela em 9 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c125',
+    worldId: 'circuito_bit',
+    title: 'Órbita Segura',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Órbita Segura (22/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [5, 5],
+    goal: [3, 0],
+    walls: [[0, 3], [0, 0], [5, 2], [5, 3], [0, 1], [4, 2], [2, 3], [1, 0], [2, 1]],
+    hint: 'Dá para chegar na estrela em 7 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c126',
+    worldId: 'circuito_bit',
+    title: 'Galáxia Distante',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Galáxia Distante (23/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [0, 0],
+    goal: [5, 3],
+    walls: [[2, 5], [0, 2], [4, 5], [0, 5], [4, 2], [2, 2], [4, 4], [1, 2]],
+    hint: 'Dá para chegar na estrela em 8 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c127',
+    worldId: 'circuito_bit',
+    title: 'Desafio do Engenheiro',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Desafio do Engenheiro (24/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [0, 0],
+    goal: [5, 4],
+    walls: [[4, 2], [2, 0], [3, 1], [0, 3], [1, 3], [1, 0], [4, 5]],
+    hint: 'Dá para chegar na estrela em 9 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c128',
+    worldId: 'circuito_bit',
+    title: 'Cruzamento Espacial',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Cruzamento Espacial (25/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [0, 0],
+    goal: [4, 5],
+    walls: [[5, 2], [0, 5], [0, 2], [2, 5], [1, 0], [5, 0], [0, 3], [1, 4], [3, 2], [3, 3]],
+    hint: 'Dá para chegar na estrela em 9 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c129',
+    worldId: 'circuito_bit',
+    title: 'Rota dos Campeões',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Rota dos Campeões (26/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [5, 0],
+    goal: [2, 5],
+    walls: [[4, 5], [2, 1], [1, 4], [5, 5], [3, 0], [0, 4], [1, 5]],
+    hint: 'Dá para chegar na estrela em 8 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c130',
+    worldId: 'circuito_bit',
+    title: 'Cinturão de Asteroides',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Cinturão de Asteroides (27/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [0, 0],
+    goal: [3, 5],
+    walls: [[4, 3], [0, 3], [0, 2], [4, 5], [3, 0], [2, 0]],
+    hint: 'Dá para chegar na estrela em 8 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c131',
+    worldId: 'circuito_bit',
+    title: 'Caminho do Mestre',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Caminho do Mestre (28/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [0, 5],
+    goal: [5, 4],
+    walls: [[1, 2], [2, 1], [0, 0], [5, 5], [4, 4], [4, 5]],
+    hint: 'Dá para chegar na estrela em 8 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c132',
+    worldId: 'circuito_bit',
+    title: 'Missão Impossível',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Missão Impossível (29/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [5, 0],
+    goal: [2, 4],
+    walls: [[1, 4], [4, 1], [3, 2], [3, 5], [5, 4], [0, 4], [2, 2], [0, 0], [5, 5], [1, 0], [0, 2]],
+    hint: 'Dá para chegar na estrela em 7 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c133',
+    worldId: 'circuito_bit',
+    title: 'Grande Final do Bit',
+    icon: '🤖',
+    tag: 'Programação (OBR)',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#3730a3">
+          🤖 Grande Final do Bit (30/30)
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a estrela ⭐ desviando das pedras 🪨!',
+    gridSize: 6,
+    start: [5, 5],
+    goal: [3, 0],
+    walls: [[0, 0], [4, 3], [1, 4], [4, 4], [2, 5], [2, 0], [2, 1], [2, 3], [0, 5], [1, 0], [4, 1], [2, 4]],
+    hint: 'Dá para chegar na estrela em 7 passos desviando das pedras!',
+    curiosity: 'Programar o caminho antes de andar evita que o robô bata em obstáculos!'
+  },
+  {
+    id: 'c134',
+    worldId: 'super_olimpiada',
+    title: 'Figurinha Repetida',
+    icon: '📒',
+    tag: 'Matemática (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-size="16" font-weight="900" fill="#1e3a8a">Álbum completo: 20 figurinhas</text>
+        <text x="180" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#2563eb">Teo já colou: 13 figurinhas ⭐</text>
+      </svg>
+    `,
+    prompt: 'O álbum da Copa do Cleiton tem 20 figurinhas no total. O Teo já colou 13. Quantas figurinhas ainda faltam para completar?',
+    choices: [
+      { id: '6', label: '6 figurinhas', emoji: '📒' },
+      { id: '7', label: '7 figurinhas', emoji: '⭐' },
+      { id: '8', label: '8 figurinhas', emoji: '📒' },
+      { id: '9', label: '9 figurinhas', emoji: '📒' }
+    ],
+    distractorPool: [
+      { id: '5', label: '5 figurinhas', emoji: '📒' },
+      { id: '6', label: '6 figurinhas', emoji: '📒' },
+      { id: '8', label: '8 figurinhas', emoji: '📒' },
+      { id: '9', label: '9 figurinhas', emoji: '📒' },
+      { id: '10', label: '10 figurinhas', emoji: '📒' }
+    ],
+    answer: '7',
+    hint: 'Conte de 13 até chegar em 20: 14, 15, 16, 17, 18, 19, 20!',
+    curiosity: 'Calcular quanto falta para completar um total é uma das contas mais úteis do dia a dia!'
+  },
+  {
+    id: 'c135',
+    worldId: 'super_olimpiada',
+    title: 'Os Planetas Rochosos',
+    icon: '🪨',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#0f172a"/>
+        <circle cx="45" cy="60" r="20" fill="#facc15"/>
+        <circle cx="105" cy="60" r="8" fill="#94a3b8"/>
+        <circle cx="150" cy="60" r="12" fill="#fbbf24"/>
+        <circle cx="200" cy="60" r="13" fill="#3b82f6"/>
+        <circle cx="250" cy="60" r="10" fill="#ef4444"/>
+        <text x="200" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#cbd5e1">Mercúrio • Vênus • Terra • Marte</text>
+      </svg>
+    `,
+    prompt: 'Os 4 planetas mais perto do Sol (Mercúrio, Vênus, Terra e Marte) são feitos principalmente de quê?',
+    choices: [
+      { id: 'rocha', label: 'Rocha e metal (são sólidos)', emoji: '🪨' },
+      { id: 'algodao', label: 'Algodão doce espacial', emoji: '🍭' },
+      { id: 'agua', label: 'Apenas água líquida', emoji: '💧' },
+      { id: 'gas', label: 'Somente fumaça colorida', emoji: '💨' }
+    ],
+    answer: 'rocha',
+    hint: 'Na Terra nós pisamos em chão firme! Os vizinhos mais próximos do Sol também têm chão duro!',
+    curiosity: 'Já Júpiter, Saturno, Urano e Netuno são gigantes feitos principalmente de gases e gelo!'
+  },
+  {
+    id: 'c136',
+    worldId: 'super_olimpiada',
+    title: 'Gols do Artilheiro',
+    icon: '⚽',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="45" text-anchor="middle" font-size="15" font-weight="900" fill="#facc15">3 JOGOS DO TIMÃO</text>
+        <text x="180" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">⚽⚽  +  ⚽⚽⚽  +  ⚽⚽ = ?</text>
+      </svg>
+    `,
+    prompt: 'Em três jogos na Arena, o Corinthians fez 2 gols no primeiro, 3 gols no segundo e 2 gols no terceiro. Quantos gols marcou ao todo?',
+    choices: [
+      { id: '6', label: '6 gols', emoji: '⚽' },
+      { id: '7', label: '7 gols', emoji: '🦅' },
+      { id: '8', label: '8 gols', emoji: '⚽' },
+      { id: '9', label: '9 gols', emoji: '⚽' }
+    ],
+    distractorPool: [
+      { id: '5', label: '5 gols', emoji: '⚽' },
+      { id: '6', label: '6 gols', emoji: '⚽' },
+      { id: '8', label: '8 gols', emoji: '⚽' },
+      { id: '9', label: '9 gols', emoji: '⚽' }
+    ],
+    answer: '7',
+    hint: 'Some os gols dos três jogos: 2 + 3 + 2.',
+    curiosity: 'Somar os gols de vários jogos mostra o ataque total do time no campeonato!'
+  },
+  {
+    id: 'c137',
+    worldId: 'super_olimpiada',
+    title: 'O Dobro de Estrelas',
+    icon: '⭐',
+    tag: 'Multiplicação (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-size="16" font-weight="900" fill="#854d0e">Teo ganhou: ⭐⭐⭐⭐⭐⭐ (6)</text>
+        <text x="180" y="84" text-anchor="middle" font-size="16" font-weight="900" fill="#ca8a04">Lumi ganhou o DOBRO!</text>
+      </svg>
+    `,
+    prompt: 'O Teo ganhou 6 estrelas no desafio. A coruja Lumi ganhou o DOBRO disso. Quantas estrelas a Lumi ganhou?',
+    choices: [
+      { id: '8', label: '8 estrelas', emoji: '⭐' },
+      { id: '10', label: '10 estrelas', emoji: '⭐' },
+      { id: '12', label: '12 estrelas', emoji: '🦉' },
+      { id: '14', label: '14 estrelas', emoji: '⭐' }
+    ],
+    distractorPool: [
+      { id: '9', label: '9 estrelas', emoji: '⭐' },
+      { id: '10', label: '10 estrelas', emoji: '⭐' },
+      { id: '14', label: '14 estrelas', emoji: '⭐' },
+      { id: '18', label: '18 estrelas', emoji: '⭐' }
+    ],
+    answer: '12',
+    hint: 'O dobro de um número é ele somado com ele mesmo: 6 + 6!',
+    curiosity: 'Dobro significa multiplicar por 2, e triplo significa multiplicar por 3!'
+  },
+  {
+    id: 'c138',
+    worldId: 'super_olimpiada',
+    title: 'A Metade das Balas',
+    icon: '🍬',
+    tag: 'Divisão (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-size="20">🍬🍬🍬🍬🍬🍬🍬🍬🍬🍬</text>
+        <text x="180" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#9d174d">10 balas divididas igualmente para 2 amigos</text>
+      </svg>
+    `,
+    prompt: 'O Cleiton tem 10 balas e vai dar exatamente a METADE para o Teo. Com quantas balas cada um vai ficar?',
+    choices: [
+      { id: '4', label: '4 balas', emoji: '🍬' },
+      { id: '5', label: '5 balas', emoji: '🍬' },
+      { id: '6', label: '6 balas', emoji: '🍬' },
+      { id: '8', label: '8 balas', emoji: '🍬' }
+    ],
+    distractorPool: [
+      { id: '2', label: '2 balas', emoji: '🍬' },
+      { id: '4', label: '4 balas', emoji: '🍬' },
+      { id: '6', label: '6 balas', emoji: '🍬' },
+      { id: '8', label: '8 balas', emoji: '🍬' }
+    ],
+    answer: '5',
+    hint: 'Que número somado com ele mesmo dá 10?',
+    curiosity: 'Dividir por 2 é encontrar a metade — super justo na hora de repartir um lanche!'
+  },
+  {
+    id: 'c139',
+    worldId: 'super_olimpiada',
+    title: 'Perímetro do Campo',
+    icon: '📏',
+    tag: 'Geometria (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 130" width="360" height="130">
+        <rect x="70" y="25" width="220" height="80" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
+        <text x="180" y="20" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">6 m</text>
+        <text x="180" y="122" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">6 m</text>
+        <text x="48" y="70" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">4 m</text>
+        <text x="312" y="70" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">4 m</text>
+      </svg>
+    `,
+    prompt: 'O minicampo de futebol tem lados de 6 m, 4 m, 6 m e 4 m. Se o Teo der uma volta completa pela linha de fora, quantos metros ele corre?',
+    choices: [
+      { id: '16', label: '16 metros', emoji: '📏' },
+      { id: '18', label: '18 metros', emoji: '📏' },
+      { id: '20', label: '20 metros', emoji: '⚽' },
+      { id: '24', label: '24 metros', emoji: '📏' }
+    ],
+    distractorPool: [
+      { id: '10', label: '10 metros', emoji: '📏' },
+      { id: '16', label: '16 metros', emoji: '📏' },
+      { id: '18', label: '18 metros', emoji: '📏' },
+      { id: '24', label: '24 metros', emoji: '📏' }
+    ],
+    answer: '20',
+    hint: 'Some os quatro lados do retângulo: 6 + 4 + 6 + 4!',
+    curiosity: 'A soma de todos os lados de uma figura geométrica se chama PERÍMETRO!'
+  },
+  {
+    id: 'c140',
+    worldId: 'super_olimpiada',
+    title: 'Estações do Ano',
+    icon: '🍂',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#0f172a"/>
+        <text x="180" y="48" text-anchor="middle" font-size="22">☀️  🍂  ❄️  🌸</text>
+        <text x="180" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">Verão • Outono • Inverno • Primavera</text>
+      </svg>
+    `,
+    prompt: 'Por que existem as 4 estações do ano (verão, outono, inverno e primavera) na Terra?',
+    choices: [
+      { id: 'inclinacao', label: 'Porque a Terra é inclinada enquanto gira ao redor do Sol', emoji: '🌍' },
+      { id: 'nuvem', label: 'Porque as nuvens mudam de cor sozinhas', emoji: '☁️' },
+      { id: 'lua', label: 'Porque a Lua apaga o Sol no inverno', emoji: '🌙' },
+      { id: 'vento', label: 'Porque os foguetes empurram o vento', emoji: '🚀' }
+    ],
+    answer: 'inclinacao',
+    hint: 'A Terra gira ao redor do Sol meio inclinadinha, fazendo um lado receber mais luz em cada época!',
+    curiosity: 'Quando é verão no Brasil, é inverno lá nos Estados Unidos e na Europa!'
+  },
+  {
+    id: 'c141',
+    worldId: 'super_olimpiada',
+    title: 'Código das Cores',
+    icon: '🚦',
+    tag: 'Computação (OBICT)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="180" y="44" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">🔴 = 1   •   🟡 = 2   •   🟢 = 3</text>
+        <text x="180" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#4f46e5">Senha: 🟢 🔴 🟡 = ?</text>
+      </svg>
+    `,
+    prompt: 'Se 🔴 vale 1, 🟡 vale 2 e 🟢 vale 3, qual número forma a senha secreta 🟢 🔴 🟡?',
+    choices: [
+      { id: '123', label: '123', emoji: '🔢' },
+      { id: '312', label: '312', emoji: '🔐' },
+      { id: '321', label: '321', emoji: '🔢' },
+      { id: '213', label: '213', emoji: '🔢' }
+    ],
+    answer: '312',
+    hint: 'Troque cada bolinha pelo seu número na mesma ordem: primeiro 🟢, depois 🔴, depois 🟡!',
+    curiosity: 'Os computadores transformam letras, cores e músicas em códigos de números o tempo todo!'
+  },
+  {
+    id: 'c142',
+    worldId: 'super_olimpiada',
+    title: 'Caixa de Lápis',
+    icon: '✏️',
+    tag: 'Multiplicação (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#9a3412">📦 4 caixas iguais</text>
+        <text x="180" y="84" text-anchor="middle" font-size="16" font-weight="900" fill="#c2410c">Cada caixa tem 5 lápis ✏️</text>
+      </svg>
+    `,
+    prompt: 'O Teo ganhou 4 caixas de lápis de cor. Cada caixa tem 5 lápis. Quantos lápis ele tem no total?',
+    choices: [
+      { id: '9', label: '9 lápis', emoji: '✏️' },
+      { id: '15', label: '15 lápis', emoji: '✏️' },
+      { id: '20', label: '20 lápis', emoji: '🎨' },
+      { id: '25', label: '25 lápis', emoji: '✏️' }
+    ],
+    distractorPool: [
+      { id: '9', label: '9 lápis', emoji: '✏️' },
+      { id: '15', label: '15 lápis', emoji: '✏️' },
+      { id: '18', label: '18 lápis', emoji: '✏️' },
+      { id: '25', label: '25 lápis', emoji: '✏️' }
+    ],
+    answer: '20',
+    hint: 'Conte de 5 em 5 quatro vezes: 5, 10, 15, ...!',
+    curiosity: 'Multiplicar (4 × 5) é um jeito super rápido de somar grupos iguais (5 + 5 + 5 + 5)!'
+  },
+  {
+    id: 'c143',
+    worldId: 'super_olimpiada',
+    title: 'O Maior Planeta',
+    icon: '🪐',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#0f172a"/>
+        <circle cx="180" cy="60" r="34" fill="#fdba74"/>
+        <ellipse cx="180" cy="54" rx="33" ry="6" fill="#ea580c" opacity="0.6"/>
+        <ellipse cx="180" cy="68" rx="32" ry="5" fill="#9a3412" opacity="0.5"/>
+        <circle cx="195" cy="70" r="6" fill="#dc2626"/>
+      </svg>
+    `,
+    prompt: 'Qual é o MAIOR planeta de todo o nosso Sistema Solar (famoso por ter uma Grande Mancha Vermelha)?',
+    choices: [
+      { id: 'jupiter', label: 'Júpiter', emoji: '🟠' },
+      { id: 'mercurio', label: 'Mercúrio', emoji: '⚪' },
+      { id: 'marte', label: 'Marte', emoji: '🔴' },
+      { id: 'terra', label: 'Terra', emoji: '🌍' }
+    ],
+    answer: 'jupiter',
+    hint: 'Ele é tão gigante que caberiam mais de 1.000 Terras dentro dele!',
+    curiosity: 'A Grande Mancha Vermelha de Júpiter é uma tempestade gigante que dura há centenas de anos!'
+  },
+  {
+    id: 'c144',
+    worldId: 'super_olimpiada',
+    title: 'Horas do Treino',
+    icon: '⏰',
+    tag: 'Tempo (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 300 130" width="300" height="130">
+        <rect x="10" y="10" width="280" height="110" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <g transform="translate(24, 17)">
+          ${svgClock(4, 0)}
+        </g>
+        <text x="200" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">Começou: 4h</text>
+        <text x="200" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#4f46e5">+ 1h e 30min</text>
+      </svg>
+    `,
+    prompt: 'O treino de futebol do Teo começou às 4 horas da tarde e durou 1 hora e 30 minutos. Que horas terminou?',
+    choices: [
+      { id: '5h', label: '5 horas', emoji: '⏰' },
+      { id: '5h30', label: '5 horas e 30 minutos', emoji: '⚽' },
+      { id: '6h', label: '6 horas', emoji: '⏰' },
+      { id: '6h30', label: '6 horas e 30 minutos', emoji: '⏰' }
+    ],
+    answer: '5h30',
+    hint: 'De 4 horas mais 1 hora dá 5 horas. Agora junte os 30 minutos!',
+    curiosity: '30 minutos é exatamente meia hora — metade de uma volta do ponteiro grande!'
+  },
+  {
+    id: 'c145',
+    worldId: 'super_olimpiada',
+    title: 'Pódio da Corrida',
+    icon: '🏅',
+    tag: 'Lógica (Canguru)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <text x="180" y="45" text-anchor="middle" font-size="15" font-weight="900" fill="#1e3a8a">🏃 Teo chegou na frente do Cleiton</text>
+        <text x="180" y="80" text-anchor="middle" font-size="15" font-weight="900" fill="#1e40af">🏃 Clebisvaldo chegou atrás do Cleiton</text>
+      </svg>
+    `,
+    prompt: 'Na corrida do parque, o Teo chegou na frente do Cleiton, e o Clebisvaldo chegou atrás do Cleiton. Quem ficou em 1º lugar?',
+    choices: [
+      { id: 'teo', label: 'Teo', emoji: '🥇' },
+      { id: 'cleiton', label: 'Cleiton', emoji: '🍅' },
+      { id: 'clebisvaldo', label: 'Clebisvaldo', emoji: '🛸' },
+      { id: 'empate', label: 'Empataram todos', emoji: '🤝' }
+    ],
+    answer: 'teo',
+    hint: 'Se o Teo está na frente do Cleiton e o Clebisvaldo está atrás dele, o Teo está na ponta!',
+    curiosity: 'Problemas de ordem e fila adoram aparecer nas provas do Canguru de Matemática!'
+  },
+  {
+    id: 'c146',
+    worldId: 'super_olimpiada',
+    title: 'Estrelas da Camisa',
+    icon: '🖤',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#facc15">SPORT CLUB CORINTHIANS PAULISTA</text>
+        <text x="180" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">⚫⚪  1910  ⚫⚪</text>
+      </svg>
+    `,
+    prompt: 'Quais são as duas cores principais do uniforme tradicional do Corinthians?',
+    choices: [
+      { id: 'pb', label: 'Preto e Branco', emoji: '🖤' },
+      { id: 'az', label: 'Azul e Amarelo', emoji: '💙' },
+      { id: 'vd', label: 'Verde e Rosa', emoji: '💚' },
+      { id: 'rx', label: 'Roxo e Laranja', emoji: '💜' }
+    ],
+    answer: 'pb',
+    hint: 'Por isso o time também tem o apelido de "Alvinegro"!',
+    curiosity: '"Alvi" vem de alvo (branco) e "negro" vem de preto — Alvinegro!'
+  },
+  {
+    id: 'c147',
+    worldId: 'super_olimpiada',
+    title: 'Fases da Lua',
+    icon: '🌗',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#0f172a"/>
+        <text x="180" y="52" text-anchor="middle" font-size="28">🌑  🌓  🌕  🌗</text>
+        <text x="180" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#cbd5e1">Ciclo lunar completo</text>
+      </svg>
+    `,
+    prompt: 'Quantas fases principais a Lua tem durante o seu ciclo no céu (Nova, Crescente, Cheia e Minguante)?',
+    choices: [
+      { id: '2', label: '2 fases', emoji: '🌙' },
+      { id: '4', label: '4 fases', emoji: '🌕' },
+      { id: '6', label: '6 fases', emoji: '🌙' },
+      { id: '10', label: '10 fases', emoji: '🌙' }
+    ],
+    distractorPool: [
+      { id: '2', label: '2 fases', emoji: '🌙' },
+      { id: '3', label: '3 fases', emoji: '🌙' },
+      { id: '6', label: '6 fases', emoji: '🌙' },
+      { id: '8', label: '8 fases', emoji: '🌙' }
+    ],
+    answer: '4',
+    hint: 'Conte os nomes que estão no enunciado: Nova, Crescente, Cheia e Minguante!',
+    curiosity: 'Cada fase dura cerca de 7 dias, somando quase 1 mês para a Lua dar a volta completa na Terra!'
+  },
+  {
+    id: 'c148',
+    worldId: 'super_olimpiada',
+    title: 'Loop do Robô',
+    icon: '🔁',
+    tag: 'Programação (OBICT)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="180" y="45" text-anchor="middle" font-size="16" font-weight="900" fill="#3730a3">🔁 REPITA 3 VEZES:</text>
+        <text x="180" y="82" text-anchor="middle" font-size="20" font-weight="900" fill="#4f46e5">[ ➡️ Pular 2 casas ]</text>
+      </svg>
+    `,
+    prompt: 'O Robô Bit recebeu a instrução: "REPITA 3 VEZES: pular 2 casas para frente". Quantas casas ele anda no total?',
+    choices: [
+      { id: '5', label: '5 casas', emoji: '🤖' },
+      { id: '6', label: '6 casas', emoji: '⭐' },
+      { id: '8', label: '8 casas', emoji: '🤖' },
+      { id: '9', label: '9 casas', emoji: '🤖' }
+    ],
+    distractorPool: [
+      { id: '3', label: '3 casas', emoji: '🤖' },
+      { id: '5', label: '5 casas', emoji: '🤖' },
+      { id: '8', label: '8 casas', emoji: '🤖' },
+      { id: '9', label: '9 casas', emoji: '🤖' }
+    ],
+    answer: '6',
+    hint: 'Ele pula 2 casas, depois +2 casas, depois +2 casas!',
+    curiosity: 'Na programação, o comando "REPITA" se chama LAÇO (ou Loop) e economiza muito código!'
+  },
+  {
+    id: 'c149',
+    worldId: 'super_olimpiada',
+    title: 'Cofrinho das Moedas',
+    icon: '🪙',
+    tag: 'Finanças (OBEF)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#854d0e">💵 1 nota de R$ 10</text>
+        <text x="180" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#ca8a04">+ 3 moedas de R$ 1</text>
+      </svg>
+    `,
+    prompt: 'No cofrinho do Teo tem uma nota de R$ 10 e três moedas de R$ 1. Quanto dinheiro ele juntou ao todo?',
+    choices: [
+      { id: '12', label: 'R$ 12', emoji: '🪙' },
+      { id: '13', label: 'R$ 13', emoji: '💰' },
+      { id: '14', label: 'R$ 14', emoji: '🪙' },
+      { id: '30', label: 'R$ 30', emoji: '🪙' }
+    ],
+    distractorPool: [
+      { id: '11', label: 'R$ 11', emoji: '🪙' },
+      { id: '12', label: 'R$ 12', emoji: '🪙' },
+      { id: '14', label: 'R$ 14', emoji: '🪙' },
+      { id: '15', label: 'R$ 15', emoji: '🪙' }
+    ],
+    answer: '13',
+    hint: 'Comece no 10 e conte mais 3: 11, 12, 13!',
+    curiosity: 'Guardar um pouquinho no cofrinho toda semana ajuda a realizar grandes sonhos!'
+  },
+  {
+    id: 'c150',
+    worldId: 'super_olimpiada',
+    title: 'Cubos Empilhados',
+    icon: '🧱',
+    tag: 'Visão 3D (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 260 150" width="260" height="150">
+        <rect x="10" y="10" width="240" height="130" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        ${isoCube(100, 100, '#60a5fa', '#3b82f6', '#2563eb')}
+        ${isoCube(150, 100, '#60a5fa', '#3b82f6', '#2563eb')}
+        ${isoCube(100, 74, '#facc15', '#eab308', '#ca8a04')}
+        ${isoCube(150, 74, '#facc15', '#eab308', '#ca8a04')}
+        ${isoCube(100, 48, '#f87171', '#ef4444', '#dc2626')}
+      </svg>
+    `,
+    prompt: 'Quantos cubos foram usados para montar essa escadinha colorida?',
+    choices: [
+      { id: '4', label: '4 cubos', emoji: '🧱' },
+      { id: '5', label: '5 cubos', emoji: '🧱' },
+      { id: '6', label: '6 cubos', emoji: '🧱' },
+      { id: '7', label: '7 cubos', emoji: '🧱' }
+    ],
+    distractorPool: [
+      { id: '3', label: '3 cubos', emoji: '🧱' },
+      { id: '4', label: '4 cubos', emoji: '🧱' },
+      { id: '6', label: '6 cubos', emoji: '🧱' },
+      { id: '7', label: '7 cubos', emoji: '🧱' }
+    ],
+    answer: '5',
+    hint: 'Conte a pilha da esquerda (3 cubos) e some com a pilha da direita (2 cubos)!',
+    curiosity: 'Contar por torres ou camadas é o melhor truque para nunca errar desenhos em 3D!'
+  },
+  {
+    id: 'c151',
+    worldId: 'super_olimpiada',
+    title: 'Anéis de Saturno',
+    icon: '🪐',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#0f172a"/>
+        <ellipse cx="180" cy="60" rx="70" ry="18" fill="none" stroke="#fde047" stroke-width="6"/>
+        <circle cx="180" cy="60" r="24" fill="#fbbf24"/>
+        <path d="M 110 60 A 70 18 0 0 0 250 60" fill="none" stroke="#fde047" stroke-width="6"/>
+      </svg>
+    `,
+    prompt: 'Os famosos anéis brilhantes de Saturno são feitos de quê?',
+    choices: [
+      { id: 'gelo', label: 'Bilhões de pedaços de gelo e rocha', emoji: '🧊' },
+      { id: 'ouro', label: 'Pulseiras de ouro gigante', emoji: '💍' },
+      { id: 'fogo', label: 'Fogo aceso o tempo todo', emoji: '🔥' },
+      { id: 'plastico', label: 'Bambolês de plástico', emoji: '⭕' }
+    ],
+    answer: 'gelo',
+    hint: 'No espaço longe do Sol é muito frio, então a água congela e brilha como espelho!',
+    curiosity: 'Os anéis de Saturno são super largos, mas fininhos como uma folha de papel perto do tamanho do planeta!'
+  },
+  {
+    id: 'c152',
+    worldId: 'super_olimpiada',
+    title: 'Sequência dos Pares',
+    icon: '🔢',
+    tag: 'Padrões (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="180" y="68" text-anchor="middle" font-size="24" font-weight="900" fill="#312e81">12  •  14  •  16  •  18  •  ?</text>
+      </svg>
+    `,
+    prompt: 'Qual é o próximo número na sequência: 12, 14, 16, 18, ...?',
+    choices: [
+      { id: '19', label: '19', emoji: '🔢' },
+      { id: '20', label: '20', emoji: '🎯' },
+      { id: '22', label: '22', emoji: '🔢' },
+      { id: '24', label: '24', emoji: '🔢' }
+    ],
+    distractorPool: [
+      { id: '19', label: '19', emoji: '🔢' },
+      { id: '21', label: '21', emoji: '🔢' },
+      { id: '22', label: '22', emoji: '🔢' },
+      { id: '24', label: '24', emoji: '🔢' }
+    ],
+    answer: '20',
+    hint: 'Os números estão subindo de 2 em 2!',
+    curiosity: 'Números que terminam em 0, 2, 4, 6 ou 8 são sempre números PARES!'
+  },
+  {
+    id: 'c153',
+    worldId: 'super_olimpiada',
+    title: 'A Balança do Cleiton',
+    icon: '⚖️',
+    tag: 'Raciocínio (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#1e293b">🍅 + 🍅 = 10 kg</text>
+        <text x="180" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="#ea580c">🍅 + 🥚 = 8 kg</text>
+      </svg>
+    `,
+    prompt: 'Dois tomates iguais juntos pesam 10 kg. Um tomate com um ovo pesa 8 kg. Quanto pesa 1 ovo sozinho?',
+    choices: [
+      { id: '2', label: '2 kg', emoji: '🥚' },
+      { id: '3', label: '3 kg', emoji: '🥚' },
+      { id: '4', label: '4 kg', emoji: '🥚' },
+      { id: '5', label: '5 kg', emoji: '🥚' }
+    ],
+    distractorPool: [
+      { id: '1', label: '1 kg', emoji: '🥚' },
+      { id: '2', label: '2 kg', emoji: '🥚' },
+      { id: '4', label: '4 kg', emoji: '🥚' },
+      { id: '5', label: '5 kg', emoji: '🥚' }
+    ],
+    answer: '3',
+    hint: 'Se 2 tomates valem 10, cada tomate vale 5! Agora quanto falta de 5 para chegar em 8?',
+    curiosity: 'Descobrir um valor de cada vez é como ser um detetive da matemática!'
+  },
+  {
+    id: 'c154',
+    worldId: 'super_olimpiada',
+    title: 'Combinação de Uniformes',
+    icon: '👕',
+    tag: 'Combinatória (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#facc15">Camisas: ⬜ Branca ou ⬛ Preta</text>
+        <text x="180" y="82" text-anchor="middle" font-size="16" font-weight="900" fill="#ffffff">Shorts: ⬜ Branco ou ⬛ Preto</text>
+      </svg>
+    `,
+    prompt: 'O Teo tem 2 camisas (branca e preta) e 2 shorts (branco e preto). De quantos jeitos diferentes ele pode se vestir?',
+    choices: [
+      { id: '2', label: '2 jeitos', emoji: '👕' },
+      { id: '3', label: '3 jeitos', emoji: '👕' },
+      { id: '4', label: '4 jeitos', emoji: '🦅' },
+      { id: '6', label: '6 jeitos', emoji: '👕' }
+    ],
+    distractorPool: [
+      { id: '2', label: '2 jeitos', emoji: '👕' },
+      { id: '3', label: '3 jeitos', emoji: '👕' },
+      { id: '5', label: '5 jeitos', emoji: '👕' },
+      { id: '6', label: '6 jeitos', emoji: '👕' }
+    ],
+    answer: '4',
+    hint: 'Com a camisa branca são 2 shorts; com a camisa preta são mais 2 shorts!',
+    curiosity: 'Multiplicar as opções (2 × 2 = 4) calcula todas as combinações sem esquecer nenhuma!'
+  },
+  {
+    id: 'c155',
+    worldId: 'super_olimpiada',
+    title: 'Satélite Natural',
+    icon: '🌙',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#0f172a"/>
+        <circle cx="140" cy="60" r="24" fill="#3b82f6"/>
+        <circle cx="230" cy="45" r="10" fill="#e2e8f0"/>
+        <path d="M 140 60 Q 190 25 230 45" fill="none" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="2"/>
+      </svg>
+    `,
+    prompt: 'Qual é o único satélite natural que gira ao redor do planeta Terra?',
+    choices: [
+      { id: 'lua', label: 'A Lua', emoji: '🌙' },
+      { id: 'sol', label: 'O Sol', emoji: '☀️' },
+      { id: 'marte', label: 'Marte', emoji: '🔴' },
+      { id: 'cometa', label: 'Um cometa', emoji: '☄️' }
+    ],
+    answer: 'lua',
+    hint: 'Nós vemos ela brilhando no céu quase todas as noites!',
+    curiosity: 'O Sol é uma estrela, a Terra é um planeta e a Lua é o satélite natural da Terra!'
+  },
+  {
+    id: 'c156',
+    worldId: 'super_olimpiada',
+    title: 'O Triângulo Mágico',
+    icon: '🔺',
+    tag: 'Geometria (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2"/>
+        <polygon points="180,24 130,96 230,96" fill="#fbcfe8" stroke="#db2777" stroke-width="4"/>
+      </svg>
+    `,
+    prompt: 'Quantos vértices (pontinhas) e quantos lados tem um triângulo?',
+    choices: [
+      { id: '3', label: '3 pontinhas e 3 lados', emoji: '🔺' },
+      { id: '4', label: '4 pontinhas e 4 lados', emoji: '🟦' },
+      { id: '5', label: '5 pontinhas e 5 lados', emoji: '⭐' },
+      { id: '6', label: '6 pontinhas e 6 lados', emoji: '🛑' }
+    ],
+    answer: '3',
+    hint: '"TRI" significa três — como triciclo ou tricampeão!',
+    curiosity: 'O triângulo é a forma mais forte da engenharia — por isso pontes e torres usam muitos triângulos!'
+  },
+  {
+    id: 'c157',
+    worldId: 'super_olimpiada',
+    title: 'Ordenando os Números',
+    icon: '📊',
+    tag: 'Computação (Bebras)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#166534">Cartas:  [ 25 ]  [ 9 ]  [ 41 ]  [ 17 ]</text>
+        <text x="180" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">Do MENOR para o MAIOR!</text>
+      </svg>
+    `,
+    prompt: 'Se colocarmos as cartas [25], [9], [41] e [17] em ordem do MENOR para o MAIOR, qual fica bem no comecinho?',
+    choices: [
+      { id: '9', label: '9', emoji: '🥇' },
+      { id: '17', label: '17', emoji: '🔢' },
+      { id: '25', label: '25', emoji: '🔢' },
+      { id: '41', label: '41', emoji: '🔢' }
+    ],
+    answer: '9',
+    hint: 'Qual é o único número que tem apenas 1 algarismo?',
+    curiosity: 'Ordenar listas rapidamente é uma das tarefas mais importantes dos algoritmos de computador!'
+  },
+  {
+    id: 'c158',
+    worldId: 'super_olimpiada',
+    title: 'Ingressos da Fiel',
+    icon: '🎟️',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="48" text-anchor="middle" font-size="17" font-weight="900" fill="#facc15">🎟️ 1 ingresso custa R$ 10</text>
+        <text x="180" y="84" text-anchor="middle" font-size="17" font-weight="900" fill="#ffffff">Quanto custam 3 ingressos?</text>
+      </svg>
+    `,
+    prompt: 'Um ingresso infantil para o tour da Arena custa R$ 10. Quanto custam 3 ingressos juntos?',
+    choices: [
+      { id: '20', label: 'R$ 20', emoji: '🎟️' },
+      { id: '30', label: 'R$ 30', emoji: '🦅' },
+      { id: '40', label: 'R$ 40', emoji: '🎟️' },
+      { id: '13', label: 'R$ 13', emoji: '🎟️' }
+    ],
+    distractorPool: [
+      { id: '13', label: 'R$ 13', emoji: '🎟️' },
+      { id: '20', label: 'R$ 20', emoji: '🎟️' },
+      { id: '25', label: 'R$ 25', emoji: '🎟️' },
+      { id: '40', label: 'R$ 40', emoji: '🎟️' }
+    ],
+    answer: '30',
+    hint: 'Faça 10 + 10 + 10!',
+    curiosity: 'Multiplicar por 10 é fácil: basta colocar um zero no final do número!'
+  },
+  {
+    id: 'c159',
+    worldId: 'super_olimpiada',
+    title: 'Onde Nasce o Sol?',
+    icon: '🌅',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#0ea5e9"/>
+        <circle cx="280" cy="75" r="24" fill="#fde047"/>
+        <rect x="10" y="80" width="340" height="30" rx="6" fill="#15803d"/>
+        <text x="120" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#ffffff">Nascer do Sol 🌅</text>
+      </svg>
+    `,
+    prompt: 'Todos os dias pela manhã, de que lado do céu vemos o Sol nascer?',
+    choices: [
+      { id: 'leste', label: 'Leste (Nascente)', emoji: '🌅' },
+      { id: 'oeste', label: 'Oeste (Poente)', emoji: '🌇' },
+      { id: 'norte', label: 'Sempre no Norte', emoji: '🧭' },
+      { id: 'baixo', label: 'Debaixo da cama', emoji: '🛏️' }
+    ],
+    answer: 'leste',
+    hint: 'O Sol nasce no Leste e se põe no Oeste!',
+    curiosity: 'Na verdade, quem gira é a Terra — por isso parece que o Sol está passeando pelo céu!'
+  },
+  {
+    id: 'c160',
+    worldId: 'super_olimpiada',
+    title: 'Quebra-Cabeça de Somas',
+    icon: '🧩',
+    tag: 'Matemática (OBMEP)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2"/>
+        <text x="180" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#6b21a8">25  +  ?  =  40</text>
+        <text x="180" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#7e22ce">Descubra o número misterioso!</text>
+      </svg>
+    `,
+    prompt: 'Qual número devemos colocar no lugar da interrogação para que 25 + ? seja igual a 40?',
+    choices: [
+      { id: '10', label: '10', emoji: '🧩' },
+      { id: '15', label: '15', emoji: '✨' },
+      { id: '20', label: '20', emoji: '🧩' },
+      { id: '25', label: '25', emoji: '🧩' }
+    ],
+    distractorPool: [
+      { id: '5', label: '5', emoji: '🧩' },
+      { id: '10', label: '10', emoji: '🧩' },
+      { id: '20', label: '20', emoji: '🧩' },
+      { id: '25', label: '25', emoji: '🧩' }
+    ],
+    answer: '15',
+    hint: 'De 25 até 30 faltam 5. De 30 até 40 faltam 10. Junte 5 + 10!',
+    curiosity: 'Quebrar uma conta grande em passos de 10 em 10 deixa o cálculo mental muito mais fácil!'
+  },
+  {
+    id: 'c161',
+    worldId: 'super_olimpiada',
+    title: 'O Sexto Planeta',
+    icon: '🚀',
+    tag: 'Astronomia (OBA)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#0f172a"/>
+        <text x="180" y="46" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">1. Mercúrio • 2. Vênus • 3. Terra</text>
+        <text x="180" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="#cbd5e1">4. Marte • 5. Júpiter • 6. ???</text>
+      </svg>
+    `,
+    prompt: 'Seguindo a ordem a partir do Sol: Mercúrio (1), Vênus (2), Terra (3), Marte (4), Júpiter (5)... quem é o 6º planeta?',
+    choices: [
+      { id: 'saturno', label: 'Saturno', emoji: '🪐' },
+      { id: 'urano', label: 'Urano', emoji: '🩵' },
+      { id: 'netuno', label: 'Netuno', emoji: '🔵' },
+      { id: 'plutao', label: 'Lua', emoji: '🌙' }
+    ],
+    answer: 'saturno',
+    hint: 'É o planeta famoso pelos seus lindos anéis!',
+    curiosity: 'Depois de Saturno vêm Urano (7º) e Netuno (8º)!'
+  },
+  {
+    id: 'c162',
+    worldId: 'super_olimpiada',
+    title: 'Decifrando a Regra',
+    icon: '🔍',
+    tag: 'Lógica (OBICT)',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+        <text x="180" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#312e81">Entra 3 → Sai 6   |   Entra 5 → Sai 10</text>
+        <text x="180" y="82" text-anchor="middle" font-size="18" font-weight="900" fill="#4f46e5">Entra 9 → Sai ???</text>
+      </svg>
+    `,
+    prompt: 'Uma máquina mágica transforma os números: entra 3 e sai 6; entra 5 e sai 10. Se entrar 9, que número sai?',
+    choices: [
+      { id: '12', label: '12', emoji: '⚙️' },
+      { id: '15', label: '15', emoji: '⚙️' },
+      { id: '18', label: '18', emoji: '✨' },
+      { id: '20', label: '20', emoji: '⚙️' }
+    ],
+    distractorPool: [
+      { id: '12', label: '12', emoji: '⚙️' },
+      { id: '14', label: '14', emoji: '⚙️' },
+      { id: '15', label: '15', emoji: '⚙️' },
+      { id: '19', label: '19', emoji: '⚙️' }
+    ],
+    answer: '18',
+    hint: 'Perceba que a máquina sempre DOBRA o número que entra (multiplica por 2)!',
+    curiosity: 'Na computação, máquinas que recebem um número e devolvem outro seguindo uma regra se chamam FUNÇÕES!'
+  },
+  {
+    id: 'c163',
+    worldId: 'super_olimpiada',
+    title: 'Grande Campeão!',
+    icon: '🏆',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="45" text-anchor="middle" font-size="16" font-weight="900" fill="#facc15">MISSÃO CUMPRIDA, TEO! 🦅</text>
+        <text x="180" y="82" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">3 × 10 + 5 pontos = ???</text>
+      </svg>
+    `,
+    prompt: 'Para fechar a Super Olimpíada com chave de ouro: quanto é 30 + 5?',
+    choices: [
+      { id: '25', label: '25 pontos', emoji: '🏆' },
+      { id: '35', label: '35 pontos', emoji: '🦅' },
+      { id: '40', label: '40 pontos', emoji: '🏆' },
+      { id: '45', label: '45 pontos', emoji: '🏆' }
+    ],
+    distractorPool: [
+      { id: '25', label: '25 pontos', emoji: '🏆' },
+      { id: '32', label: '32 pontos', emoji: '🏆' },
+      { id: '40', label: '40 pontos', emoji: '🏆' },
+      { id: '45', label: '45 pontos', emoji: '🏆' }
+    ],
+    answer: '35',
+    hint: 'Trinta mais cinco dá trinta e...',
+    curiosity: 'Você completou todos os desafios da Super Olimpíada do Teo!'
   }
 ];
