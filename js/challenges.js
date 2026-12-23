@@ -79,6 +79,12 @@ export const WORLDS = [
     name: 'Super Olimpíada do Teo',
     icon: '🏆',
     color: '#f59e0b'
+  },
+  {
+    id: 'arena_timao',
+    name: 'Arena do Timão',
+    icon: '🦅',
+    color: '#18181b'
   }
 ];
 
@@ -4707,5 +4713,526 @@ export const CHALLENGES = [
     answer: '35',
     hint: 'Trinta mais cinco dá trinta e...',
     curiosity: 'Você completou todos os desafios da Super Olimpíada do Teo!'
+  },
+  {
+    id: 'c164',
+    worldId: 'arena_timao',
+    title: 'Aniversário do Timão',
+    icon: '🎂',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#facc15">1º DE SETEMBRO DE 1910</text>
+        <text x="180" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">Fundação do Sport Club Corinthians Paulista</text>
+      </svg>
+    `,
+    prompt: 'O Corinthians foi fundado no dia 1º de setembro de 1910, em São Paulo. Em que mês o Timão faz aniversário?',
+    choices: [
+      { id: 'setembro', label: 'Setembro', emoji: '🎂' },
+      { id: 'janeiro', label: 'Janeiro', emoji: '📅' },
+      { id: 'maio', label: 'Maio', emoji: '📅' },
+      { id: 'dezembro', label: 'Dezembro', emoji: '🎄' }
+    ],
+    answer: 'setembro',
+    hint: 'Olhe a data escrita na faixa dourada lá em cima!',
+    curiosity: 'Um grupo de 5 operários fundou o Corinthians à luz de um lampião no bairro do Bom Retiro!'
+  },
+  {
+    id: 'c165',
+    worldId: 'arena_timao',
+    title: 'O Mascote Corajoso',
+    icon: '🤺',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#facc15">🖤 "Um por todos, todos por um!" 🤍</text>
+        <text x="180" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#cbd5e1">Quem é o mascote oficial do Corinthians?</text>
+      </svg>
+    `,
+    prompt: 'Qual personagem famoso pela coragem e pela frase "Um por todos, todos por um" é o mascote oficial do Corinthians?',
+    choices: [
+      { id: 'mosqueteiro', label: 'Mosqueteiro', emoji: '🤺' },
+      { id: 'pirata', label: 'Pirata', emoji: '🏴‍☠️' },
+      { id: 'dinossauro', label: 'Dinossauro', emoji: '🦖' },
+      { id: 'astronauta', label: 'Astronauta', emoji: '👨‍🚀' }
+    ],
+    answer: 'mosqueteiro',
+    hint: 'Ele usa chapéu com pena e uma espada de esgrima!',
+    curiosity: 'O Mosqueteiro virou mascote em 1929 depois de uma vitória histórica do Timão com muita raça!'
+  },
+  {
+    id: 'c166',
+    worldId: 'arena_timao',
+    title: 'A Torcida Apaixonada',
+    icon: '📣',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">🖤🤍 ESTÁDIO LOTADO 🤍🖤</text>
+        <text x="180" y="82" text-anchor="middle" font-size="16" font-weight="900" fill="#facc15">Como é chamada a torcida do Timão?</text>
+      </svg>
+    `,
+    prompt: 'Como é carinhosamente chamada a torcida do Corinthians que nunca abandona o time?',
+    choices: [
+      { id: 'fiel', label: 'Fiel Torcida', emoji: '🦅' },
+      { id: 'silenciosa', label: 'Torcida Silenciosa', emoji: '🤫' },
+      { id: 'gelada', label: 'Torcida Gelada', emoji: '🧊' },
+      { id: 'sonolenta', label: 'Torcida Sonolenta', emoji: '😴' }
+    ],
+    answer: 'fiel',
+    hint: 'Ela sempre apoia o time nos bons e maus momentos — por isso é super...',
+    curiosity: 'A Fiel Torcida é famosa por cantar os 90 minutos sem parar!'
+  },
+  {
+    id: 'c167',
+    worldId: 'arena_timao',
+    title: 'A Casa em Itaquera',
+    icon: '🏟️',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="48" text-anchor="middle" font-size="22">🏟️  ⚽  🖤🤍</text>
+        <text x="180" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#facc15">Estádio do Timão na Zona Leste de SP</text>
+      </svg>
+    `,
+    prompt: 'Qual é o nome do estádio moderno do Corinthians localizado em Itaquera, onde aconteceu a abertura da Copa de 2014?',
+    choices: [
+      { id: 'arena', label: 'Neo Química Arena', emoji: '🏟️' },
+      { id: 'maracana', label: 'Maracanã', emoji: '🏖️' },
+      { id: 'mineirao', label: 'Mineirão', emoji: '⛰️' },
+      { id: 'beirario', label: 'Beira-Rio', emoji: '🌊' }
+    ],
+    answer: 'arena',
+    hint: 'Todo mundo também chama carinhosamente de "Arena Corinthians"!',
+    curiosity: 'A Neo Química Arena tem um telão gigante do lado de fora e recebe quase 49 mil torcedores!'
+  },
+  {
+    id: 'c168',
+    worldId: 'arena_timao',
+    title: 'A Muralha Camisa 12',
+    icon: '🧤',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="48" text-anchor="middle" font-size="26" font-weight="900" fill="#facc15">🧤 CAMISA 12 🧤</text>
+        <text x="180" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">Ídolo que fez defesas históricas no Mundial 2012</text>
+      </svg>
+    `,
+    prompt: 'Qual goleiro gigante usou a camisa 12 por muitos anos e fechou o gol na final do Mundial de 2012 contra o Chelsea?',
+    choices: [
+      { id: 'cassio', label: 'Cássio', emoji: '🧤' },
+      { id: 'romero', label: 'Romero', emoji: '⚽' },
+      { id: 'cleiton', label: 'Cleiton', emoji: '🍅' },
+      { id: 'danilo', label: 'Danilo', emoji: '🎯' }
+    ],
+    answer: 'cassio',
+    hint: 'Ele tem quase 2 metros de altura e é um dos maiores ídolos da história do Timão!',
+    curiosity: 'Cássio foi eleito o melhor jogador de toda a final do Mundial de Clubes de 2012!'
+  },
+  {
+    id: 'c169',
+    worldId: 'arena_timao',
+    title: 'Libertadores Invicta',
+    icon: '🏆',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#facc15">LIBERTADORES 2012 • 14 JOGOS</text>
+        <text x="180" y="82" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">8 Vitórias + 6 Empates + ? Derrotas</text>
+      </svg>
+    `,
+    prompt: 'Em 2012, o Corinthians foi campeão INVICTO da Copa Libertadores! Quantas partidas o Timão perdeu nesse torneio?',
+    choices: [
+      { id: '0', label: '0 derrotas (nenhuma!)', emoji: '🏆' },
+      { id: '2', label: '2 derrotas', emoji: '⚽' },
+      { id: '4', label: '4 derrotas', emoji: '⚽' },
+      { id: '6', label: '6 derrotas', emoji: '⚽' }
+    ],
+    answer: '0',
+    hint: 'Ser campeão INVICTO significa não perder nem um único jogo!',
+    curiosity: 'Na grande final no Pacaembu, Emerson Sheik marcou os 2 gols da vitória por 2 a 0 sobre o Boca Juniors!'
+  },
+  {
+    id: 'c170',
+    worldId: 'arena_timao',
+    title: 'O Gol no Japão',
+    icon: '🇯🇵',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#facc15">MUNDIAL DE CLUBES 2012 🇯🇵</text>
+        <text x="180" y="82" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">Corinthians 1 x 0 Chelsea</text>
+      </svg>
+    `,
+    prompt: 'Quem fez de cabeça o gol do título Mundial de 2012 contra o Chelsea lá no Japão?',
+    choices: [
+      { id: 'guerrero', label: 'Paolo Guerrero', emoji: '⚽' },
+      { id: 'cassio', label: 'Cássio', emoji: '🧤' },
+      { id: 'tite', label: 'Tite', emoji: '📋' },
+      { id: 'clebisvaldo', label: 'Clebisvaldo', emoji: '🛸' }
+    ],
+    answer: 'guerrero',
+    hint: 'Ele usava a camisa 9 e também fez o gol na semifinal contra o Al-Ahly!',
+    curiosity: 'Mais de 30 mil corinthianos atravessaram o mundo até o Japão para ver o Timão campeão!'
+  },
+  {
+    id: 'c171',
+    worldId: 'arena_timao',
+    title: 'Soma das Camisas',
+    icon: '👕',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">👕 10   +   🧤 12   =   ?</text>
+        <text x="180" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#facc15">Camisa 10 + Camisa 12 do Timão</text>
+      </svg>
+    `,
+    prompt: 'Se somarmos o número da camisa 10 com o número da camisa 12 do goleiro, qual resultado encontramos?',
+    choices: [
+      { id: '20', label: '20', emoji: '👕' },
+      { id: '22', label: '22', emoji: '🦅' },
+      { id: '24', label: '24', emoji: '👕' },
+      { id: '32', label: '32', emoji: '👕' }
+    ],
+    distractorPool: [
+      { id: '18', label: '18', emoji: '👕' },
+      { id: '20', label: '20', emoji: '👕' },
+      { id: '21', label: '21', emoji: '👕' },
+      { id: '24', label: '24', emoji: '👕' }
+    ],
+    answer: '22',
+    hint: 'Faça 10 + 10 = 20, e depois junte mais 2!',
+    curiosity: 'Os números nas costas das camisas ajudam o juiz e a torcida a identificar cada jogador em campo!'
+  },
+  {
+    id: 'c172',
+    worldId: 'arena_timao',
+    title: 'Gols de Cabeça',
+    icon: '⚽',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="45" text-anchor="middle" font-size="15" font-weight="900" fill="#facc15">TOTAL NO CAMPEONATO: 15 GOLS</text>
+        <text x="180" y="82" text-anchor="middle" font-size="16" font-weight="900" fill="#ffffff">9 de chute + ? de cabeça</text>
+      </svg>
+    `,
+    prompt: 'O Corinthians marcou 15 gols no torneio: 9 foram de chute com os pés e o restante foi de cabeça. Quantos gols foram de cabeça?',
+    choices: [
+      { id: '4', label: '4 gols', emoji: '⚽' },
+      { id: '5', label: '5 gols', emoji: '⚽' },
+      { id: '6', label: '6 gols', emoji: '🦅' },
+      { id: '7', label: '7 gols', emoji: '⚽' }
+    ],
+    distractorPool: [
+      { id: '4', label: '4 gols', emoji: '⚽' },
+      { id: '5', label: '5 gols', emoji: '⚽' },
+      { id: '7', label: '7 gols', emoji: '⚽' },
+      { id: '8', label: '8 gols', emoji: '⚽' }
+    ],
+    answer: '6',
+    hint: 'Quanto falta de 9 para chegar em 15?',
+    curiosity: 'Escanteios e faltas laterais são ótimas chances para marcar gols de cabeça!'
+  },
+  {
+    id: 'c173',
+    worldId: 'arena_timao',
+    title: 'Duração da Partida',
+    icon: '⏱️',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#facc15">1º Tempo: 45 min  +  2º Tempo: 45 min</text>
+        <text x="180" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">Total de jogo = ? minutos</text>
+      </svg>
+    `,
+    prompt: 'Uma partida de futebol tem dois tempos de 45 minutos cada. Quantos minutos tem um jogo normal ao todo (sem acréscimos)?',
+    choices: [
+      { id: '60', label: '60 minutos', emoji: '⏱️' },
+      { id: '80', label: '80 minutos', emoji: '⏱️' },
+      { id: '90', label: '90 minutos', emoji: '⚽' },
+      { id: '100', label: '100 minutos', emoji: '⏱️' }
+    ],
+    distractorPool: [
+      { id: '60', label: '60 minutos', emoji: '⏱️' },
+      { id: '75', label: '75 minutos', emoji: '⏱️' },
+      { id: '80', label: '80 minutos', emoji: '⏱️' },
+      { id: '100', label: '100 minutos', emoji: '⏱️' }
+    ],
+    answer: '90',
+    hint: 'Some 45 + 45: 40 + 40 = 80, e 5 + 5 = 10!',
+    curiosity: '90 minutos é o mesmo que 1 hora e 30 minutos!'
+  },
+  {
+    id: 'c174',
+    worldId: 'arena_timao',
+    title: 'Saldo de Gols',
+    icon: '📊',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#facc15">PLACAR NA ARENA</text>
+        <text x="180" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff">🦅 Timão 4  x  1 Visitante</text>
+      </svg>
+    `,
+    prompt: 'O Corinthians venceu por 4 a 1! Quantos gols o Timão fez A MAIS que o adversário?',
+    choices: [
+      { id: '2', label: '2 gols a mais', emoji: '⚽' },
+      { id: '3', label: '3 gols a mais', emoji: '🦅' },
+      { id: '4', label: '4 gols a mais', emoji: '⚽' },
+      { id: '5', label: '5 gols a mais', emoji: '⚽' }
+    ],
+    distractorPool: [
+      { id: '1', label: '1 gol a mais', emoji: '⚽' },
+      { id: '2', label: '2 gols a mais', emoji: '⚽' },
+      { id: '4', label: '4 gols a mais', emoji: '⚽' },
+      { id: '5', label: '5 gols a mais', emoji: '⚽' }
+    ],
+    answer: '3',
+    hint: 'Faça a subtração: 4 - 1 = ?',
+    curiosity: 'A diferença entre gols feitos e gols sofridos se chama SALDO DE GOLS!'
+  },
+  {
+    id: 'c175',
+    worldId: 'arena_timao',
+    title: 'Time Completo em Campo',
+    icon: '👥',
+    tag: 'Corinthians',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">🧤 1 goleiro + ⚽ 10 jogadores na linha</text>
+        <text x="180" y="84" text-anchor="middle" font-size="16" font-weight="900" fill="#facc15">Quantos jogadores titulares jogam?</text>
+      </svg>
+    `,
+    prompt: 'No futebol profissional, cada time entra em campo com 1 goleiro e 10 jogadores na linha. Quantos jogadores são no total por time?',
+    choices: [
+      { id: '9', label: '9 jogadores', emoji: '⚽' },
+      { id: '10', label: '10 jogadores', emoji: '⚽' },
+      { id: '11', label: '11 jogadores', emoji: '🦅' },
+      { id: '12', label: '12 jogadores', emoji: '⚽' }
+    ],
+    distractorPool: [
+      { id: '9', label: '9 jogadores', emoji: '⚽' },
+      { id: '10', label: '10 jogadores', emoji: '⚽' },
+      { id: '12', label: '12 jogadores', emoji: '⚽' },
+      { id: '14', label: '14 jogadores', emoji: '⚽' }
+    ],
+    answer: '11',
+    hint: 'Some 10 + 1! Por isso também dizem "o 12º jogador é a torcida"!',
+    curiosity: 'Com os dois times juntos em campo, ficam 22 jogadores (11 + 11)!'
+  },
+  {
+    id: 'c176',
+    worldId: 'arena_timao',
+    title: 'Pontos no Brasileirão',
+    icon: '📈',
+    tag: 'Corinthians + Mat',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#facc15">Cada vitória vale 3 pontos!</text>
+        <text x="180" y="84" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">🦅 4 vitórias seguidas = ? pontos</text>
+      </svg>
+    `,
+    prompt: 'No Campeonato Brasileiro, cada vitória dá 3 pontos. Se o Corinthians vencer 4 jogos seguidos, quantos pontos ganha?',
+    choices: [
+      { id: '7', label: '7 pontos', emoji: '📈' },
+      { id: '9', label: '9 pontos', emoji: '📈' },
+      { id: '12', label: '12 pontos', emoji: '🦅' },
+      { id: '15', label: '15 pontos', emoji: '📈' }
+    ],
+    distractorPool: [
+      { id: '7', label: '7 pontos', emoji: '📈' },
+      { id: '9', label: '9 pontos', emoji: '📈' },
+      { id: '10', label: '10 pontos', emoji: '📈' },
+      { id: '15', label: '15 pontos', emoji: '📈' }
+    ],
+    answer: '12',
+    hint: 'Conte de 3 em 3 quatro vezes: 3, 6, 9, ...!',
+    curiosity: 'Um empate vale 1 ponto, e uma derrota vale 0 ponto!'
+  },
+  {
+    id: 'c177',
+    worldId: 'arena_timao',
+    title: 'Loja Poderoso Timão',
+    icon: '🧢',
+    tag: 'Corinthians + OBEF',
+    type: 'choice',
+    visualSvg: () => `
+      <svg viewBox="0 0 360 120" width="360" height="120">
+        <rect x="10" y="10" width="340" height="100" rx="16" fill="#18181b"/>
+        <text x="180" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#facc15">💵 Teo pagou com R$ 20</text>
+        <text x="180" y="84" text-anchor="middle" font-size="17" font-weight="900" fill="#ffffff">🧢 Boné do Timão custou R$ 12</text>
+      </svg>
+    `,
+    prompt: 'O Teo comprou um boné do Corinthians de R$ 12 e pagou com uma nota de R$ 20. Quanto ele recebeu de troco?',
+    choices: [
+      { id: '6', label: 'R$ 6', emoji: '🪙' },
+      { id: '8', label: 'R$ 8', emoji: '🦅' },
+      { id: '10', label: 'R$ 10', emoji: '🪙' },
+      { id: '12', label: 'R$ 12', emoji: '🪙' }
+    ],
+    distractorPool: [
+      { id: '6', label: 'R$ 6', emoji: '🪙' },
+      { id: '7', label: 'R$ 7', emoji: '🪙' },
+      { id: '9', label: 'R$ 9', emoji: '🪙' },
+      { id: '10', label: 'R$ 10', emoji: '🪙' }
+    ],
+    answer: '8',
+    hint: 'Quanto falta de 12 para chegar em 20?',
+    curiosity: 'Sempre confira seu troco na loja para treinar a matemática!'
+  },
+  {
+    id: 'c178',
+    worldId: 'arena_timao',
+    title: 'Bandeirão do Timão',
+    icon: '🏴',
+    tag: 'Corinthians + Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#18181b" stroke="#facc15" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">
+          🏴 Bandeirão do Timão
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete a outra metade do bandeirão da Fiel!',
+    leftPattern: [[1, 1], [1, 0], [1, 1], [1, 0], [1, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'Nos jogos grandes, a torcida estende bandeirões gigantes nas arquibancadas!'
+  },
+  {
+    id: 'c179',
+    worldId: 'arena_timao',
+    title: 'Luvas do Cássio',
+    icon: '🧤',
+    tag: 'Corinthians + Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#18181b" stroke="#facc15" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">
+          🧤 Luvas do Cássio
+        </text>
+      </svg>
+    `,
+    prompt: 'Espelhe o par de luvas do goleiro campeão!',
+    leftPattern: [[1, 0], [1, 1], [1, 1], [0, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'As duas luvas do goleiro formam um par perfeitamente simétrico!'
+  },
+  {
+    id: 'c180',
+    worldId: 'arena_timao',
+    title: 'Taça do Mundial',
+    icon: '🏆',
+    tag: 'Corinthians + Simetria',
+    type: 'symmetry-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#18181b" stroke="#facc15" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">
+          🏆 Taça do Mundial
+        </text>
+      </svg>
+    `,
+    prompt: 'Complete o reflexo da taça conquistada no Japão!',
+    leftPattern: [[1, 1], [0, 1], [1, 1], [0, 1], [1, 1], [0, 1]],
+    hint: 'Cada quadrado pintado na esquerda deve aparecer na mesma linha, na mesma distância da linha amarela!',
+    curiosity: 'A taça do Mundial de Clubes brilha igual dos dois lados!'
+  },
+  {
+    id: 'c181',
+    worldId: 'arena_timao',
+    title: 'Bit na Arena',
+    icon: '🤖',
+    tag: 'Corinthians + Robô',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#18181b" stroke="#facc15" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">
+          🦅 Bit na Arena
+        </text>
+      </svg>
+    `,
+    prompt: 'Leve o Robô Bit 🤖 até a bola ⭐ no gramado da Arena desviando dos cones 🪨!',
+    gridSize: 5,
+    start: [4, 0],
+    goal: [0, 4],
+    walls: [[3, 2], [1, 2], [4, 4], [0, 3], [1, 0], [4, 3], [0, 0]],
+    hint: 'Dá para chegar na estrela em 8 passos desviando das pedras!',
+    curiosity: 'Vai, Corinthians! Até o Robô Bit está jogando na Arena!'
+  },
+  {
+    id: 'c182',
+    worldId: 'arena_timao',
+    title: 'Bit Driblando',
+    icon: '🤖',
+    tag: 'Corinthians + Robô',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#18181b" stroke="#facc15" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">
+          🦅 Bit Driblando
+        </text>
+      </svg>
+    `,
+    prompt: 'Ajude o Robô Bit 🤖 a driblar os obstáculos 🪨 e chegar no gol ⭐!',
+    gridSize: 5,
+    start: [4, 0],
+    goal: [0, 4],
+    walls: [[4, 2], [3, 4], [2, 0], [0, 2], [0, 3], [4, 3], [3, 0]],
+    hint: 'Dá para chegar na estrela em 8 passos desviando das pedras!',
+    curiosity: 'Vai, Corinthians! Até o Robô Bit está jogando na Arena!'
+  },
+  {
+    id: 'c183',
+    worldId: 'arena_timao',
+    title: 'Bit Rumo ao Título',
+    icon: '🤖',
+    tag: 'Corinthians + Robô',
+    type: 'robot-grid',
+    visualSvg: () => `
+      <svg viewBox="0 0 280 62" width="280" height="62">
+        <rect x="8" y="6" width="264" height="50" rx="14" fill="#18181b" stroke="#facc15" stroke-width="2"/>
+        <text x="140" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">
+          🦅 Bit Rumo ao Título
+        </text>
+      </svg>
+    `,
+    prompt: 'Última jogada! Guie o Robô Bit 🤖 até a taça ⭐ desviando das barreiras 🪨!',
+    gridSize: 6,
+    start: [5, 0],
+    goal: [0, 5],
+    walls: [[3, 5], [2, 0], [3, 2], [0, 4], [1, 3], [3, 0], [1, 0], [4, 5]],
+    hint: 'Dá para chegar na estrela em 10 passos desviando das pedras!',
+    curiosity: 'Vai, Corinthians! Até o Robô Bit está jogando na Arena!'
   }
 ];
