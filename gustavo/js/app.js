@@ -1,15 +1,78 @@
-import { WORLDS as BASE_WORLDS, CHALLENGES as BASE_CHALLENGES, STICKERS } from './challenges.js?v=3';
-import { OLYMPIAD_WORLDS, OLYMPIAD_CHALLENGES } from './olympiad-official.js?v=3';
-import { HARD_WORLDS, HARD_CHALLENGES } from './hard-challenges.js?v=3';
-import { generateRandomChallenge } from './generator.js?v=3';
+import { WORLDS as BASE_WORLDS, CHALLENGES as BASE_CHALLENGES, STICKERS } from './challenges.js?v=4';
+import { OLYMPIAD_WORLDS, OLYMPIAD_CHALLENGES } from './olympiad-official.js?v=4';
+import { HARD_WORLDS, HARD_CHALLENGES } from './hard-challenges.js?v=4';
+import { generateRandomChallenge } from './generator.js?v=4';
 import { sound } from './audio.js';
-import { recordAuditEvent, loadLocalAuditEvents, fetchAuditSummary } from './audit-store.js?v=3';
-import { initAccessGate } from './gate.js?v=3';
-import { registerAutoUpdateSW } from './push.js?v=3';
+import { recordAuditEvent, loadLocalAuditEvents, fetchAuditSummary } from './audit-store.js?v=4';
+import { initAccessGate } from './gate.js?v=4';
+import { registerAutoUpdateSW } from './push.js?v=4';
 
 const WORLDS = [...OLYMPIAD_WORLDS, ...BASE_WORLDS, ...HARD_WORLDS];
 const CHALLENGES = [...OLYMPIAD_CHALLENGES, ...BASE_CHALLENGES, ...HARD_CHALLENGES];
 const CHALLENGE_MAP = new Map(CHALLENGES.map((c, idx) => [c.id, { ch: c, idx }]));
+
+// Ordem alternada (round-robin) entre Olimpíadas Oficiais, Desafios Difíceis, Vasco, Roblox, Espelhos e Robô Bit
+const ALTERNATE_WORLD_PRIORITY = [
+  'of_obmep_m2',
+  'd_vasco_mat',
+  'of_oba_2026',
+  'd_roblox_logica',
+  'd_espelhos_pro',
+  'of_obict_2026',
+  'd_robo_pro',
+  'of_oba_2025_2023',
+  'd_logica_enigmas',
+  'vasco_historia',
+  'd_fracoes',
+  'sao_januario',
+  'd_multiplicacao',
+  'd_geometria',
+  'd_sequencias',
+  'd_tempo_dinheiro',
+  'copa',
+  'espaco',
+  'super_olimpiada',
+  'espelhos',
+  'circuito_bit',
+  'ilha',
+  'oficina',
+  'estrelas',
+  'planeta',
+  'enigmas',
+  'lab',
+  'galaxia'
+];
+
+function buildInterleavedOrder() {
+  const buckets = new Map();
+  for (const w of WORLDS) buckets.set(w.id, []);
+  for (const c of CHALLENGES) {
+    if (!buckets.has(c.worldId)) buckets.set(c.worldId, []);
+    buckets.get(c.worldId).push(c.id);
+  }
+  const orderedWorldIds = [
+    ...ALTERNATE_WORLD_PRIORITY.filter((id) => buckets.has(id)),
+    ...Array.from(buckets.keys()).filter((id) => !ALTERNATE_WORLD_PRIORITY.includes(id))
+  ];
+  const result = [];
+  let round = 0;
+  let added = true;
+  while (added) {
+    added = false;
+    for (const wid of orderedWorldIds) {
+      const list = buckets.get(wid);
+      if (list && round < list.length) {
+        result.push(list[round]);
+        added = true;
+      }
+    }
+    round++;
+  }
+  return result;
+}
+
+const PLAY_ORDER = buildInterleavedOrder();
+const PLAY_ORDER_INDEX = new Map(PLAY_ORDER.map((id, idx) => [id, idx]));
 
 const STORAGE_KEY = 'mundo_do_gustavo_v1';
 const BASE_HISTORICAL_DONE = 0;
@@ -184,9 +247,9 @@ function pushToEndOfQueue(challengeId) {
 function getOrderedPendingIds() {
   const missSet = new Set((state.missQueue || []).filter((id) => !state.completed[id] && CHALLENGE_MAP.has(id)));
   const fresh = [];
-  for (const c of CHALLENGES) {
-    if (!state.completed[c.id] && !missSet.has(c.id)) {
-      fresh.push(c.id);
+  for (const id of PLAY_ORDER) {
+    if (!state.completed[id] && !missSet.has(id)) {
+      fresh.push(id);
     }
   }
   const queued = (state.missQueue || []).filter((id) => !state.completed[id] && CHALLENGE_MAP.has(id));
@@ -201,16 +264,19 @@ function getNextChallengeIndex() {
 }
 
 function getNextChallengeAfter(currentId) {
-  const startEntry = CHALLENGE_MAP.get(currentId);
-  const startIdx = startEntry ? startEntry.idx : -1;
-  const total = CHALLENGES.length;
+  const startPos = PLAY_ORDER_INDEX.has(currentId) ? PLAY_ORDER_INDEX.get(currentId) : -1;
+  const total = PLAY_ORDER.length;
   const missSet = new Set((state.missQueue || []).filter((id) => !state.completed[id]));
 
-  // 1. Primeiro procura a próxima questão nova (ainda não completada e não na fila de erros) após a atual
-  if (startIdx !== -1) {
+  // 1. Procura a próxima questão nova na ordem alternada (round-robin entre todos os mundos)
+  if (startPos !== -1) {
     for (let offset = 1; offset < total; offset++) {
-      const c = CHALLENGES[(startIdx + offset) % total];
-      if (!state.completed[c.id] && !missSet.has(c.id)) return c.id;
+      const id = PLAY_ORDER[(startPos + offset) % total];
+      if (!state.completed[id] && !missSet.has(id)) return id;
+    }
+  } else {
+    for (const id of PLAY_ORDER) {
+      if (!state.completed[id] && !missSet.has(id)) return id;
     }
   }
 
