@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-do-gustavo-v2';
+const CACHE_NAME = 'mundo-do-gustavo-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './js/gate.js',
   './js/push.js',
   './js/challenges.js',
+  './js/olympiad-official.js',
   './js/hard-challenges.js',
   './js/generator.js',
   './js/app.js',

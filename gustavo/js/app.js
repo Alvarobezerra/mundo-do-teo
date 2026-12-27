@@ -1,13 +1,14 @@
-import { WORLDS as BASE_WORLDS, CHALLENGES as BASE_CHALLENGES, STICKERS } from './challenges.js?v=2';
-import { HARD_WORLDS, HARD_CHALLENGES } from './hard-challenges.js?v=2';
-import { generateRandomChallenge } from './generator.js?v=2';
+import { WORLDS as BASE_WORLDS, CHALLENGES as BASE_CHALLENGES, STICKERS } from './challenges.js?v=3';
+import { OLYMPIAD_WORLDS, OLYMPIAD_CHALLENGES } from './olympiad-official.js?v=3';
+import { HARD_WORLDS, HARD_CHALLENGES } from './hard-challenges.js?v=3';
+import { generateRandomChallenge } from './generator.js?v=3';
 import { sound } from './audio.js';
-import { recordAuditEvent, loadLocalAuditEvents, fetchAuditSummary } from './audit-store.js?v=2';
-import { initAccessGate } from './gate.js?v=2';
-import { registerAutoUpdateSW } from './push.js?v=2';
+import { recordAuditEvent, loadLocalAuditEvents, fetchAuditSummary } from './audit-store.js?v=3';
+import { initAccessGate } from './gate.js?v=3';
+import { registerAutoUpdateSW } from './push.js?v=3';
 
-const WORLDS = [...BASE_WORLDS, ...HARD_WORLDS];
-const CHALLENGES = [...BASE_CHALLENGES, ...HARD_CHALLENGES];
+const WORLDS = [...OLYMPIAD_WORLDS, ...BASE_WORLDS, ...HARD_WORLDS];
+const CHALLENGES = [...OLYMPIAD_CHALLENGES, ...BASE_CHALLENGES, ...HARD_CHALLENGES];
 const CHALLENGE_MAP = new Map(CHALLENGES.map((c, idx) => [c.id, { ch: c, idx }]));
 
 const STORAGE_KEY = 'mundo_do_gustavo_v1';
