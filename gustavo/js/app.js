@@ -1,9 +1,14 @@
-import { WORLDS, CHALLENGES, STICKERS } from './challenges.js?v=1';
-import { generateRandomChallenge } from './generator.js?v=1';
+import { WORLDS as BASE_WORLDS, CHALLENGES as BASE_CHALLENGES, STICKERS } from './challenges.js?v=2';
+import { HARD_WORLDS, HARD_CHALLENGES } from './hard-challenges.js?v=2';
+import { generateRandomChallenge } from './generator.js?v=2';
 import { sound } from './audio.js';
-import { recordAuditEvent, loadLocalAuditEvents, fetchAuditSummary } from './audit-store.js?v=1';
-import { initAccessGate } from './gate.js?v=1';
-import { registerAutoUpdateSW } from './push.js?v=1';
+import { recordAuditEvent, loadLocalAuditEvents, fetchAuditSummary } from './audit-store.js?v=2';
+import { initAccessGate } from './gate.js?v=2';
+import { registerAutoUpdateSW } from './push.js?v=2';
+
+const WORLDS = [...BASE_WORLDS, ...HARD_WORLDS];
+const CHALLENGES = [...BASE_CHALLENGES, ...HARD_CHALLENGES];
+const CHALLENGE_MAP = new Map(CHALLENGES.map((c, idx) => [c.id, { ch: c, idx }]));
 
 const STORAGE_KEY = 'mundo_do_gustavo_v1';
 const BASE_HISTORICAL_DONE = 0;
@@ -13,12 +18,15 @@ const BASE_COMPLETED_IDS = [];
 const defaultState = {
   completed: {}, // { challengeId: stars (1..3) }
   missed: {}, // { challengeId: missCount }
+  missQueue: [], // FIFO: questões erradas vão para o final da fila
   lastShown: {}, // { challengeId: { answerPos: number, wrongIds: string[] } }
   totalStars: 0,
   solvedCount: null,
   freeMode: true,
   soundEnabled: true
 };
+
+const expandedWorlds = new Set();
 
 let state = loadState();
 let currentChallenge = null;
@@ -72,15 +80,26 @@ function loadState() {
   });
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...defaultState, completed: baseCompleted };
+    if (!raw) return { ...defaultState, completed: baseCompleted, missQueue: [] };
     const parsed = JSON.parse(raw);
+    const completed = { ...baseCompleted, ...(parsed.completed || {}) };
+    const missed = parsed.missed || {};
+    let missQueue = Array.isArray(parsed.missQueue) ? parsed.missQueue.filter((id) => !completed[id]) : [];
+    // Migrar eventuais questões em state.missed que ainda não estejam na fila
+    Object.keys(missed).forEach((id) => {
+      if (!completed[id] && !missQueue.includes(id)) {
+        missQueue.push(id);
+      }
+    });
     return {
       ...defaultState,
       ...parsed,
-      completed: { ...baseCompleted, ...(parsed.completed || {}) }
+      completed,
+      missed,
+      missQueue
     };
   } catch {
-    return { ...defaultState, completed: baseCompleted };
+    return { ...defaultState, completed: baseCompleted, missQueue: [] };
   }
 }
 
@@ -153,36 +172,79 @@ function isChallengeUnlocked(index) {
   return Boolean(state.completed[prevId]);
 }
 
+function pushToEndOfQueue(challengeId) {
+  state.missed[challengeId] = (state.missed[challengeId] || 0) + 1;
+  if (!Array.isArray(state.missQueue)) state.missQueue = [];
+  state.missQueue = state.missQueue.filter((id) => id !== challengeId);
+  state.missQueue.push(challengeId);
+  saveState();
+}
+
+function getOrderedPendingIds() {
+  const missSet = new Set((state.missQueue || []).filter((id) => !state.completed[id] && CHALLENGE_MAP.has(id)));
+  const fresh = [];
+  for (const c of CHALLENGES) {
+    if (!state.completed[c.id] && !missSet.has(c.id)) {
+      fresh.push(c.id);
+    }
+  }
+  const queued = (state.missQueue || []).filter((id) => !state.completed[id] && CHALLENGE_MAP.has(id));
+  return [...fresh, ...queued];
+}
+
 function getNextChallengeIndex() {
-  const freshIdx = CHALLENGES.findIndex((c) => !state.completed[c.id] && !state.missed[c.id]);
-  if (freshIdx !== -1) return freshIdx;
-  return CHALLENGES.findIndex((c) => !state.completed[c.id]);
+  const ordered = getOrderedPendingIds();
+  if (!ordered.length) return -1;
+  const entry = CHALLENGE_MAP.get(ordered[0]);
+  return entry ? entry.idx : -1;
 }
 
 function getNextChallengeAfter(currentId) {
-  const startIdx = CHALLENGES.findIndex((c) => c.id === currentId);
+  const startEntry = CHALLENGE_MAP.get(currentId);
+  const startIdx = startEntry ? startEntry.idx : -1;
   const total = CHALLENGES.length;
-  // 1. Procura o próximo desafio ainda não completado e não pulado
-  for (let offset = 1; offset < total; offset++) {
-    const c = CHALLENGES[(startIdx + offset) % total];
-    if (!state.completed[c.id] && !state.missed[c.id]) return c.id;
+  const missSet = new Set((state.missQueue || []).filter((id) => !state.completed[id]));
+
+  // 1. Primeiro procura a próxima questão nova (ainda não completada e não na fila de erros) após a atual
+  if (startIdx !== -1) {
+    for (let offset = 1; offset < total; offset++) {
+      const c = CHALLENGES[(startIdx + offset) % total];
+      if (!state.completed[c.id] && !missSet.has(c.id)) return c.id;
+    }
   }
-  // 2. Se todos os novos acabaram, retoma um dos que ficaram para depois
-  for (let offset = 1; offset < total; offset++) {
-    const c = CHALLENGES[(startIdx + offset) % total];
-    if (!state.completed[c.id]) return c.id;
-  }
+
+  // 2. Quando todas as novas acabarem, segue estritamente a ordem FIFO da fila de erros
+  const queued = (state.missQueue || []).filter((id) => !state.completed[id] && CHALLENGE_MAP.has(id));
+  const nextDifferent = queued.find((id) => id !== currentId);
+  if (nextDifferent) return nextDifferent;
+  if (queued.length) return queued[0];
+
   return null;
 }
 
 function renderMap() {
   worldsContainer.innerHTML = '';
+  const missOrder = new Map();
+  (state.missQueue || []).forEach((id, i) => missOrder.set(id, i));
 
   WORLDS.forEach((world) => {
     const worldChallenges = CHALLENGES.filter((c) => c.worldId === world.id);
-    const pendingChallenges = worldChallenges.filter((c) => !state.completed[c.id]);
+    const pendingRaw = worldChallenges.filter((c) => !state.completed[c.id]);
+    // Coloca questões erradas no final da fila deste mundo, na ordem FIFO
+    const pendingChallenges = [...pendingRaw].sort((a, b) => {
+      const aMissed = missOrder.has(a.id);
+      const bMissed = missOrder.has(b.id);
+      if (aMissed !== bMissed) return aMissed ? 1 : -1;
+      if (aMissed && bMissed) return missOrder.get(a.id) - missOrder.get(b.id);
+      return 0;
+    });
+
     const doneCount = worldChallenges.length - pendingChallenges.length;
     const allDone = pendingChallenges.length === 0;
+    const isExpanded = expandedWorlds.has(world.id);
+    const PAGE_LIMIT = 12;
+    const visiblePending = isExpanded ? pendingChallenges : pendingChallenges.slice(0, PAGE_LIMIT);
+    const hiddenCount = pendingChallenges.length - visiblePending.length;
 
     const card = document.createElement('section');
     card.className = 'world-card';
@@ -199,10 +261,11 @@ function renderMap() {
 
     const grid = card.querySelector('.nodes-grid');
     if (grid) {
-      pendingChallenges.forEach((ch) => {
-        const globalIdx = CHALLENGES.findIndex((item) => item.id === ch.id);
+      visiblePending.forEach((ch) => {
+        const entry = CHALLENGE_MAP.get(ch.id);
+        const globalIdx = entry ? entry.idx : 0;
         const unlocked = isChallengeUnlocked(globalIdx);
-        const isMissed = Boolean(state.missed[ch.id]);
+        const isMissed = missOrder.has(ch.id) || Boolean(state.missed[ch.id]);
 
         const btn = document.createElement('button');
         btn.className = 'node-btn';
@@ -211,7 +274,7 @@ function renderMap() {
         btn.disabled = !unlocked;
 
         const starsText = isMissed
-          ? '🔄 Retomar'
+          ? '🔄 Final da fila'
           : unlocked
           ? 'Jogar!'
           : '🔒';
@@ -226,6 +289,23 @@ function renderMap() {
         });
         grid.appendChild(btn);
       });
+
+      if (hiddenCount > 0 || (isExpanded && pendingChallenges.length > PAGE_LIMIT)) {
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'btn-ghost';
+        toggleBtn.style.marginTop = '12px';
+        toggleBtn.style.width = '100%';
+        toggleBtn.textContent = isExpanded
+          ? '🔼 Mostrar menos fases'
+          : `➕ Ver mais ${hiddenCount} fases deste mundo`;
+        toggleBtn.addEventListener('click', () => {
+          sound.pop();
+          if (isExpanded) expandedWorlds.delete(world.id);
+          else expandedWorlds.add(world.id);
+          renderMap();
+        });
+        card.appendChild(toggleBtn);
+      }
     }
 
     worldsContainer.appendChild(card);
@@ -391,9 +471,8 @@ function renderChoiceInteraction(ch) {
             openInfiniteChallenge();
           }, 1900);
         } else {
-          state.missed[ch.id] = (state.missed[ch.id] || 0) + 1;
-          saveState();
-          showHint(`Ops! Esse ficou para depois na trilha! Vamos para o próximo desafio agora... 🔄`);
+          pushToEndOfQueue(ch.id);
+          showHint('Ops! Essa questão foi para o final da fila! Vamos para o próximo desafio agora... 🔄');
 
           const nextId = getNextChallengeAfter(ch.id);
           pendingSkipTimer = setTimeout(() => {
@@ -472,7 +551,7 @@ function renderRobotInteraction(ch) {
     b.className = 'dir-btn';
     b.textContent = d.icon;
     b.addEventListener('click', () => {
-      if (running || queue.length >= 14) return;
+      if (running || queue.length >= 24) return;
       sound.pop();
       queue.push(d.id);
       updateQueueUi();
@@ -529,11 +608,27 @@ function renderRobotInteraction(ch) {
     attempts++;
     sound.nudge();
     sendAuditEvent(ch, 'wrong', hitObstacle ? 'Bateu no obstáculo' : 'Não chegou na estrela', 0);
-    showHint(
-      hitObstacle
-        ? 'Ops! O Bit bateu em uma pedra ou saiu do caminho. Clique em Limpar e tente outra rota!'
-        : 'Quase! Faltou chegar na estrelinha ⭐. Ajuste os passos e tente de novo!'
-    );
+    if (ch.worldId === 'infinito') {
+      showHint('Ops! Vamos tentar outro desafio novinho em folha! ⚡');
+      pendingSkipTimer = setTimeout(() => {
+        pendingSkipTimer = null;
+        openInfiniteChallenge();
+      }, 1900);
+    } else {
+      btnRun.disabled = true;
+      pushToEndOfQueue(ch.id);
+      showHint(
+        hitObstacle
+          ? 'Ops! O Bit bateu em uma pedra — essa questão foi para o final da fila! Indo para a próxima... 🔄'
+          : 'Quase! Não chegou na estrela ⭐ — essa questão foi para o final da fila! Indo para a próxima... 🔄'
+      );
+      const nextId = getNextChallengeAfter(ch.id);
+      pendingSkipTimer = setTimeout(() => {
+        pendingSkipTimer = null;
+        if (nextId) openChallenge(nextId);
+        else showView('map');
+      }, 2100);
+    }
   });
 
   actions.appendChild(btnClear);
@@ -604,7 +699,23 @@ function renderSymmetryInteraction(ch) {
       attempts++;
       sound.nudge();
       sendAuditEvent(ch, 'wrong', 'Simetria incompleta', 0);
-      showHint(ch.hint);
+      if (ch.worldId === 'infinito') {
+        showHint('Ops! Vamos tentar outro desafio novinho em folha! ⚡');
+        pendingSkipTimer = setTimeout(() => {
+          pendingSkipTimer = null;
+          openInfiniteChallenge();
+        }, 1900);
+      } else {
+        btnCheck.disabled = true;
+        pushToEndOfQueue(ch.id);
+        showHint('Ops! Faltou espelhar certinho — essa questão foi para o final da fila! Indo para a próxima... 🔄');
+        const nextId = getNextChallengeAfter(ch.id);
+        pendingSkipTimer = setTimeout(() => {
+          pendingSkipTimer = null;
+          if (nextId) openChallenge(nextId);
+          else showView('map');
+        }, 2100);
+      }
     }
   });
 
@@ -631,6 +742,9 @@ function completeCurrentChallenge(chosenOption = '') {
   sound.win();
   const missCount = state.missed[currentChallenge.id] || 0;
   delete state.missed[currentChallenge.id];
+  if (Array.isArray(state.missQueue)) {
+    state.missQueue = state.missQueue.filter((id) => id !== currentChallenge.id);
+  }
   if (state.lastShown) delete state.lastShown[currentChallenge.id];
   const totalTries = attempts + missCount;
   const earnedStars = totalTries === 0 ? 3 : totalTries === 1 ? 2 : 1;
@@ -744,6 +858,9 @@ initAccessGate(() => {
         if (q.hits > 0 && q.challengeId && !state.completed[q.challengeId]) {
           state.completed[q.challengeId] = 3;
           if (state.missed[q.challengeId]) delete state.missed[q.challengeId];
+          if (Array.isArray(state.missQueue)) {
+            state.missQueue = state.missQueue.filter((id) => id !== q.challengeId);
+          }
           changed = true;
         }
       });
