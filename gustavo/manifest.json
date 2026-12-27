@@ -1,0 +1,29 @@
+{
+  "name": "Mundo do Gustavo - Aventuras e Desafios",
+  "short_name": "Mundo do Gustavo",
+  "description": "Desafios visuais, lógicos e divertidos do Gustavo com Vasco, Futebol e Roblox!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F0F9FF",
+  "theme_color": "#18181b",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
